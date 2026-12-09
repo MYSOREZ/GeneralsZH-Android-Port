@@ -673,7 +673,7 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 		}
 		// GeneralsX @feature Android port 13/11/2026 The single-player cheat menu (GXSinglePlayerCheat.h).
 		// Applied here, as logic, to the player who sent it, so a replay repeats it; refused in any game
-		// with more than one human player.
+		// LAN or online game and in a game whose slots hold more than one human.
 		case GameMessage::MSG_GX_SINGLE_PLAYER_CHEAT:
 		{
 			if (!GXSinglePlayerCheat::allowedInLogic() || msg->getArgumentCount() < 1 || msgPlayer->getPlayerType() != PLAYER_HUMAN)

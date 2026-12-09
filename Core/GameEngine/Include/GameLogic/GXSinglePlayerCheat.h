@@ -23,9 +23,9 @@
 // game has more than one human player, live or in a replay, so a network game can never take one.
 #pragma once
 
-#include "Common/NameKeyGenerator.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "GameNetwork/GameInfo.h"
 #include "GameLogic/GameLogic.h"
 
 namespace GXSinglePlayerCheat
@@ -39,31 +39,32 @@ enum Cheat
 	COUNT
 };
 
-/// Human players who play. Every skirmish and network game also has the "ReplayObserver" player,
-/// flagged human (GameLogic::startNewGame), and a network game may have human observers: neither
-/// counts (owner's skirmish, 14/11: counted, it hid the menu).
-inline Int humanPlayers()
+/// Humans in the game's own slots (TheGameInfo: skirmish, General's Challenge, network game, or the
+/// slots a replay recorded). A campaign mission has no slots, so it counts none.
+/// GeneralsX @bugfix Android port 09/12/2026 This used to count the map's sides flagged human, but
+/// campaign maps flag scripted sides human too (MD_CHI01: CINE_IntroChina, CINE_IntroGla,
+/// PlyrAmerica; MD_USA04: five), so the cheats worked only in the few missions with one such side
+/// (issue #104: USA mission 1 yes, the next missions no).
+inline Int humanSlots()
 {
-	static const NameKeyType observerKey = NAMEKEY("ReplayObserver");
 	Int humans = 0;
-	if (ThePlayerList)
-		for (Int i = 0; i < ThePlayerList->getPlayerCount(); ++i)
+	if (TheGameInfo)
+		for (Int i = 0; i < MAX_SLOTS; ++i)
 		{
-			const Player *player = ThePlayerList->getNthPlayer(i);
-			if (player && player->getPlayerType() == PLAYER_HUMAN && !player->isPlayerObserver()
-				&& player->getPlayerNameKey() != observerKey)
+			const GameSlot *slot = TheGameInfo->getConstSlot(i);
+			if (slot && slot->isHuman())
 				++humans;
 		}
 	return humans;
 }
 
-/// The logic's test, the same live and in a replay of the game.
+/// Logic side, the same on every machine and in a replay: never in a LAN or online game, and never
+/// replaying one (a replay's mode is GAME_REPLAY, so its recorded slots decide).
 inline Bool allowedInLogic()
 {
-	return TheGameLogic && !TheGameLogic->isInMultiplayerGame() && humanPlayers() <= 1;
+	return TheGameLogic && !TheGameLogic->isInMultiplayerGame() && humanSlots() <= 1;
 }
 
-/// The menu's test: a game being played (not watched) against the computer.
 inline Bool menuAvailable()
 {
 	return TheGameLogic && TheGameLogic->isInGame() && !TheGameLogic->isInShellGame()

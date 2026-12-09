@@ -1175,23 +1175,12 @@ void TerrainLogic::enableWaterGrid( Bool enable )
 			// the fact that the map Data\CHI01\CHI01.map will turn into Save\CHI01.map when
 			// loading the map from a save game file
 			//
-			AsciiString strippedMapNameOnly;
-			AsciiString strippedCompareMapNameOnly;
-			const char *c;
-
-			// create stripped map name
-			c = strrchr( TheGlobalData->m_mapName.str(), '\\' );
-			if( c )
-				strippedMapNameOnly.set( c );
-			else
-				strippedMapNameOnly = TheGlobalData->m_mapName;
-
-			// create stripped compare name
-			c = strrchr( TheGlobalData->m_vertexWaterAvailableMaps[ i ].str(), '\\' );
-			if( c )
-				strippedCompareMapNameOnly.set( c );
-			else
-				strippedCompareMapNameOnly = TheGlobalData->m_vertexWaterAvailableMaps[ i ];
+			// GeneralsX @bugfix Claude 09/12/2026 Strip the path on either separator and drop the
+			// separator itself. Retail stripped on '\\' only and kept it, so a save's map path in
+			// the POSIX form (".../Save/chi03.map") never matched "Data\\CHI03\\CHI03.map": the
+			// water grid stayed off and W3DTerrainVisual::xfer rejected the save (issue #107).
+			AsciiString strippedMapNameOnly = TheGameState->getMapLeafName( TheGlobalData->m_mapName );
+			AsciiString strippedCompareMapNameOnly = TheGameState->getMapLeafName( TheGlobalData->m_vertexWaterAvailableMaps[ i ] );
 
 			// now try this compare
 			if( strippedMapNameOnly.compareNoCase( strippedCompareMapNameOnly.str() ) == 0 )
