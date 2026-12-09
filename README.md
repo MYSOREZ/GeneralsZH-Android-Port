@@ -289,11 +289,13 @@ Everyone who has supported the port, month by month (amounts in US dollars, appr
 donation was in another currency). The launcher shows the current month only; at the end of every
 month its heroes move here. Thank you!
 
-**December 2026** — $18.81 of the $20 monthly subscription so far
+**December 2026** — $27.90, the $20 monthly subscription is covered
 
 | Hero | Amount |
 |---|---|
 | Trinco | $18.81 · Boosty |
+| محمد سلامات | $4.05 · Boosty |
+| Mohammad Alwadi | $5.04 · Boosty |
 
 **November 2026** — $6.83 of the $20 monthly subscription
 
