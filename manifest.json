@@ -1,0 +1,19 @@
+{
+  "config": {
+    "datapack_manifest_url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates/datapack-manifest.json",
+    "logic_crc_revision": "0",
+    "pc_crossplay": "0",
+    "pc_exe_crc": "1",
+    "stun_servers": "stun:stun.playgenerals.online:3478,stun:stun.l.google.com:19302,stun:stun.playgenerals.online:53",
+    "turn_servers": "turn:turn.playgenerals.online:3478,turn:turn.playgenerals.online:53"
+  },
+  "note": "Support card: December heroes",
+  "published": "2026-12-09",
+  "schema": 1,
+  "serial": 21,
+  "support": {
+    "sha256": "3e411ead024429c7f53b96d6642e90f1cdc7804e70ca7e28b15e55616f6e93b9",
+    "size": 24674,
+    "url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates-test/support/3e411ead024429c7.json"
+  }
+}
