@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the pack libraries (maps + control bar skins).
+     English only for now; add values-xx/strings_packs.xml files later to translate. -->
+<resources>
+    <!-- shared -->
+    <string name="lib_add_title">Add content</string>
+    <string name="lib_from_folder">Choose folder</string>
+    <string name="lib_from_zip">Choose ZIP</string>
+    <string name="lib_library_title">Library</string>
+    <string name="lib_details">Details</string>
+    <string name="lib_remove">Remove</string>
+    <string name="lib_close">Close</string>
+    <string name="lib_cancel">Cancel</string>
+    <string name="lib_working">Working…</string>
+    <string name="lib_importing">Adding “%1$s”</string>
+    <string name="lib_busy_on">Switching on “%1$s”</string>
+    <string name="lib_busy_off">Switching off “%1$s”</string>
+    <string name="lib_busy_remove">Removing “%1$s”</string>
+    <string name="lib_added">Added “%1$s”</string>
+    <string name="lib_cancelled">Cancelled</string>
+    <string name="lib_error">Something went wrong: %1$s</string>
+    <string name="lib_no_game_dir">The game folder is not set. Choose it in Setup first.</string>
+    <string name="lib_need_storage">All files access is required. Grant it in Setup, then try again.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">ON</string>
+    <string name="lib_nothing_installable">Everything in this pack clashes with something that is already there, so there is nothing to install.</string>
+    <string name="lib_conflict_title">Some items already exist</string>
+    <string name="lib_conflict_pack">%1$s — used by “%2$s”</string>
+    <string name="lib_conflict_existing">%1$s — already in the game folder</string>
+    <string name="lib_conflict_more">…and %1$d more</string>
+    <string name="lib_conflict_hint_replace">Replacing moves the existing item aside and puts it back when this pack is switched off.</string>
+    <string name="lib_btn_replace">Replace (%1$d)</string>
+    <string name="lib_btn_rest">Install the rest (%1$d)</string>
+    <string name="lib_switch_off_note">This will also switch off: %1$s</string>
+    <string name="lib_remove_title">Remove “%1$s”?</string>
+    <string name="lib_remove_msg">If it is on, it is switched off first: whatever it added is taken out and anything it replaced is put back. The stored copy is then deleted.</string>
+    <string name="lib_limit_title">Not enough room</string>
+    <string name="lib_limit_msg">This would need %1$d of %2$d slots. Switch off another pack or remove some first.</string>
+    <string name="lib_warn_duplicate">Skipped duplicate: %1$s</string>
+    <string name="lib_details_empty">Nothing to show.</string>
+
+    <!-- maps -->
+    <string name="maps_title">Map Library</string>
+    <string name="maps_add_hint">Pick a folder holding one or more maps, or a ZIP of them. Content is checked and stored first; nothing reaches the game until you switch a pack on, and switching it off removes exactly what it added.</string>
+    <string name="maps_live_title">In the game now</string>
+    <string name="maps_slots">%1$d of %2$d map slots used</string>
+    <string name="maps_empty">No map packs yet. Add a folder or ZIP above.</string>
+    <string name="maps_none_found">No maps found there. A map is a .map file, normally inside its own folder.</string>
+    <plurals name="maps_count">
+        <item quantity="one">%d map</item>
+        <item quantity="other">%d maps</item>
+    </plurals>
+
+    <!-- control bar skins -->
+    <string name="cb_title">Control Bar Skins</string>
+    <string name="cb_add_hint">Pick a folder or ZIP containing control bar .big archives. Only one skin can be on at a time: switching to another turns the current one off and gives back any game file it replaced.</string>
+    <string name="cb_live_title">Active skin</string>
+    <string name="cb_live_none">None — the game uses its own control bar</string>
+    <string name="cb_empty">No skins yet. Add a folder or ZIP above.</string>
+    <string name="cb_none_found">No .big archives found there.</string>
+    <plurals name="cb_count">
+        <item quantity="one">%d archive</item>
+        <item quantity="other">%d archives</item>
+    </plurals>
+</resources>
