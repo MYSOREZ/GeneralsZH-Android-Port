@@ -1,4 +1,4 @@
-package com.generals.zh;
+package com.generalsx.zerohour;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
