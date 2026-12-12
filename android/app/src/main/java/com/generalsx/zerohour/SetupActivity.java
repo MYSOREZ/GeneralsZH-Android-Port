@@ -765,10 +765,7 @@ public class SetupActivity extends Activity {
             + "For any problem or suggestion, contact me on Telegram and include a screenshot or the log if possible.");
         UiKit.listRow(card, R.drawable.ic_gzh_globe, "Telegram",
             "https://t.me/Eng_Zain11",
-            () -> openSupportLink("https://t.me/Eng_Zain11"));
-        UiKit.listRow(card, R.drawable.ic_gzh_globe, "Latest release / آخر إصدار",
-            "github.com/bbjyh8791-dot/GeneralsZH-Android-Port/releases/latest",
-            () -> openSupportLink("https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port/releases/latest"));        
+            () -> openSupportLink("https://t.me/Eng_Zain11"));        
     }
     // Rights and legal notice (replaces the upstream "Support the project" card).
     private void buildLegalSection(LinearLayout page) {
@@ -785,12 +782,6 @@ public class SetupActivity extends Activity {
             + "Source code and licence: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (this version) and https://github.com/MYSOREZ/GeneralsZH-Android-Port (upstream).\n\n"
             + "Third-party components include SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets and their dependencies. Each remains under its own licence and copyright; see the source tree and the corresponding projects for details.\n\n"
             + "This software is provided \"as is\", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and non-infringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability arising from the use of this software.");
-        UiKit.listRow(card, R.drawable.ic_gzh_globe, "Source code (this version)",
-            "https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port",
-            () -> openSupportLink("https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port"));
-        UiKit.listRow(card, R.drawable.ic_gzh_globe, "Upstream port",
-            "https://github.com/MYSOREZ/GeneralsZH-Android-Port",
-            () -> openSupportLink("https://github.com/MYSOREZ/GeneralsZH-Android-Port"));
     }
     // GeneralsX @feature Android port 03/10/2026 README "Support the project", in the launcher.
     // On the Help page, next to the version, rather than on Home: Home is for getting into the game,
