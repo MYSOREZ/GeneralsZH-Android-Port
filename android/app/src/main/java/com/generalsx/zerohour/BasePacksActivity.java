@@ -54,13 +54,13 @@ public abstract class BasePacksActivity extends Activity {
     private static final int REQ_FOLDER = 4101;
     private static final int REQ_ZIP = 4102;
 
-    private static final int BG = 0xFF0E0F11;
-    private static final int CARD = 0xFF1A1C20;
-    private static final int CARD_HI = 0xFF23262B;
-    private static final int ACCENT = 0xFFF2C14E;
-    private static final int TEXT = 0xFFECECEC;
-    private static final int MUTED = 0xFF9AA0A6;
-    private static final int DANGER = 0xFFE5534B;
+    private int BG;
+    private int CARD;
+    private int CARD_HI;
+    private int ACCENT;
+    private int TEXT;
+    private int MUTED;
+    private int DANGER;
 
     /** String resources a subclass supplies. */
     protected static final class Labels {
@@ -103,7 +103,18 @@ public abstract class BasePacksActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        ThemeHelper.apply(this);
         super.onCreate(b);
+        ThemeHelper.applyBars(this);
+
+        BG = UiKit.color(this, R.color.gzh_background);
+        CARD = UiKit.color(this, R.color.gzh_surface_container);
+        CARD_HI = UiKit.color(this, R.color.gzh_surface_container_high);
+        ACCENT = UiKit.color(this, R.color.gzh_primary);
+        TEXT = UiKit.color(this, R.color.gzh_on_surface);
+        MUTED = UiKit.color(this, R.color.gzh_on_surface_variant);
+        DANGER = UiKit.color(this, R.color.gzh_tertiary);
+
         L = labels();
         try {
             getWindow().setStatusBarColor(BG);
