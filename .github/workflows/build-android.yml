@@ -287,7 +287,8 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DANDROID_CI_BUILD_NUMBER=${{ github.run_number }} \
             -DSAGE_HIGH_FPS_SIM=ON
-           cp build/${{ env.PRESET }}/GeneralsMD/Code/Main/libmain.so engine60/libmain60.so
+          cmake --build build/${{ env.PRESET }} --target z_generals g_generals
+          cp build/${{ env.PRESET }}/GeneralsMD/Code/Main/libmain.so engine60/libmain60.so
           cp build/${{ env.PRESET }}/Generals/Code/Main/libgenerals.so engine60/libgenerals60.so
           STRIP="$(ls "${ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-strip | head -1)"
           "$STRIP" --strip-unneeded engine60/libmain60.so
