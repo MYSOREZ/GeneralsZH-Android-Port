@@ -512,6 +512,10 @@ jobs:
           unzip -q "${APK}" 'lib/arm64-v8a/*' -d "${WORKDIR}"
           echo "Packaged libraries:"
           ls "${WORKDIR}/lib/arm64-v8a/"
+          for lib in libgenerals.so libgenerals60.so libmain60.so; do
+          [ -f "${WORKDIR}/lib/arm64-v8a/${lib}" ] || {
+          echo "::error::APK is missing ${lib}"; exit 1; }
+          done
           NEEDED="$("${READELF}" -d "${WORKDIR}/lib/arm64-v8a/libmain.so" | grep NEEDED | sed -E 's/.*\[(.*)\]/\1/')"
           missing=0
           for lib in ${NEEDED}; do
