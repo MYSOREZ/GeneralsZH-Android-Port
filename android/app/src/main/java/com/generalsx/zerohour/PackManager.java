@@ -173,7 +173,11 @@ public final class PackManager {
     }
 
     public static PackManager forMaps(File gameDir) {
-        return new PackManager(Kind.MAPS, gameDir, new File(gameDir, "Maps"));
+        return new PackManager(
+            Kind.MAPS,
+            gameDir,
+            new File(DataPackInstaller.userDataDir(), "Maps")
+        );
     }
 
     public static PackManager forControlBar(File gameDir) {
