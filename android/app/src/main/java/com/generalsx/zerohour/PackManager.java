@@ -1,4 +1,4 @@
-package com.generals.zh;
+package com.generalsx.zerohour;
 
 import org.json.JSONArray;
 import org.json.JSONObject;

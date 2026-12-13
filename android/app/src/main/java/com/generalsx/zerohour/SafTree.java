@@ -1,4 +1,4 @@
-package com.generals.zh;
+package com.generalsx.zerohour;
 
 import android.content.ContentResolver;
 import android.database.Cursor;
