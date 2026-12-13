@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.content.Context;
 import android.os.SystemClock;
 import android.provider.OpenableColumns;
 import android.text.TextUtils;
@@ -100,6 +101,11 @@ public abstract class BasePacksActivity extends Activity {
     private ProgressBar busyBar;
 
     /* ------------------------------------------------------------- lifecycle */
+    
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle b) {
