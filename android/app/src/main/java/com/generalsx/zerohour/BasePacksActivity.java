@@ -218,11 +218,13 @@ public abstract class BasePacksActivity extends Activity {
 
     private void buildSkeleton() {
         ScrollView scroll = new ScrollView(this);
+        scroll.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         scroll.setBackgroundColor(BG);
         scroll.setFillViewport(true);
         scroll.setFitsSystemWindows(true);
 
         LinearLayout root = new LinearLayout(this);
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(18), dp(16), dp(18), dp(32));
         scroll.addView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
