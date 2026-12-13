@@ -23,6 +23,15 @@ final class ThemeHelper {
     static final int DAY = 2;
     static final int SYSTEM = 3;
     private static final String PREF_MODE = "launcher_theme_mode";
+    static final int BLUE = 0;
+    static final int PURPLE = 1;
+    static final int CYAN = 2;
+    static final int GREEN = 3;
+    static final int ORANGE = 4;
+    static final int RED = 5;
+    static final int GOLD = 6;
+
+private static final String PREF_COLOR = "launcher_theme_color";
     private static final android.util.SparseIntArray sNavy = new android.util.SparseIntArray();
     private static final android.util.SparseIntArray sDay = new android.util.SparseIntArray();
     private ThemeHelper() {}
@@ -39,6 +48,24 @@ final class ThemeHelper {
         }
         context.getSharedPreferences(LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE)
             .edit().putInt(PREF_MODE, mode).apply();
+    }
+    
+    static int getColor(Context context) {
+        int color = context.getSharedPreferences(
+            LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE
+        ).getInt(PREF_COLOR, BLUE);
+
+        return color >= BLUE && color <= GOLD ? color : BLUE;
+    }
+   
+    static void setColor(Context context, int color) {
+        if (color < BLUE || color > GOLD) {
+            throw new IllegalArgumentException("Unsupported theme color");
+        }
+
+        context.getSharedPreferences(
+            LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE
+        ).edit().putInt(PREF_COLOR, color).apply();
     }
 
     /** The palette in use: STANDARD, NAVY or DAY (SYSTEM resolved against the phone). */
