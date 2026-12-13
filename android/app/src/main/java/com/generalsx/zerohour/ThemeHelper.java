@@ -53,9 +53,9 @@ private static final String PREF_COLOR = "launcher_theme_color";
     static int getColor(Context context) {
         int color = context.getSharedPreferences(
             LocaleHelper.PREFS_NAME, Context.MODE_PRIVATE
-        ).getInt(PREF_COLOR, BLUE);
+        ).getInt(PREF_COLOR, PURPLE);
 
-        return color >= BLUE && color <= GOLD ? color : BLUE;
+        return color >= BLUE && color <= GOLD ? color : PURPLE;
     }
    
     static void setColor(Context context, int color) {
