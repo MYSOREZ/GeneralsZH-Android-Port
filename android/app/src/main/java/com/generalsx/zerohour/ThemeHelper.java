@@ -80,28 +80,75 @@ private static final String PREF_COLOR = "launcher_theme_color";
 
     /** The colour resource to use for a standard gzh_* colour under the chosen palette. */
     static int mapColor(Context context, int colorRes) {
+        int selectedColor = getColor(context);
+        String colorName = context.getResources().getResourceEntryName(colorRes);
+
+        String colorPrefix;
+        switch (selectedColor) {
+            case BLUE: colorPrefix = "gzh_blue_"; break;
+            case PURPLE: colorPrefix = "gzh_purple_"; break;
+            case CYAN: colorPrefix = "gzh_cyan_"; break;
+            case GREEN: colorPrefix = "gzh_green_"; break;
+            case ORANGE: colorPrefix = "gzh_orange_"; break;
+            case RED: colorPrefix = "gzh_red_"; break;
+            case GOLD: colorPrefix = "gzh_gold_"; break;
+            default: colorPrefix = "gzh_purple_"; break;
+        }
+
+        String accentRole = null;
+
+        switch (colorName) {
+            case "gzh_primary":
+            case "gzh_accent":
+                accentRole = "primary";       
+                break;
+            case "gzh_on_primary":
+                accentRole = "on_primary";
+                break;
+            case "gzh_primary_container":
+                accentRole = "primary_container";
+                break;
+            case "gzh_on_primary_container":
+                accentRole = "on_primary_container";
+                break;
+            case "gzh_ripple_primary":
+                accentRole = "ripple_primary";
+                break;
+        }
+
+        if (accentRole != null) {
+            int accentId = context.getResources().getIdentifier(
+                colorPrefix + accentRole,
+                "color",
+                context.getPackageName()
+            ); 
+
+            if (accentId != 0) {
+                return accentId;
+            }
+        }
+
         int palette = palette(context);
+
         if (palette == STANDARD) {
             return colorRes;
         }
-        android.util.SparseIntArray cache = palette == NAVY ? sNavy : sDay;
-        synchronized (cache) {
-            int mapped = cache.get(colorRes, 0);
-            if (mapped == 0) {
-                android.content.res.Resources res = context.getResources();
-                String name = res.getResourceEntryName(colorRes);
-                mapped = colorRes;
-                if (name.startsWith("gzh_")) {
-                    int id = res.getIdentifier((palette == NAVY ? "gzh_navy_" : "gzh_day_")
-                        + name.substring(4), "color", context.getPackageName());
-                    if (id != 0) {
-                        mapped = id;
-                    }
-                }
-                cache.put(colorRes, mapped);
+
+        String prefix = palette == NAVY ? "gzh_navy_" : "gzh_day_";
+ 
+        if (colorName.startsWith("gzh_")) {
+            int mapped = context.getResources().getIdentifier(
+                prefix + colorName.substring(4),
+                "color",
+                context.getPackageName()
+            );
+
+            if (mapped != 0) {
+                return mapped;
             }
-            return mapped;
         }
+
+        return colorRes;
     }
 
     static void apply(Activity activity) {
