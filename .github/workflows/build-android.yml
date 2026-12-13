@@ -361,6 +361,12 @@ jobs:
             sleep 1
           done
           [ "$READELF_OK" = "1" ] || { echo "::error::libmain.so is not AArch64"; exit 1; }
+          BASE_GAME_LIB="build/${{ env.PRESET }}/Generals/Code/Main/libgenerals.so"
+          for lib in "$BASE_GAME_LIB" "engine60/libgenerals60.so" "engine60/libmain60.so"; do
+          [ -f "$lib" ] || { echo "::error::Required game library missing: $lib"; exit 1; }
+          "$READELF" -h "$lib" | grep -q AArch64 || {
+          echo "::error::$lib is not AArch64"; exit 1; }
+          done
           for lib in libdxvk_d3d8.so libdxvk_d3d9.so; do
             [ -f "build/${{ env.PRESET }}/$lib" ] || { echo "::error::$lib missing"; exit 1; }
           done
