@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">إضافة محتوى</string>
+    <string name="lib_from_folder">اختيار مجلد</string>
+    <string name="lib_from_zip">اختيار ZIP</string>
+    <string name="lib_library_title">المكتبة</string>
+    <string name="lib_details">التفاصيل</string>
+    <string name="lib_remove">إزالة</string>
+    <string name="lib_close">إغلاق</string>
+    <string name="lib_cancel">إلغاء</string>
+    <string name="lib_working">جارٍ العمل…</string>
+    <string name="lib_importing">إضافة «%1$s»</string>
+    <string name="lib_busy_on">تفعيل «%1$s»</string>
+    <string name="lib_busy_off">إيقاف «%1$s»</string>
+    <string name="lib_busy_remove">إزالة «%1$s»</string>
+    <string name="lib_added">تمت إضافة «%1$s»</string>
+    <string name="lib_cancelled">تم الإلغاء</string>
+    <string name="lib_error">حدث خطأ: %1$s</string>
+    <string name="lib_no_game_dir">مجلد اللعبة غير محدد. حدده من الإعدادات أولاً.</string>
+    <string name="lib_need_storage">يجب منح إذن الوصول إلى جميع الملفات من الإعدادات أولاً.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">مفعّل</string>
+    <string name="lib_nothing_installable">كل العناصر في هذه الحزمة تتعارض مع عناصر موجودة بالفعل، ولا يوجد شيء قابل للتثبيت.</string>
+    <string name="lib_conflict_title">بعض العناصر موجودة بالفعل</string>
+    <string name="lib_conflict_pack">%1$s — مستخدم بواسطة «%2$s»</string>
+    <string name="lib_conflict_existing">%1$s — موجود بالفعل في مجلد اللعبة</string>
+    <string name="lib_conflict_more">…و %1$d عناصر أخرى</string>
+    <string name="lib_conflict_hint_replace">سيؤدي الاستبدال إلى حفظ العنصر الحالي وإعادته عند إيقاف هذه الحزمة.</string>
+    <string name="lib_btn_replace">استبدال (%1$d)</string>
+    <string name="lib_btn_rest">تثبيت البقية (%1$d)</string>
+    <string name="lib_switch_off_note">سيتم أيضاً إيقاف: %1$s</string>
+    <string name="lib_remove_title">إزالة «%1$s»؟</string>
+    <string name="lib_remove_msg">إذا كانت الحزمة مفعّلة، فسيتم إيقافها أولاً واستعادة الملفات التي استبدلتها، ثم حذف نسختها المخزنة.</string>
+    <string name="lib_limit_title">المساحة غير كافية</string>
+    <string name="lib_limit_msg">تحتاج هذه العملية إلى %1$d من أصل %2$d خانة. أوقف حزمة أخرى أو أزل بعضها أولاً.</string>
+    <string name="lib_warn_duplicate">تم تخطي عنصر مكرر: %1$s</string>
+    <string name="lib_details_empty">لا توجد تفاصيل لعرضها.</string>
+
+    <!-- Maps -->
+    <string name="maps_title">مكتبة الخرائط</string>
+    <string name="maps_add_hint">اختر مجلداً يحتوي على خريطة أو أكثر، أو ملف ZIP. يتم فحص المحتوى وتخزينه أولاً، ولا تتم إضافته إلى اللعبة إلا عند تفعيله.</string>
+    <string name="maps_live_title">الخرائط الموجودة في اللعبة حالياً</string>
+    <string name="maps_slots">%1$d من أصل %2$d خانة خرائط مستخدمة</string>
+    <string name="maps_empty">لا توجد حزم خرائط بعد. أضف مجلداً أو ملف ZIP.</string>
+    <string name="maps_none_found">لم يتم العثور على خرائط. ملف الخريطة بامتداد .map ويكون عادةً داخل مجلده الخاص.</string>
+    <plurals name="maps_count">
+        <item quantity="one">خريطة واحدة</item>
+        <item quantity="two">خريطتان</item>
+        <item quantity="few">%d خرائط</item>
+        <item quantity="many">%d خريطة</item>
+        <item quantity="other">%d خريطة</item>
+    </plurals>
+
+    <!-- Control Bar -->
+    <string name="cb_title">أشكال شريط التحكم</string>
+    <string name="cb_add_hint">اختر مجلداً أو ملف ZIP يحتوي على ملفات شريط التحكم بامتداد .big. يمكن تفعيل شكل واحد فقط في كل مرة.</string>
+    <string name="cb_live_title">الشكل المفعّل حالياً</string>
+    <string name="cb_live_none">لا يوجد — تستخدم اللعبة شريط التحكم الأصلي</string>
+    <string name="cb_empty">لا توجد أشكال بعد. أضف مجلداً أو ملف ZIP.</string>
+    <string name="cb_none_found">لم يتم العثور على ملفات .big.</string>
+    <plurals name="cb_count">
+        <item quantity="one">أرشيف واحد</item>
+        <item quantity="two">أرشيفان</item>
+        <item quantity="few">%d أرشيفات</item>
+        <item quantity="many">%d أرشيفاً</item>
+        <item quantity="other">%d أرشيف</item>
+    </plurals>
+</resources>
