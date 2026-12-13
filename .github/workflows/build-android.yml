@@ -287,15 +287,15 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
             -DANDROID_CI_BUILD_NUMBER=${{ github.run_number }} \
             -DSAGE_HIGH_FPS_SIM=ON
-          cmake --build build/${{ env.PRESET }} --target z_generals g_generals
-                    cp build/${{ env.PRESET }}/GeneralsMD/Code/Main/libmain.so engine60/libmain60.so
-                    cp build/${{ env.PRESET }}/Generals/Code/Main/libgenerals.so engine60/libgenerals60.so
-                    STRIP="$(ls "${ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-strip | head -1)"
-                    "$STRIP" --strip-unneeded engine60/libmain60.so
-                    "$STRIP" --strip-unneeded engine60/libgenerals60.so
-                    cmake --preset ${{ env.PRESET }} -DSAGE_HIGH_FPS_SIM=OFF
-                    echo "GX_SECOND_GAME_LIB=${{ github.workspace }}/engine60/libmain60.so" >> "$GITHUB_ENV"
-                    echo "GX_SECOND_BASE_GAME_LIB=${{ github.workspace }}/engine60/libgenerals60.so" >> "$GITHUB_ENV"
+         cmake --build build/${{ env.PRESET }} --target z_generals g_generals
+        cp build/${{ env.PRESET }}/GeneralsMD/Code/Main/libmain.so engine60/libmain60.so
+        cp build/${{ env.PRESET }}/Generals/Code/Main/libgenerals.so engine60/libgenerals60.so
+        STRIP="$(ls "${ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin/llvm-strip | head -1)"
+        "$STRIP" --strip-unneeded engine60/libmain60.so
+        "$STRIP" --strip-unneeded engine60/libgenerals60.so
+        cmake --preset ${{ env.PRESET }} -DSAGE_HIGH_FPS_SIM=OFF
+        echo "GX_SECOND_GAME_LIB=${{ github.workspace }}/engine60/libmain60.so" >> "$GITHUB_ENV"
+        echo "GX_SECOND_BASE_GAME_LIB=${{ github.workspace }}/engine60/libgenerals60.so" >> "$GITHUB_ENV"
       - name: Configure CMake (Android)
         run: |
           set -o pipefail
