@@ -4562,18 +4562,30 @@ public class SetupActivity extends Activity {
     // GeneralsZHActivity.copyAssetTree's ALWAYS_OVERWRITE_PREFIX.
     private static void syncEngineWindowOverrides(File bundledRoot, String gameFolderPath) {
         File srcDir = new File(bundledRoot, "Window");
-        File[] children = srcDir.listFiles();
-        if (children == null) {
+        if (!srcDir.isDirectory()) {
             return;
         }
+
         File destDir = new File(gameFolderPath, "Window");
-        if (!destDir.isDirectory() && !destDir.mkdirs()) {
-            return;
-        }
-        for (File child : children) {
-            if (child.isFile()) {
-                copyFileOverwrite(child, new File(destDir, child.getName()));
+        copyWindowTree(srcDir, destDir);
+    }
+
+    private static void copyWindowTree(File src, File dest) {
+        if (src.isDirectory()) {
+            if (!dest.isDirectory() && !dest.mkdirs()) {
+                return;
             }
+
+            File[] children = src.listFiles();
+            if (children == null) {
+                return;
+            }
+
+            for (File child : children) {
+                copyWindowTree(child, new File(dest, child.getName()));
+            }
+        } else if (src.isFile()) {
+            copyFileOverwrite(src, dest);
         }
     }
 
