@@ -37,6 +37,7 @@ import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -1282,8 +1283,10 @@ public class SetupActivity extends Activity {
     // standard look, navy and gold, day, or following the phone. The game itself is not affected.
     private void buildThemeSection(LinearLayout page) {
         LinearLayout card = UiKit.card(page);
+
         UiKit.sectionHeader(card, R.drawable.ic_gzh_display,
             getString(R.string.setup_appearance_title), false);
+
         UiKit.segmented(card, new CharSequence[] {
                 getString(R.string.setup_appearance_standard),
                 getString(R.string.setup_appearance_navy),
@@ -1294,10 +1297,78 @@ public class SetupActivity extends Activity {
                     return;
                 }
                 ThemeHelper.setMode(this, index);
-                // onSaveInstanceState keeps the open tab across the restart.
                 recreate();
             });
+
         UiKit.helpText(card, getString(R.string.setup_appearance_help));
+
+        UiKit.supporting(card, getString(R.string.setup_theme_color_title));
+        UiKit.caption(card, getString(R.string.setup_theme_color_help));
+
+        int[] colors = {
+            R.color.gzh_purple_primary,
+            R.color.gzh_blue_primary,
+            R.color.gzh_cyan_primary,
+            R.color.gzh_green_primary,
+            R.color.gzh_orange_primary,
+            R.color.gzh_red_primary,
+            R.color.gzh_gold_primary
+        };
+
+        String[] names = {
+            getString(R.string.setup_theme_color_purple),
+            getString(R.string.setup_theme_color_blue),
+            getString(R.string.setup_theme_color_cyan),
+            getString(R.string.setup_theme_color_green),
+            getString(R.string.setup_theme_color_orange),
+            getString(R.string.setup_theme_color_red),
+            getString(R.string.setup_theme_color_gold)
+        };
+
+        LinearLayout colorRow = new LinearLayout(this);
+        colorRow.setOrientation(LinearLayout.HORIZONTAL);
+        colorRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+        int selected = ThemeHelper.getColor(this);
+
+        for (int i = 0; i < colors.length; i++) {
+            final int colorIndex = i;
+
+            View swatch = new View(this);
+
+            GradientDrawable circle = new GradientDrawable();
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setColor(UiKit.color(this, colors[i]));
+            circle.setStroke(
+                UiKit.dp(this, selected == i ? 3 : 1),
+                selected == i
+                    ? UiKit.color(this, R.color.gzh_primary)
+                    : UiKit.color(this, R.color.gzh_outline)
+            );
+
+            swatch.setBackground(circle);
+            swatch.setContentDescription(names[i]);
+            swatch.setFocusable(true);
+            swatch.setClickable(true);
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                UiKit.dp(this, 34),
+                UiKit.dp(this, 34)
+            );
+            params.setMargins(
+                UiKit.dp(this, 4), UiKit.dp(this, 12),
+                UiKit.dp(this, 4), UiKit.dp(this, 4)
+            );
+
+            colorRow.addView(swatch, params);
+
+            swatch.setOnClickListener(v -> {
+                ThemeHelper.setColor(this, colorIndex);
+                recreate();
+            });
+        }
+
+        card.addView(colorRow);
     }
 
     private void buildLanguageSection(LinearLayout root) {
