@@ -151,11 +151,44 @@ private static final String PREF_COLOR = "launcher_theme_color";
         return colorRes;
     }
 
-    static void apply(Activity activity) {
-        int palette = palette(activity);
-        activity.setTheme(palette == NAVY ? R.style.Theme_GeneralsZHSettingsNavy
-            : palette == DAY ? R.style.Theme_GeneralsZHSettingsLight : R.style.Theme_GeneralsZHSettings);
+static void apply(Activity activity) {
+int palette = palette(activity);
+
+    activity.setTheme(palette == NAVY ? R.style.Theme_GeneralsZHSettingsNavy
+        : palette == DAY ? R.style.Theme_GeneralsZHSettingsLight
+        : R.style.Theme_GeneralsZHSettings);
+
+    int accentStyle;
+
+    switch (getColor(activity)) {
+        case BLUE:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentBlue;
+            break;
+        case PURPLE:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentPurple;
+            break;
+        case CYAN:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentCyan;
+            break;
+        case GREEN:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentGreen;
+            break;
+        case ORANGE:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentOrange;
+            break;
+        case RED:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentRed;
+            break;
+        case GOLD:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentGold;
+            break;
+        default:
+            accentStyle = R.style.ThemeOverlay_GeneralsZH_AccentPurple;
+            break;
     }
+
+    activity.getTheme().applyStyle(accentStyle, true);
+}
 
     static void applyBars(Activity activity) {
         Window window = activity.getWindow();
