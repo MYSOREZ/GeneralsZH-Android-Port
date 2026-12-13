@@ -63,8 +63,7 @@
     </style>
 
     <style name="ThemeOverlay.GeneralsZH.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">@color/gzh_surface_container_high</item>
-        <item name="colorPrimary">@color/gzh_primary</item>
+        <item name="colorSurface">@color/gzh_surface_container_high</item>        
         <item name="android:textColorPrimary">@color/gzh_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_on_surface_variant</item>
     </style>
@@ -75,8 +74,7 @@
          colours so they don't flash a light-grey Holo box on a near-black
          screen. -->
     <style name="Theme.GeneralsZH.AlertDialog" parent="android:Theme.Material.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/gzh_dialog_background</item>
-        <item name="android:colorAccent">@color/gzh_primary</item>
+        <item name="android:windowBackground">@drawable/gzh_dialog_background</item>        
         <item name="android:textColorPrimary">@color/gzh_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_on_surface_variant</item>
         <item name="android:textColorAlertDialogListItem">@color/gzh_on_surface</item>
@@ -124,21 +122,18 @@
     </style>
 
     <style name="ThemeOverlay.GeneralsZH.DialogNavy" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">@color/gzh_navy_surface_container_high</item>
-        <item name="colorPrimary">@color/gzh_navy_primary</item>
+        <item name="colorSurface">@color/gzh_navy_surface_container_high</item>        
         <item name="android:textColorPrimary">@color/gzh_navy_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_navy_on_surface_variant</item>
     </style>
     <style name="Theme.GeneralsZH.AlertDialogNavy" parent="android:Theme.Material.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/gzh_dialog_background_navy</item>
-        <item name="android:colorAccent">@color/gzh_navy_primary</item>
+        <item name="android:windowBackground">@drawable/gzh_dialog_background_navy</item>        
         <item name="android:textColorPrimary">@color/gzh_navy_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_navy_on_surface_variant</item>
         <item name="android:textColorAlertDialogListItem">@color/gzh_navy_on_surface</item>
     </style>
 
-    <style name="Theme.GeneralsZHSettingsLight" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/gzh_day_primary</item>
+    <style name="Theme.GeneralsZHSettingsLight" parent="Theme.Material3.Light.NoActionBar">        
         <item name="colorOnPrimary">@color/gzh_day_on_primary</item>
         <item name="colorPrimaryContainer">@color/gzh_day_primary_container</item>
         <item name="colorOnPrimaryContainer">@color/gzh_day_on_primary_container</item>
@@ -183,8 +178,7 @@
         <item name="android:textColorSecondary">@color/gzh_day_on_surface_variant</item>
     </style>
     <style name="Theme.GeneralsZH.AlertDialogLight" parent="android:Theme.Material.Light.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/gzh_dialog_background_day</item>
-        <item name="android:colorAccent">@color/gzh_day_primary</item>
+        <item name="android:windowBackground">@drawable/gzh_dialog_background_day</item>       
         <item name="android:textColorPrimary">@color/gzh_day_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_day_on_surface_variant</item>
         <item name="android:textColorAlertDialogListItem">@color/gzh_day_on_surface</item>
