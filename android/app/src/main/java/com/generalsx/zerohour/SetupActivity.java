@@ -456,10 +456,10 @@ public class SetupActivity extends Activity {
                 buildHotkeysSection(page);
                 break;
             case TAB_TOOLS:
-                //buildUpdatesSection(page);
                 buildModsSection(page);
+                buildPacksSection(page);
                 buildLogsSection(page);
-                buildDiagnosticsSection(page);              
+                buildDiagnosticsSection(page);
                 break;
             case TAB_HELP:
                 buildHelpSection(page);
@@ -999,6 +999,45 @@ public class SetupActivity extends Activity {
                 : getString(R.string.mods_home_enabled, modsOn),
             () -> startActivityForResult(new Intent(this, ModManagerActivity.class), REQUEST_MODS));
     }   
+    // Map and Control Bar libraries
+    private void buildPacksSection(LinearLayout page) {
+        LinearLayout card = UiKit.card(page);
+
+        UiKit.listRow(card, R.drawable.ic_gzh_folder,
+            getString(R.string.maps_title),
+            getString(R.string.maps_add_hint),
+            () -> openPackLibrary(MapLibraryActivity.class));
+
+        UiKit.divider(card);
+
+        UiKit.listRow(card, R.drawable.ic_gzh_folder,
+            getString(R.string.cb_title),
+            getString(R.string.cb_add_hint),
+            () -> openPackLibrary(ControlBarLibraryActivity.class));
+    }
+
+    private void openPackLibrary(Class<?> activityClass) {
+        String gamePath = getSavedGamePath();
+
+        if (gamePath == null || !new File(gamePath).isDirectory()) {
+            Toast.makeText(this,
+                R.string.setup_button_select_game_folder,
+                Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        if (!hasStorageAccess(this)) {
+            Toast.makeText(this,
+                R.string.setup_toast_grant_all_files,
+                Toast.LENGTH_LONG).show();
+            requestStorageAccess(this);
+            return;
+        }
+
+        Intent intent = new Intent(this, activityClass);
+        intent.putExtra(BasePacksActivity.EXTRA_GAME_DIR, gamePath);
+        startActivity(intent);
+    }
     // ------------------------------------------------------------ Logs entry
 
     private void buildLogsSection(LinearLayout page) {
