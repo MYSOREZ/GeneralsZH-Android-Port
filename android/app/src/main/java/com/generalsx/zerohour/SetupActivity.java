@@ -1148,8 +1148,8 @@ public class SetupActivity extends Activity {
     private void buildHotkeysSection(LinearLayout root) {
         LinearLayout content = UiKit.card(root);
         SwitchCompat hotkeys = UiKit.switchRow(content,
-            "أزرار الاختصارات على الشاشة",
-            "إظهار أزرار الاختصارات وزر الإعدادات ⚙ داخل اللعبة");
+            getString(R.string.setup_hotkeys_title),
+            getString(R.string.setup_hotkeys_help));
         final android.content.SharedPreferences prefs = getSharedPreferences("hotkeys", MODE_PRIVATE);
         hotkeys.setChecked(prefs.getBoolean("enabled", true));
         hotkeys.setOnCheckedChangeListener((button, checked) ->
