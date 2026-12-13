@@ -1306,8 +1306,8 @@ public class SetupActivity extends Activity {
         UiKit.caption(card, getString(R.string.setup_theme_color_help));
 
         int[] colors = {
-            R.color.gzh_purple_primary,
             R.color.gzh_blue_primary,
+            R.color.gzh_purple_primary,
             R.color.gzh_cyan_primary,
             R.color.gzh_green_primary,
             R.color.gzh_orange_primary,
@@ -1316,8 +1316,8 @@ public class SetupActivity extends Activity {
         };
 
         String[] names = {
-            getString(R.string.setup_theme_color_purple),
             getString(R.string.setup_theme_color_blue),
+            getString(R.string.setup_theme_color_purple),
             getString(R.string.setup_theme_color_cyan),
             getString(R.string.setup_theme_color_green),
             getString(R.string.setup_theme_color_orange),
