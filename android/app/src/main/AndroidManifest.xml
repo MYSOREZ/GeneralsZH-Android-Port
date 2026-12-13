@@ -138,6 +138,7 @@
         <activity
             android:name=".SetupActivity"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.GeneralsZHSettings"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
