@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Purple — Default -->
+    <color name="gzh_purple_primary">#B9AEEA</color>
+    <color name="gzh_purple_on_primary">#231B3F</color>
+    <color name="gzh_purple_primary_container">#38305C</color>
+    <color name="gzh_purple_on_primary_container">#E4DDFF</color>
+    <color name="gzh_purple_ripple_primary">#33B9AEEA</color>
+
+    <!-- Blue -->
+    <color name="gzh_blue_primary">#90CAF9</color>
+    <color name="gzh_blue_on_primary">#102A43</color>
+    <color name="gzh_blue_primary_container">#19476A</color>
+    <color name="gzh_blue_on_primary_container">#D1E8FF</color>
+    <color name="gzh_blue_ripple_primary">#3390CAF9</color>
+
+    <!-- Cyan -->
+    <color name="gzh_cyan_primary">#80DEEA</color>
+    <color name="gzh_cyan_on_primary">#00363D</color>
+    <color name="gzh_cyan_primary_container">#004F58</color>
+    <color name="gzh_cyan_on_primary_container">#B2EBF2</color>
+    <color name="gzh_cyan_ripple_primary">#3380DEEA</color>
+
+    <!-- Green -->
+    <color name="gzh_green_primary">#A5D6A7</color>
+    <color name="gzh_green_on_primary">#17351B</color>
+    <color name="gzh_green_primary_container">#28532D</color>
+    <color name="gzh_green_on_primary_container">#C8E6C9</color>
+    <color name="gzh_green_ripple_primary">#33A5D6A7</color>
+
+    <!-- Orange -->
+    <color name="gzh_orange_primary">#FFCC80</color>
+    <color name="gzh_orange_on_primary">#452B00</color>
+    <color name="gzh_orange_primary_container">#664000</color>
+    <color name="gzh_orange_on_primary_container">#FFE0B2</color>
+    <color name="gzh_orange_ripple_primary">#33FFCC80</color>
+
+    <!-- Red -->
+    <color name="gzh_red_primary">#EF9A9A</color>
+    <color name="gzh_red_on_primary">#4A1515</color>
+    <color name="gzh_red_primary_container">#702B2B</color>
+    <color name="gzh_red_on_primary_container">#FFCDD2</color>
+    <color name="gzh_red_ripple_primary">#33EF9A9A</color>
+
+    <!-- Gold -->
+    <color name="gzh_gold_primary">#FFD54F</color>
+    <color name="gzh_gold_on_primary">#3E2F00</color>
+    <color name="gzh_gold_primary_container">#604900</color>
+    <color name="gzh_gold_on_primary_container">#FFECB3</color>
+    <color name="gzh_gold_ripple_primary">#33FFD54F</color>
+
+</resources>
