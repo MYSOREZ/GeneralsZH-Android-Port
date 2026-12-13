@@ -180,6 +180,8 @@ public abstract class BasePacksActivity extends Activity {
     private TextView text(CharSequence s, float sp, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(s);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        t.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         t.setTextSize(sp);
         t.setTextColor(color);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
