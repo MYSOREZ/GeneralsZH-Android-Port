@@ -1565,7 +1565,49 @@ void OptionsMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void OptionsMenuUpdate( WindowLayout *layout, void *userData )
 {
+    if (!TheWindowManager || !TheNameKeyGenerator)
+        return;
 
+    GameWindow *valueWindows[] = {
+        TheWindowManager->winGetWindowFromId(nullptr,
+            TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:ValueMusicVolume")),
+        TheWindowManager->winGetWindowFromId(nullptr,
+            TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:ValueSFXVolume")),
+        TheWindowManager->winGetWindowFromId(nullptr,
+            TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:ValueVoiceVolume")),
+        TheWindowManager->winGetWindowFromId(nullptr,
+            TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:ValueGamma")),
+        TheWindowManager->winGetWindowFromId(nullptr,
+            TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:ValueScrollSpeed"))
+    };
+
+    GameWindow *sliders[] = {
+        sliderMusicVolume,
+        sliderSFXVolume,
+        sliderVoiceVolume,
+        sliderGamma,
+        sliderScrollSpeed
+    };
+
+    for (Int i = 0; i < 5; ++i)
+    {
+        if (!valueWindows[i] || !sliders[i])
+            continue;
+
+        Int position = GadgetSliderGetPosition(sliders[i]);
+
+        if (position < 0)
+            continue;
+
+        UnicodeString text;
+
+        if (i == 4)
+            text.format(L"%d.%dx", position / 100, (position % 100) / 10);
+        else
+            text.format(L"%d%%", position);
+
+        GadgetStaticTextSetText(valueWindows[i], text);
+    }
 }
 
 //-------------------------------------------------------------------------------------------------
