@@ -172,8 +172,7 @@
     </style>
 
     <style name="ThemeOverlay.GeneralsZH.DialogLight" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">@color/gzh_day_surface_container_high</item>
-        <item name="colorPrimary">@color/gzh_day_primary</item>
+        <item name="colorSurface">@color/gzh_day_surface_container_high</item>        
         <item name="android:textColorPrimary">@color/gzh_day_on_surface</item>
         <item name="android:textColorSecondary">@color/gzh_day_on_surface_variant</item>
     </style>
