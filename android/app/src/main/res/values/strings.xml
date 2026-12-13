@@ -394,6 +394,15 @@
     <string name="setup_appearance_system">System</string>
     <string name="setup_appearance_light">Day</string>
     <string name="setup_appearance_help">Changes only the launcher. Standard is the usual dark look; Navy is navy and gold; Day is light; System follows your phone (Day when it is light, Standard when it is dark). The game\'s graphics do not change.</string>
+    <string name="setup_theme_color_title">Theme Color</string>
+    <string name="setup_theme_color_help">Choose the accent color used across the launcher.</string>
+    <string name="setup_theme_color_purple">Purple</string>
+    <string name="setup_theme_color_blue">Blue</string>
+    <string name="setup_theme_color_cyan">Cyan</string>
+    <string name="setup_theme_color_green">Green</string>
+    <string name="setup_theme_color_orange">Orange</string>
+    <string name="setup_theme_color_red">Red</string>
+    <string name="setup_theme_color_gold">Gold</string>
     <string name="setup_cursor_size_label">Cursor size: %1$d%%</string>
     <string name="setup_switch_skip_intro">Skip intro movies</string>
     <string name="setup_switch_skip_intro_desc">EA logos, the intro and other movies before the menu are skipped; the game goes straight to loading. For both games, mods included.</string>
