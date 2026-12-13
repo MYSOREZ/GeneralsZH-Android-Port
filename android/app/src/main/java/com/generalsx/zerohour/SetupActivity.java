@@ -292,7 +292,7 @@ public class SetupActivity extends Activity {
         // of returning to its normal portrait-first state. Reset it every
         // time this screen comes back to the foreground; onLaunchGame()
         // re-applies the landscape lock itself the next time it's needed.
-        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         refreshStatus();
         refreshGeneralsOnlineStatus();
         loadDxvkConfigIntoEditor();
