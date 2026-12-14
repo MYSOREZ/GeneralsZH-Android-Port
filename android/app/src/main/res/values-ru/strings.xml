@@ -572,4 +572,8 @@
     <string name="replay_library_imported">Запись импортирована.</string>
     <string name="replay_library_import_failed">Ошибка импорта: %1$s</string>
     <string name="replay_library_share_failed">Не удалось поделиться записью: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Проверить запись</string>
+    <string name="replay_library_scope">Управление записями пока поддерживается только в Zero Hour. Выберите Zero Hour на главном экране, чтобы воспроизвести или проверить записи.</string>
 </resources>
