@@ -759,35 +759,29 @@ public class SetupActivity extends Activity {
     // Contact and problem reporting.
     private void buildContactSection(LinearLayout page) {
         LinearLayout card = UiKit.card(page);
-        UiKit.sectionHeader(card, R.drawable.ic_gzh_info,
-            "تواصل وإبلاغ عن مشكلة / Contact & Report", false);
-        UiKit.supporting(card,
-            "لأي مشكلة أو اقتراح، تواصل معي عبر تيليغرام وأرسل لقطة شاشة أو سجل الأخطاء (Log) إن أمكن.\n\n"
-            + "For any problem or suggestion, contact me on Telegram and include a screenshot or the log if possible.");
-        UiKit.listRow(card, R.drawable.ic_gzh_globe, "Telegram",
+        UiKit.sectionHeader(card, R.drawable.ic_gzh_info, getString(R.string.setup_contact_title), false);
+        UiKit.supporting(card, getString(R.string.setup_contact_help));
+        UiKit.listRow(card, R.drawable.ic_gzh_globe, getString(R.string.setup_contact_telegram),
             "https://t.me/Eng_Zain11",
-            () -> openSupportLink("https://t.me/Eng_Zain11"));        
+            () -> openSupportLink("https://t.me/Eng_Zain11"));
     }
-    // Rights and legal notice (replaces the upstream "Support the project" card).
+
     private void buildLegalSection(LinearLayout page) {
         LinearLayout card = UiKit.card(page);
-        UiKit.sectionHeader(card, R.drawable.ic_gzh_doc, "الحقوق والنشر / Legal Notice", false);
-        UiKit.listRow(card, R.drawable.ic_gzh_info, "Developer", "Eng Zain", null);
-        UiKit.listRow(card, R.drawable.ic_gzh_info, "Original port developer", "MYSOREZ", null);
+        UiKit.sectionHeader(card, R.drawable.ic_gzh_doc, getString(R.string.setup_legal_title), false);
+        UiKit.listRow(card, R.drawable.ic_gzh_info, getString(R.string.setup_legal_developer), "Eng Zain", null);
+        UiKit.listRow(card, R.drawable.ic_gzh_info, getString(R.string.setup_legal_original_developer), "MYSOREZ", null);
         UiKit.divider(card);
         UiKit.supporting(card,
-            "Command & Conquer: Generals — Zero Hour is © 2003 Electronic Arts Inc. Command & Conquer, Generals and Zero Hour are trademarks or registered trademarks of Electronic Arts Inc. All game assets remain the property of their respective rights holders.\n\n"
-            + "This is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by or produced by Electronic Arts, Westwood Studios or any other rights holder. No game assets are included or distributed by this app; you must supply your own legally obtained copy of the game.\n\n"
-            + "The engine source code originates from Electronic Arts' GPL v3 source release and from the community ports built on it, including TheSuperHackers, Fighter19, fbraz3/GeneralsX and MYSOREZ/GeneralsZH-Android-Port. EZ Generals is a derivative work of MYSOREZ/GeneralsZH-Android-Port. The upstream port and its contributors retain authorship and ownership of their work.\n\n"
-            + "EZ Generals' original additions are © 2026 Eng Zain and are released under the GNU General Public License version 3, together with Electronic Arts' additional terms. Nothing in this notice claims exclusive ownership of the base engine, the upstream port, the original game or its assets. You may study, modify and redistribute the GPL-covered source under those licences.\n\n"
-            + "Source code and licence: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (this version) and https://github.com/MYSOREZ/GeneralsZH-Android-Port (upstream).\n\n"
-            + "Third-party components include SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets and their dependencies. Each remains under its own licence and copyright; see the source tree and the corresponding projects for details.\n\n"
-            + "This software is provided \"as is\", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and non-infringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability arising from the use of this software.");
+            getString(R.string.setup_legal_p1) + "\n\n"
+            + getString(R.string.setup_legal_p2) + "\n\n"
+            + getString(R.string.setup_legal_p3) + "\n\n"
+            + getString(R.string.setup_legal_p4) + "\n\n"
+            + getString(R.string.setup_legal_p5) + "\n\n"
+            + getString(R.string.setup_legal_p6) + "\n\n"
+            + getString(R.string.setup_legal_p7));
     }
-    // GeneralsX @feature Android port 03/10/2026 README "Support the project", in the launcher.
-    // On the Help page, next to the version, rather than on Home: Home is for getting into the game,
-    // and nothing here should stand between a player and the Play button. Text, languages and
-    // entries all come from the published support.json (SupportLinks), none from this APK.
+
     private void buildSupportSection(LinearLayout page) {
         SupportLinks support = SupportLinks.load(this);
         if (support == null) {
