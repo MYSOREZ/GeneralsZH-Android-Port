@@ -2942,6 +2942,14 @@ public class SetupActivity extends Activity {
             getString(R.string.setup_card_online), false);
 
         onlineStatusView = UiKit.supporting(content, null);
+        onlineStatusView.setTextSize(13);
+        onlineStatusView.setPadding(UiKit.dp(this, 12), UiKit.dp(this, 10),
+            UiKit.dp(this, 12), UiKit.dp(this, 10));
+        android.graphics.drawable.GradientDrawable onlineStatusPanel =
+            new android.graphics.drawable.GradientDrawable();
+        onlineStatusPanel.setColor(UiKit.color(this, R.color.gzh_surface_container_high));
+        onlineStatusPanel.setCornerRadius(UiKit.dp(this, 12));
+        onlineStatusView.setBackground(onlineStatusPanel);
 
         // GeneralsX @feature Android port 27/09/2026 The service refuses a join between lobbies
         // whose anti-cheat differs (anticheat_id, JoinLobbyResult_AnticheatMismatch), and this
@@ -2964,9 +2972,12 @@ public class SetupActivity extends Activity {
             return;
         }
         String displayName = GeneralsOnlineActivity.getSignedInDisplayName(this);
-        onlineStatusView.setText(displayName != null
+        boolean signedIn = displayName != null;
+        onlineStatusView.setText(signedIn
             ? getString(R.string.setup_online_signed_in, displayName)
             : getString(R.string.setup_online_signed_out));
+        onlineStatusView.setTextColor(UiKit.color(this, signedIn
+            ? R.color.gzh_status_ok : R.color.gzh_on_surface_variant));
     }
 
     // GeneralsX @bugfix Android port 27/09/2026 The Options.ini the game reads lives in the shared
