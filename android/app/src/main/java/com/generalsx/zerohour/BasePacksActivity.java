@@ -146,8 +146,14 @@ public abstract class BasePacksActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+        cancelFlag.set(true);
+        hideBusy();
         io.shutdown();
+        super.onDestroy();
+    }
+
+    private boolean isUiActive() {
+        return !isFinishing() && !isDestroyed();
     }
 
     private void fatal(String msg) {
@@ -359,7 +365,7 @@ public abstract class BasePacksActivity extends Activity {
         if (pm == null) return;
         io.execute(() -> {
             final List<PackManager.Pack> packs = pm.list();
-            ui.post(() -> { if (!isFinishing()) render(packs); });
+            ui.post(() -> { if (isUiActive()) render(packs); });
         });
     }
 
@@ -433,6 +439,7 @@ public abstract class BasePacksActivity extends Activity {
             PackManager.Pack fresh = pm.find(p.id);
             final PackManager.Plan plan = fresh == null ? null : pm.plan(fresh);
             ui.post(() -> {
+                if (!isUiActive()) return;
                 if (plan == null) { refresh(); return; }
                 showPlan(p, plan);
             });
@@ -555,7 +562,9 @@ public abstract class BasePacksActivity extends Activity {
             long now = SystemClock.uptimeMillis();
             if (now - last < 120 && done != total) return;
             last = now;
-            ui.post(() -> updateBusy(label, done, total));
+            ui.post(() -> {
+                if (isUiActive()) updateBusy(label, done, total);
+            });
         }
     };
 
@@ -575,6 +584,7 @@ public abstract class BasePacksActivity extends Activity {
             final String msg = message;
             final Throwable err = error;
             ui.post(() -> {
+                if (!isUiActive()) return;
                 hideBusy();
                 working = false;
                 if (err != null) reportError(err);
