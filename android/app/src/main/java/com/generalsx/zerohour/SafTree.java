@@ -32,8 +32,11 @@ final class SafTree {
         int[] entryCounter = {0};
         Set<String> visitedDirectories = new HashSet<>();
         String rootId = DocumentsContract.getTreeDocumentId(tree);
+        if (prog.cancelled()) throw new PackManager.CancelledException();
+        if (rootId == null || rootId.isEmpty()) throw new IOException("selected folder has an invalid document id");
         visitedDirectories.add(rootId);
         walk(cr, tree, rootId, "", session, prog, fileCounter, entryCounter, visitedDirectories, 0);
+        if (prog.cancelled()) throw new PackManager.CancelledException();
     }
 
     private static void walk(ContentResolver cr, Uri tree, String docId, String rel,
