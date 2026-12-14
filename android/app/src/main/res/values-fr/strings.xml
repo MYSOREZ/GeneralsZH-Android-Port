@@ -520,4 +520,21 @@
     <string name="setup_langpack_update_done">Traduction mise à jour : %1$s</string>
     <string name="setup_switch_subtitles">Afficher les sous-titres</string>
     <string name="setup_switch_subtitles_desc">Le texte de ce qui est dit dans les missions et le Défi des généraux : les échanges radio, les piques des généraux. Le jeu a ces textes mais ne les a jamais affichés. Prend effet au prochain lancement du jeu. Activé par défaut si le texte du jeu est dans une langue installée chez vous.</string>
+
+    <!-- Legal notice, contact, and on-screen shortcut buttons -->
+    <string name="setup_legal_title">Mentions légales</string>
+    <string name="setup_legal_developer">Développeur</string>
+    <string name="setup_legal_original_developer">Développeur du port d’origine</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour est © 2003 Electronic Arts Inc. Command &amp; Conquer, Generals et Zero Hour sont des marques commerciales ou déposées d’Electronic Arts Inc. Tous les éléments du jeu restent la propriété de leurs ayants droit respectifs.</string>
+    <string name="setup_legal_p2">Il s’agit d’un projet de fans non officiel et non commercial. Il n’est ni affilié à Electronic Arts, Westwood Studios ou à d’autres ayants droit, ni approuvé, financé ou produit par eux. Cette application ne contient ni ne distribue aucun élément du jeu ; vous devez fournir votre propre copie du jeu obtenue légalement.</string>
+    <string name="setup_legal_p3">Le code source du moteur provient de la publication sous GPL v3 d’Electronic Arts et des ports communautaires qui en sont issus, notamment TheSuperHackers, Fighter19, fbraz3/GeneralsX et MYSOREZ/GeneralsZH-Android-Port. EZ Generals est une œuvre dérivée de MYSOREZ/GeneralsZH-Android-Port. Les auteurs et contributeurs du port d’origine conservent la paternité et les droits sur leurs travaux.</string>
+    <string name="setup_legal_p4">Les ajouts originaux d’EZ Generals sont © 2026 Eng Zain et sont publiés sous GNU General Public License version 3, avec les conditions supplémentaires d’Electronic Arts. Cet avis ne revendique aucune propriété exclusive sur le moteur de base, le port d’origine, le jeu original ou ses ressources. Vous pouvez étudier, modifier et redistribuer le code source couvert par la GPL conformément à ces licences.</string>
+    <string name="setup_legal_p5">Code source et licence : https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (cette version) et https://github.com/MYSOREZ/GeneralsZH-Android-Port (projet amont).</string>
+    <string name="setup_legal_p6">Les composants tiers comprennent SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets et leurs dépendances. Chacun conserve ses propres conditions de licence et droits d’auteur ; consultez le code source et les projets concernés pour plus de détails.</string>
+    <string name="setup_legal_p7">Ce logiciel est fourni « en l’état », sans garantie d’aucune sorte, expresse ou implicite, notamment de qualité marchande, d’adéquation à un usage particulier et d’absence de contrefaçon. En aucun cas les auteurs ou titulaires des droits ne pourront être tenus responsables de réclamations, dommages ou autres responsabilités résultant de son utilisation.</string>
+    <string name="setup_contact_title">Contact et signalement d’un problème</string>
+    <string name="setup_contact_help">En cas de problème ou de suggestion, contactez-moi sur Telegram et joignez si possible une capture d’écran ou le journal.</string>
+    <string name="setup_contact_telegram">Telegram</string>
+    <string name="setup_hotkeys_title">Boutons de raccourci à l’écran</string>
+    <string name="setup_hotkeys_help">Afficher les boutons de raccourci et le bouton des paramètres ⚙ dans le jeu.</string>
 </resources>
