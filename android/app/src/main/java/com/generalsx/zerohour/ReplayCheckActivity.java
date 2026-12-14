@@ -179,6 +179,7 @@ public class ReplayCheckActivity extends Activity {
         LinearLayout listCard = UiKit.card(page);
         UiKit.sectionHeader(listCard, R.drawable.ic_gzh_play,
             getString(R.string.replaycheck_pick), false);
+        UiKit.supporting(listCard, getString(R.string.replay_library_scope));
         searchInput = new EditText(this);
         searchInput.setSingleLine(true);
         searchInput.setHint(R.string.mods_search_hint);
@@ -513,7 +514,14 @@ public class ReplayCheckActivity extends Activity {
         return getString(R.string.replaycheck_result_match, replay, matched, checkpoints, frames, seconds);
     }
 
+    private boolean ensureReplayGameSelected() {
+        if (SetupActivity.GAME_ZERO_HOUR.equals(SetupActivity.getSelectedGame(this))) return true;
+        Toast.makeText(this, R.string.replay_library_scope, Toast.LENGTH_LONG).show();
+        return false;
+    }
+
     private void playNormally(File replay) {
+        if (!ensureReplayGameSelected()) return;
         // Ordinary playback must not inherit the checksum screen's auto-quit or trace markers.
         clearCheckMarkers(this);
         Intent intent = new Intent(this, GeneralsZHActivity.class);
@@ -532,6 +540,7 @@ public class ReplayCheckActivity extends Activity {
     }
 
     private void launch(File replay) {
+        if (!ensureReplayGameSelected()) return;
         String gamePath = SetupActivity.getSavedGamePath(this, SetupActivity.GAME_ZERO_HOUR);
         if (gamePath == null) {
             Toast.makeText(this, R.string.replaycheck_no_game_folder, Toast.LENGTH_LONG).show();
