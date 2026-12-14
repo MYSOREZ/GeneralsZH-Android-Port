@@ -614,11 +614,11 @@ public abstract class BasePacksActivity extends Activity {
         if (working || planning || selectedPackIds.isEmpty()) return;
         final Set<String> ids = new LinkedHashSet<>(selectedPackIds);
         dialog()
-                .setTitle(R.string.lib_remove_title)
+                .setTitle(getString(R.string.lib_remove_title, ids.size()))
                 .setMessage(R.string.lib_remove_msg)
                 .setNegativeButton(R.string.lib_cancel, null)
                 .setPositiveButton(R.string.lib_remove, (d, w) -> runBusy(
-                        String.valueOf(ids.size()), prog -> {
+                        getString(R.string.lib_remove), prog -> {
                             IOException failures = null;
                             for (String id : ids) {
                                 try {
