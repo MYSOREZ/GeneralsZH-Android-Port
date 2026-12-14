@@ -544,11 +544,22 @@ public abstract class BasePacksActivity extends Activity {
             if (w.startsWith("duplicate:")) sb.append('\n').append(getString(R.string.lib_warn_duplicate, w.substring(10)));
         }
         TextView body = text(sb.length() == 0 ? getString(R.string.lib_details_empty) : sb.toString().trim(), 14, TEXT, false);
-        body.setPadding(dp(22), dp(8), dp(22), dp(8));
+        body.setPadding(dp(22), dp(12), dp(22), dp(12));
         body.setTextIsSelectable(true);
         ScrollView sv = new ScrollView(this);
-        sv.addView(body);
-        dialog().setTitle(p.name).setView(sv).setPositiveButton(R.string.lib_close, null).show();
+        sv.setFillViewport(true);
+        sv.setVerticalScrollBarEnabled(true);
+        sv.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+        sv.addView(body, new ScrollView.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        AlertDialog details = dialog().setTitle(p.name).setView(sv)
+                .setPositiveButton(R.string.lib_close, null).create();
+        details.show();
+        int screenHeight = getResources().getDisplayMetrics().heightPixels;
+        int maxHeight = Math.max(dp(180), (int) (screenHeight * 0.62f));
+        sv.getLayoutParams().height = Math.min(sv.getChildAt(0).getMeasuredHeight(), maxHeight);
+        sv.requestLayout();
     }
 
     /* ----------------------------------------------------------- busy + work */
