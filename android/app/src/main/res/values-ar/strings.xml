@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">تشغيل فحص التسجيل</string>
     <string name="replay_library_scope">إدارة التسجيلات تدعم Zero Hour حالياً فقط. اختر Zero Hour من الصفحة الرئيسية لتشغيل هذه التسجيلات أو فحصها.</string>
+    <string name="hotkey_editor_title">محرر أزرار الاختصارات</string>
+    <string name="hotkey_editor_hint">اسحب الأزرار لتحريكها، ثم اختر أحدها لتعديل حجمه وشفافيته.</string>
+    <string name="hotkey_editor_select">اختر زرّاً من المعاينة</string>
+    <string name="hotkey_editor_width">العرض</string>
+    <string name="hotkey_editor_height">الارتفاع</string>
+    <string name="hotkey_editor_opacity">الشفافية</string>
+    <string name="hotkey_editor_save">حفظ التخطيط</string>
+    <string name="hotkey_editor_cancel">إلغاء</string>
+    <string name="hotkey_editor_saved">تم حفظ التخطيط، وسيُستخدم عند تشغيل اللعبة التالية.</string>
+    <string name="hotkey_editor_save_failed">تعذّر حفظ التخطيط</string>
+    <string name="hotkey_editor_load_failed">تعذّر فتح تخطيط الأزرار</string>
+    <string name="setup_hotkeys_editor">محرر أزرار الاختصارات</string>
 </resources>
