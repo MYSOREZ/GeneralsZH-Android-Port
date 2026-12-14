@@ -13,6 +13,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -832,10 +833,20 @@ public final class PackManager {
             throw new IOException(e);
         }
         File tmp = new File(dir, "pack.json.tmp");
-        try (OutputStream os = new FileOutputStream(tmp)) {
+        File destination = new File(dir, "pack.json");
+        try (FileOutputStream os = new FileOutputStream(tmp)) {
             os.write(o.toString().getBytes(StandardCharsets.UTF_8));
+            os.flush();
+            os.getFD().sync();
         }
-        Files.move(tmp.toPath(), new File(dir, "pack.json").toPath(), StandardCopyOption.REPLACE_EXISTING);
+        try {
+            Files.move(tmp.toPath(), destination.toPath(),
+                    StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (AtomicMoveNotSupportedException unsupported) {
+            // Some document-backed or unusual filesystems do not support atomic
+            // rename. Keep the replacement path as a compatibility fallback.
+            Files.move(tmp.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     private static JSONArray toArray(List<String> l) {
