@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">Laranja</string>
     <string name="setup_theme_color_red">Vermelho</string>
     <string name="setup_theme_color_gold">Dourado</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Importar</string>
+    <string name="replay_library_sort">Ordenar</string>
+    <string name="replay_library_search_empty">Nenhum replay corresponde à pesquisa.</string>
+    <string name="replay_library_play">Reproduzir replay</string>
+    <string name="replay_library_rename">Renomear</string>
+    <string name="replay_library_rename_title">Renomear replay</string>
+    <string name="replay_library_rename_exists">Já existe um replay com esse nome.</string>
+    <string name="replay_library_rename_failed">Não foi possível renomear o replay.</string>
+    <string name="replay_library_delete_title">Excluir replay?</string>
+    <string name="replay_library_delete_message">Excluir “%1$s” permanentemente?</string>
+    <string name="replay_library_delete_selected">Excluir (%1$d)</string>
+    <string name="replay_library_delete_many_title">Excluir %1$d replays?</string>
+    <string name="replay_library_delete_many_message">Isso excluirá permanentemente os replays selecionados.</string>
+    <string name="replay_library_delete_failed">Não foi possível excluir %1$d replay(s).</string>
+    <string name="replay_library_import_bad_type">Escolha um arquivo de replay .rep.</string>
+    <string name="replay_library_import_folder_failed">Não foi possível criar a pasta Replays.</string>
+    <string name="replay_library_duplicate">Este replay já está na sua biblioteca: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Não foi possível verificar duplicatas: %1$s</string>
+    <string name="replay_library_imported">Replay importado.</string>
+    <string name="replay_library_import_failed">Falha ao importar: %1$s</string>
+    <string name="replay_library_share_failed">Não foi possível compartilhar o replay: %1$s</string>
 </resources>
