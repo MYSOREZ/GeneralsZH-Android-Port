@@ -292,7 +292,10 @@ public class SetupActivity extends Activity {
         // of returning to its normal portrait-first state. Reset it every
         // time this screen comes back to the foreground; onLaunchGame()
         // re-applies the landscape lock itself the next time it's needed.
-        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        // Return to the device's normal orientation policy after the game or
+        // a child screen. On phones this is portrait-first, but tablets and
+        // rotated devices can use the launcher's responsive landscape layout.
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         refreshStatus();
         refreshGeneralsOnlineStatus();
         loadDxvkConfigIntoEditor();
