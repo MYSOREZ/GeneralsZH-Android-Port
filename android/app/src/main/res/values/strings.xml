@@ -553,4 +553,25 @@
     <string name="setup_contact_title">Contact &amp; Report a Problem</string>
     <string name="setup_contact_help">For any problem or suggestion, contact me on Telegram and include a screenshot or the log if possible.</string>
     <string name="setup_contact_telegram">Telegram</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Import</string>
+    <string name="replay_library_sort">Sort</string>
+    <string name="replay_library_play">Play replay</string>
+    <string name="replay_library_rename">Rename</string>
+    <string name="replay_library_rename_title">Rename replay</string>
+    <string name="replay_library_rename_exists">A replay with that name already exists.</string>
+    <string name="replay_library_rename_failed">Could not rename replay.</string>
+    <string name="replay_library_delete_title">Delete replay?</string>
+    <string name="replay_library_delete_message">Permanently delete “%1$s”?</string>
+    <string name="replay_library_delete_many_title">Delete %1$d replays?</string>
+    <string name="replay_library_delete_many_message">This permanently deletes the selected replay files.</string>
+    <string name="replay_library_delete_failed">Could not delete %1$d replay(s).</string>
+    <string name="replay_library_import_bad_type">Choose a .rep replay file.</string>
+    <string name="replay_library_import_folder_failed">Could not create the Replays folder.</string>
+    <string name="replay_library_duplicate">This replay is already in your library: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Could not check for duplicate replay: %1$s</string>
+    <string name="replay_library_imported">Replay imported.</string>
+    <string name="replay_library_import_failed">Import failed: %1$s</string>
+    <string name="replay_library_share_failed">Could not share replay: %1$s</string>
 </resources>
