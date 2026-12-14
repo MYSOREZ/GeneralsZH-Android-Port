@@ -569,4 +569,8 @@
     <string name="replay_library_imported">Запис імпортовано.</string>
     <string name="replay_library_import_failed">Помилка імпорту: %1$s</string>
     <string name="replay_library_share_failed">Не вдалося поділитися записом: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Перевірити запис</string>
+    <string name="replay_library_scope">Керування записами наразі підтримує лише Zero Hour. Виберіть Zero Hour на головному екрані, щоб відтворити або перевірити записи.</string>
 </resources>
