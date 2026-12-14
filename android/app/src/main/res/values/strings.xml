@@ -557,6 +557,7 @@
     <!-- Replay library management -->
     <string name="replay_library_import">Import</string>
     <string name="replay_library_sort">Sort</string>
+    <string name="replay_library_search_empty">No replays match your search.</string>
     <string name="replay_library_play">Play replay</string>
     <string name="replay_library_rename">Rename</string>
     <string name="replay_library_rename_title">Rename replay</string>
