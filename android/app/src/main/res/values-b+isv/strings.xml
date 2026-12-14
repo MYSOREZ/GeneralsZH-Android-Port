@@ -569,4 +569,8 @@
     <string name="replay_library_imported">Zapis importovan.</string>
     <string name="replay_library_import_failed">Import ne uspel: %1$s</string>
     <string name="replay_library_share_failed">Ne moglo se podeliti zapis: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Proveriti zapis</string>
+    <string name="replay_library_scope">Upravjanje zapisami poddrži sejčas tolko Zero Hour. Vyberite Zero Hour na domašnej stranici, da igrati ili proveriti zapisy.</string>
 </resources>
