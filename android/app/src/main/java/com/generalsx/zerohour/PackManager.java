@@ -373,8 +373,26 @@ public final class PackManager {
 
     public synchronized ImportSession beginImport(String displayName) throws IOException {
         if (!root.isDirectory() && !root.mkdirs()) throw new IOException("cannot create " + root);
-        File dir = new File(root, ".incoming-" + Long.toString(System.nanoTime(), 36));
-        return new ImportSession(dir, displayName == null || displayName.trim().isEmpty() ? "Imported pack" : displayName.trim());
+        File dir = null;
+        for (int attempt = 0; attempt < 32; attempt++) {
+            String suffix = Long.toString(System.nanoTime(), 36) + "-" + attempt;
+            File candidate = new File(root, ".incoming-" + suffix);
+            if (candidate.mkdir()) {
+                dir = candidate;
+                break;
+            }
+            if (candidate.exists()) continue;
+            throw new IOException("cannot create import session: " + candidate);
+        }
+        if (dir == null) throw new IOException("cannot allocate a unique import session");
+        try {
+            String name = displayName == null || displayName.trim().isEmpty()
+                    ? "Imported pack" : displayName.trim();
+            return new ImportSession(dir, name);
+        } catch (IOException | RuntimeException error) {
+            deleteRecursive(dir);
+            throw error;
+        }
     }
 
     private String freshId(String name) {
