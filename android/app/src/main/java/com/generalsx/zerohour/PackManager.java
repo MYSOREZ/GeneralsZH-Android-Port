@@ -279,6 +279,10 @@ public final class PackManager {
             File out = new File(files, rel);
             String canon = out.getCanonicalPath();
             if (!canon.startsWith(canonicalFiles + File.separator)) return;
+            // Never silently overwrite an earlier archive/tree entry with the same path.
+            // Rejecting duplicates keeps byte/file accounting accurate and prevents an
+            // ambiguous pack from hiding content based on entry order.
+            if (out.exists()) throw new IOException("duplicate file path: " + rel);
             File parent = out.getParentFile();
             if (parent != null && !parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
             if (files.getUsableSpace() < MIN_FREE_BYTES) throw new IOException("not enough free space");
