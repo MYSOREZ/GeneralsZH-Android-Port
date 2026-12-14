@@ -48,6 +48,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -109,12 +110,37 @@ final class UiKit {
         ScrollView scroll = new ScrollView(c);
         scroll.setClipToPadding(false);
         scroll.setFillViewport(true);
+
+        // Keep cards comfortable to read on tablets and landscape screens.
+        // The scroll viewport and bottom navigation remain full-width; only
+        // the page column is capped and centered. On phones it naturally
+        // expands to the available width.
+        FrameLayout pageFrame = new FrameLayout(c);
         LinearLayout column = new LinearLayout(c);
         column.setOrientation(LinearLayout.VERTICAL);
         int gutter = dim(c, R.dimen.gzh_gutter);
         column.setPadding(gutter, dp(c, 4), gutter, dim(c, R.dimen.gzh_card_gap));
-        scroll.addView(column, new ScrollView.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        FrameLayout.LayoutParams columnLp = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        pageFrame.addView(column, columnLp);
+        pageFrame.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                             oldLeft, oldTop, oldRight, oldBottom) -> {
+            int available = right - left;
+            if (available > 0) {
+                int maxWidth = dp(c, 760);
+                int targetWidth = Math.min(available, maxWidth);
+                ViewGroup.LayoutParams lp = column.getLayoutParams();
+                if (lp.width != targetWidth) {
+                    lp.width = targetWidth;
+                    column.setLayoutParams(lp);
+                }
+            }
+        });
+
+        scroll.addView(pageFrame, new ScrollView.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         host.addView(scroll, new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return column;
