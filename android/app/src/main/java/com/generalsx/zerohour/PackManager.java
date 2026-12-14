@@ -609,9 +609,14 @@ public final class PackManager {
         validateActivationSources(p, chosen);
 
         if (exclusive()) {
+            List<Pack> activePacks = new ArrayList<>();
             for (Pack other : list()) {
-                if (other.isActive() && !other.id.equals(p.id)) deactivateLocked(other, prog);
+                if (other.isActive() && !other.id.equals(p.id)) activePacks.add(other);
             }
+            // Validate every pack that will be switched off before changing the
+            // first one. This catches missing/orphaned recovery data early.
+            validateExclusiveDeactivationSources(activePacks);
+            for (Pack other : activePacks) deactivateLocked(other, prog);
         }
 
         Map<String, String> present = targetNames();
@@ -675,6 +680,55 @@ public final class PackManager {
         p.activatedAt = System.currentTimeMillis();
         p.planned.clear();
         save(p);
+    }
+
+    /**
+     * Read-only preflight for an exclusive switch. Every live root must still
+     * exist, or have its original backup available for a retry-safe restore.
+     * Backup directories may not contain unreferenced entries.
+     */
+    private void validateExclusiveDeactivationSources(List<Pack> packs) throws IOException {
+        for (Pack pack : packs) {
+            Set<String> placed = new HashSet<>();
+            for (String rootName : pack.placed) placed.add(rootName.toLowerCase(Locale.ROOT));
+            Set<String> backups = new HashSet<>();
+            for (String backupName : pack.backups) {
+                String key = backupName.toLowerCase(Locale.ROOT);
+                if (!placed.contains(key) || !backups.add(key)) {
+                    throw new IOException("inconsistent backup manifest for pack: " + pack.id);
+                }
+            }
+
+            File backupRoot = backupDir(pack.id);
+            if (backupRoot.exists()) {
+                if (!backupRoot.isDirectory()) throw new IOException("backup path is not a directory: " + backupRoot);
+                File[] entries = backupRoot.listFiles();
+                if (entries == null) throw new IOException("cannot inspect backups: " + backupRoot);
+                for (File entry : entries) {
+                    if (!backups.contains(entry.getName().toLowerCase(Locale.ROOT))) {
+                        throw new IOException("unreferenced recovery backup: " + entry);
+                    }
+                }
+            }
+
+            for (String rootName : pack.placed) {
+                File live = new File(target, rootName);
+                File saved = backups.contains(rootName.toLowerCase(Locale.ROOT))
+                        ? new File(backupRoot, findBackupName(pack, rootName)) : null;
+                if (saved == null) {
+                    if (!live.exists()) throw new IOException("active pack entry is missing: " + live);
+                } else if (!saved.exists() && !live.exists()) {
+                    throw new IOException("missing both live entry and original backup: " + live);
+                }
+            }
+        }
+    }
+
+    private static String findBackupName(Pack pack, String rootName) {
+        for (String backup : pack.backups) {
+            if (backup.equalsIgnoreCase(rootName)) return backup;
+        }
+        return rootName;
     }
 
     /**
