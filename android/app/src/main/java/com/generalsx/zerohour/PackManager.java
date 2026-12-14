@@ -425,7 +425,14 @@ public final class PackManager {
 
     /* ---------------------------------------------------------------- scanning */
 
-    private static void walk(File base, String rel, List<String> out) throws IOException {
+    private static final int MAX_SCAN_DEPTH = 64;
+    private static final int MAX_SCAN_ENTRIES = 200_000;
+
+    private static void walk(File base, String rel, List<String> out,
+                             int depth, int[] entryCounter) throws IOException {
+        if (depth > MAX_SCAN_DEPTH) {
+            throw new IOException("imported content is nested too deeply");
+        }
         File dir = rel.isEmpty() ? base : new File(base, rel);
         File[] kids = dir.listFiles();
         if (kids == null) {
@@ -433,8 +440,12 @@ public final class PackManager {
         }
         Arrays.sort(kids);
         for (File k : kids) {
+            if (++entryCounter[0] > MAX_SCAN_ENTRIES) {
+                throw new IOException("imported content contains too many entries");
+            }
             String r = rel.isEmpty() ? k.getName() : rel + "/" + k.getName();
-            if (k.isDirectory()) walk(base, r, out); else if (k.isFile()) out.add(r);
+            if (k.isDirectory()) walk(base, r, out, depth + 1, entryCounter);
+            else if (k.isFile()) out.add(r);
             else throw new IOException("unsupported imported filesystem entry: " + k);
         }
     }
@@ -454,7 +465,7 @@ public final class PackManager {
 
     static void scanMaps(File filesDir, Pack p) throws IOException {
         List<String> all = new ArrayList<>();
-        walk(filesDir, "", all);
+        walk(filesDir, "", all, 0, new int[]{0});
         Map<String, List<String>> mapsByDir = new TreeMap<>();
         for (String f : all) {
             if (f.toLowerCase(Locale.ROOT).endsWith(".map")) {
