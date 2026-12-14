@@ -1102,21 +1102,19 @@ public final class PackManager {
         return true;
     }
 
-    private static void validateRootName(String name) throws IOException {
+    static boolean isSafePackRootName(String name, Kind packKind) {
         if (!safeStoredPath(name, false) || name.indexOf('/') >= 0
                 || name.equalsIgnoreCase("pack.json") || name.equalsIgnoreCase("files")
-                || name.equalsIgnoreCase("backup")) {
-            throw new IOException("unsafe pack root name");
-        }
-    }
-
-    private static void validateRootName(String name, Kind packKind) throws IOException {
-        validateRootName(name);
+                || name.equalsIgnoreCase("backup")) return false;
         // Control-bar packs are stored below gameDir/Packs/ControlBar while
         // their live target is gameDir itself. Replacing the Packs directory
         // would move the library containing the pack and its recovery backups.
-        if (packKind == Kind.CONTROLBAR && name.equalsIgnoreCase("Packs")) {
-            throw new IOException("control-bar packs cannot replace the pack library directory");
+        return packKind != Kind.CONTROLBAR || !name.equalsIgnoreCase("Packs");
+    }
+
+    private static void validateRootName(String name, Kind packKind) throws IOException {
+        if (!isSafePackRootName(name, packKind)) {
+            throw new IOException("unsafe pack root name");
         }
     }
 
