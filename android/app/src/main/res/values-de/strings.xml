@@ -535,4 +535,7 @@
     <string name="setup_contact_title">Kontakt und Problem melden</string>
     <string name="setup_contact_help">Bei Problemen oder Vorschlägen kontaktiere mich bitte über Telegram und füge nach Möglichkeit einen Screenshot oder das Protokoll hinzu.</string>
     <string name="setup_contact_telegram">Telegram</string>
+
+    <string name="setup_hotkeys_title">Bildschirm-Schnellzugriffstasten</string>
+    <string name="setup_hotkeys_help">Schnellzugriffstasten und die Einstellungsschaltfläche ⚙ im Spiel anzeigen.</string>
 </resources>
