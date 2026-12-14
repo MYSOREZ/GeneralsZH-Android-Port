@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">检查录像</string>
     <string name="replay_library_scope">录像管理目前仅支持 Zero Hour。请在主页选择 Zero Hour 以播放或检查这些录像。</string>
+    <string name="hotkey_editor_title">快捷按钮编辑器</string>
+    <string name="hotkey_editor_hint">拖动按钮可移动位置，选择按钮可调整大小和不透明度。</string>
+    <string name="hotkey_editor_select">在预览中选择一个按钮</string>
+    <string name="hotkey_editor_width">宽度</string>
+    <string name="hotkey_editor_height">高度</string>
+    <string name="hotkey_editor_opacity">不透明度</string>
+    <string name="hotkey_editor_save">保存布局</string>
+    <string name="hotkey_editor_cancel">取消</string>
+    <string name="hotkey_editor_saved">布局已保存，下次启动游戏时将使用。</string>
+    <string name="hotkey_editor_save_failed">无法保存布局</string>
+    <string name="hotkey_editor_load_failed">无法打开按钮布局</string>
+    <string name="setup_hotkeys_editor">快捷按钮编辑器</string>
 </resources>
