@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared pack library strings -->
+    <string name="lib_add_title">Додати вміст</string>
+    <string name="lib_from_folder">Вибрати папку</string>
+    <string name="lib_from_zip">Вибрати ZIP</string>
+    <string name="lib_library_title">Бібліотека</string>
+    <string name="lib_details">Докладніше</string>
+    <string name="lib_remove">Видалити</string>
+    <string name="lib_close">Закрити</string>
+    <string name="lib_cancel">Скасувати</string>
+    <string name="lib_working">Виконується…</string>
+    <string name="lib_importing">Додавання «%1$s»</string>
+    <string name="lib_busy_on">Увімкнення «%1$s»</string>
+    <string name="lib_busy_off">Вимкнення «%1$s»</string>
+    <string name="lib_busy_remove">Видалення «%1$s»</string>
+    <string name="lib_added">Додано «%1$s»</string>
+    <string name="lib_cancelled">Скасовано</string>
+    <string name="lib_error">Сталася помилка: %1$s</string>
+    <string name="lib_no_game_dir">Папку гри не вибрано. Спочатку виберіть її в налаштуваннях.</string>
+    <string name="lib_need_storage">Потрібен доступ до всіх файлів. Надайте його в налаштуваннях і повторіть спробу.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">УВІМКНЕНО</string>
+    <string name="lib_nothing_installable">Усі елементи цього пакета конфліктують із наявними, тому встановлювати нічого.</string>
+    <string name="lib_conflict_title">Деякі елементи вже існують</string>
+    <string name="lib_conflict_pack">%1$s — використовується пакетом «%2$s»</string>
+    <string name="lib_conflict_existing">%1$s — уже є в папці гри</string>
+    <string name="lib_conflict_more">…і ще %1$d</string>
+    <string name="lib_conflict_hint_replace">Заміна тимчасово збереже наявний елемент і відновить його після вимкнення цього пакета.</string>
+    <string name="lib_btn_replace">Замінити (%1$d)</string>
+    <string name="lib_btn_rest">Встановити решту (%1$d)</string>
+    <string name="lib_switch_off_note">Також буде вимкнено: %1$s</string>
+    <string name="lib_remove_title">Видалити «%1$s»?</string>
+    <string name="lib_remove_msg">Якщо пакет увімкнено, спочатку його буде вимкнено: додані ним файли буде видалено, а замінені — відновлено. Потім збережену копію буде видалено.</string>
+    <string name="lib_limit_title">Недостатньо місця</string>
+    <string name="lib_limit_msg">Для цього потрібно %1$d із %2$d слотів. Спочатку вимкніть або видаліть інший пакет.</string>
+    <string name="lib_warn_duplicate">Пропущено дублікат: %1$s</string>
+    <string name="lib_details_empty">Немає даних для показу.</string>
+
+    <!-- Map library -->
+    <string name="maps_title">Бібліотека мап</string>
+    <string name="maps_add_hint">Виберіть папку з однією або кількома мапами або ZIP-архів. Вміст спочатку перевіряється та зберігається; у гру він потрапляє лише після ввімкнення пакета, а вимкнення видаляє саме додані ним файли.</string>
+    <string name="maps_live_title">Зараз у грі</string>
+    <string name="maps_slots">Використано %1$d із %2$d слотів мап</string>
+    <string name="maps_empty">Пакетів мап поки немає. Додайте папку або ZIP вище.</string>
+    <string name="maps_none_found">Мап не знайдено. Мапа — це файл .map, зазвичай у власній папці.</string>
+    <plurals name="maps_count">
+        <item quantity="one">%d мапа</item>
+        <item quantity="other">%d мап</item>
+    </plurals>
+
+    <!-- Control bar styles -->
+    <string name="cb_title">Стилі панелі керування</string>
+    <string name="cb_add_hint">Виберіть папку або ZIP із BIG-архівами панелі керування. Одночасно може бути ввімкнений лише один стиль: під час перемикання попередній вимикається, а замінений файл гри відновлюється.</string>
+    <string name="cb_live_title">Активний стиль</string>
+    <string name="cb_live_none">Немає — гра використовує власну панель керування</string>
+    <string name="cb_empty">Стилів поки немає. Додайте папку або ZIP вище.</string>
+    <string name="cb_none_found">BIG-архівів не знайдено.</string>
+    <plurals name="cb_count">
+        <item quantity="one">%d архів</item>
+        <item quantity="other">%d архіви</item>
+    </plurals>
+</resources>
