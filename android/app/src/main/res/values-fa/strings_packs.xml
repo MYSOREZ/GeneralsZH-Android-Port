@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">افزودن محتوا</string>
+    <string name="lib_from_folder">انتخاب پوشه</string>
+    <string name="lib_from_zip">انتخاب ZIP</string>
+    <string name="lib_library_title">کتابخانه</string>
+    <string name="lib_details">جزئیات</string>
+    <string name="lib_remove">حذف</string>
+    <string name="lib_close">بستن</string>
+    <string name="lib_cancel">لغو</string>
+    <string name="lib_working">در حال پردازش…</string>
+    <string name="lib_importing">در حال افزودن «%1$s»</string>
+    <string name="lib_busy_on">در حال فعال‌کردن «%1$s»</string>
+    <string name="lib_busy_off">در حال غیرفعال‌کردن «%1$s»</string>
+    <string name="lib_busy_remove">در حال حذف «%1$s»</string>
+    <string name="lib_added">«%1$s» اضافه شد</string>
+    <string name="lib_cancelled">لغو شد</string>
+    <string name="lib_error">خطایی رخ داد: %1$s</string>
+    <string name="lib_no_game_dir">پوشه بازی تنظیم نشده است. ابتدا آن را در تنظیمات انتخاب کنید.</string>
+    <string name="lib_need_storage">دسترسی به همه فایل‌ها لازم است. آن را در تنظیمات فعال کنید و دوباره تلاش کنید.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">روشن</string>
+    <string name="lib_nothing_installable">همه موارد این بسته با موارد موجود تداخل دارند و چیزی برای نصب باقی نمانده است.</string>
+    <string name="lib_conflict_title">برخی موارد از قبل وجود دارند</string>
+    <string name="lib_conflict_pack">%1$s — در حال استفاده توسط «%2$s»</string>
+    <string name="lib_conflict_existing">%1$s — از قبل در پوشه بازی وجود دارد</string>
+    <string name="lib_conflict_more">…و %1$d مورد دیگر</string>
+    <string name="lib_conflict_hint_replace">جایگزینی، مورد موجود را موقتاً کنار می‌گذارد و هنگام غیرفعال‌کردن این بسته آن را بازمی‌گرداند.</string>
+    <string name="lib_btn_replace">جایگزینی (%1$d)</string>
+    <string name="lib_btn_rest">نصب بقیه (%1$d)</string>
+    <string name="lib_switch_off_note">این موارد نیز غیرفعال می‌شوند: %1$s</string>
+    <string name="lib_remove_title">«%1$s» حذف شود؟</string>
+    <string name="lib_remove_msg">اگر بسته روشن باشد، ابتدا خاموش می‌شود: فایل‌هایی که اضافه کرده حذف و فایل‌هایی که جایگزین کرده بازیابی می‌شوند. سپس نسخه ذخیره‌شده حذف می‌شود.</string>
+    <string name="lib_limit_title">فضای کافی نیست</string>
+    <string name="lib_limit_msg">این کار به %1$d جایگاه از %2$d جایگاه نیاز دارد. ابتدا بسته دیگری را خاموش یا حذف کنید.</string>
+    <string name="lib_warn_duplicate">مورد تکراری رد شد: %1$s</string>
+    <string name="lib_details_empty">چیزی برای نمایش وجود ندارد.</string>
+    <!-- Maps -->
+    <string name="maps_title">کتابخانه نقشه‌ها</string>
+    <string name="maps_add_hint">پوشه‌ای حاوی یک یا چند نقشه یا یک فایل ZIP انتخاب کنید. محتوا ابتدا بررسی و ذخیره می‌شود؛ فقط با روشن‌کردن بسته وارد بازی می‌شود و با خاموش‌کردن آن دقیقاً همان موارد اضافه‌شده حذف می‌شوند.</string>
+    <string name="maps_live_title">در حال حاضر در بازی</string>
+    <string name="maps_slots">%1$d از %2$d جایگاه نقشه استفاده شده</string>
+    <string name="maps_empty">هنوز بسته نقشه‌ای وجود ندارد. پوشه یا ZIP بالا را اضافه کنید.</string>
+    <string name="maps_none_found">نقشه‌ای پیدا نشد. نقشه یک فایل .map است که معمولاً در پوشه جداگانه خود قرار دارد.</string>
+    <plurals name="maps_count"><item quantity="one">%d نقشه</item><item quantity="other">%d نقشه</item></plurals>
+    <!-- Control bar -->
+    <string name="cb_title">پوسته‌های نوار کنترل</string>
+    <string name="cb_add_hint">پوشه یا ZIP حاوی بایگانی‌های .big نوار کنترل را انتخاب کنید. هم‌زمان فقط یک پوسته می‌تواند روشن باشد؛ با انتخاب پوسته دیگر، پوسته فعلی خاموش و فایل بازی جایگزین‌شده بازیابی می‌شود.</string>
+    <string name="cb_live_title">پوسته فعال</string>
+    <string name="cb_live_none">هیچ‌کدام — بازی از نوار کنترل اصلی خود استفاده می‌کند</string>
+    <string name="cb_empty">هنوز پوسته‌ای وجود ندارد. پوشه یا ZIP بالا را اضافه کنید.</string>
+    <string name="cb_none_found">هیچ بایگانی .big پیدا نشد.</string>
+    <plurals name="cb_count"><item quantity="one">%d بایگانی</item><item quantity="other">%d بایگانی</item></plurals>
+</resources>
