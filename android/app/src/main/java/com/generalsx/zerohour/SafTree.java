@@ -46,7 +46,7 @@ final class SafTree {
             } else {
                 Uri doc = DocumentsContract.buildDocumentUriUsingTree(tree, k[0]);
                 try (InputStream in = cr.openInputStream(doc)) {
-                    if (in == null) continue;
+                    if (in == null) throw new IOException("cannot open selected file: " + name);
                     session.addFile(rel + name, in);
                 }
                 prog.onProgress(rel + name, ++counter[0], -1);
