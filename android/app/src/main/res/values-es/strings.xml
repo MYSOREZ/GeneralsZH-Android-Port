@@ -538,4 +538,13 @@
 
     <string name="setup_hotkeys_title">Botones de acceso rápido en pantalla</string>
     <string name="setup_hotkeys_help">Mostrar los botones de acceso rápido y el botón de ajustes ⚙ dentro del juego.</string>
+    <string name="setup_theme_color_title">Color del tema</string>
+    <string name="setup_theme_color_help">Elige el color de acento del lanzador.</string>
+    <string name="setup_theme_color_purple">Morado</string>
+    <string name="setup_theme_color_blue">Azul</string>
+    <string name="setup_theme_color_cyan">Cian</string>
+    <string name="setup_theme_color_green">Verde</string>
+    <string name="setup_theme_color_orange">Naranja</string>
+    <string name="setup_theme_color_red">Rojo</string>
+    <string name="setup_theme_color_gold">Dorado</string>
 </resources>
