@@ -973,14 +973,20 @@ public final class PackManager {
                 deleteTreeChecked(dst);
             } else {
                 File saved = new File(backupDir(p.id), pn.existing);
+                File orig = new File(target, pn.existing);
                 if (saved.exists()) {
                     deleteTreeChecked(dst);
-                    File orig = new File(target, pn.existing);
                     if (orig.exists()) throw new IOException("cannot restore original; destination is occupied: " + orig);
                     moveTree(saved, orig);
                     if (saved.exists() || !orig.exists()) {
                         throw new IOException("could not verify restoration of " + orig);
                     }
+                } else if (!orig.exists()) {
+                    // A missing backup is acceptable only when the original is
+                    // already back in place from an earlier recovery attempt.
+                    // Otherwise clearing the activating state would lose the
+                    // only recorded path to the user's original game content.
+                    throw new IOException("missing both recovery backup and restored original: " + orig);
                 }
             }
         }
