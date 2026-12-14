@@ -1340,50 +1340,52 @@ public class SetupActivity extends Activity {
             getString(R.string.setup_theme_color_gold)
         };
 
-        LinearLayout colorRow = new LinearLayout(this);
-        colorRow.setOrientation(LinearLayout.HORIZONTAL);
-        colorRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
-
+        // Four equal cells per row keep all seven choices visible on narrow
+        // phones, while the same grid stays balanced on tablets and landscape.
         int selected = ThemeHelper.getColor(this);
+        for (int start = 0; start < colors.length; start += 4) {
+            LinearLayout colorRow = new LinearLayout(this);
+            colorRow.setOrientation(LinearLayout.HORIZONTAL);
+            colorRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, UiKit.dp(this, 48));
+            if (start > 0) {
+                rowLp.topMargin = UiKit.dp(this, 2);
+            }
+            card.addView(colorRow, rowLp);
 
-        for (int i = 0; i < colors.length; i++) {
-            final int colorIndex = i;
+            int end = Math.min(start + 4, colors.length);
+            for (int i = start; i < end; i++) {
+                final int colorIndex = i;
+                android.widget.FrameLayout cell = new android.widget.FrameLayout(this);
+                colorRow.addView(cell, new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
 
-            View swatch = new View(this);
+                View swatch = new View(this);
+                GradientDrawable circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setColor(UiKit.color(this, colors[i]));
+                circle.setStroke(
+                    UiKit.dp(this, selected == i ? 3 : 1),
+                    selected == i
+                        ? UiKit.color(this, R.color.gzh_primary)
+                        : UiKit.color(this, R.color.gzh_outline)
+                );
+                swatch.setBackground(circle);
+                swatch.setContentDescription(names[i]);
+                swatch.setFocusable(true);
+                swatch.setClickable(true);
+                swatch.setSelected(selected == i);
+                cell.addView(swatch, new android.widget.FrameLayout.LayoutParams(
+                    UiKit.dp(this, 34), UiKit.dp(this, 34),
+                    android.view.Gravity.CENTER));
 
-            GradientDrawable circle = new GradientDrawable();
-            circle.setShape(GradientDrawable.OVAL);
-            circle.setColor(UiKit.color(this, colors[i]));
-            circle.setStroke(
-                UiKit.dp(this, selected == i ? 3 : 1),
-                selected == i
-                    ? UiKit.color(this, R.color.gzh_primary)
-                    : UiKit.color(this, R.color.gzh_outline)
-            );
-
-            swatch.setBackground(circle);
-            swatch.setContentDescription(names[i]);
-            swatch.setFocusable(true);
-            swatch.setClickable(true);
-
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                UiKit.dp(this, 34),
-                UiKit.dp(this, 34)
-            );
-            params.setMargins(
-                UiKit.dp(this, 4), UiKit.dp(this, 12),
-                UiKit.dp(this, 4), UiKit.dp(this, 4)
-            );
-
-            colorRow.addView(swatch, params);
-
-            swatch.setOnClickListener(v -> {
-                ThemeHelper.setColor(this, colorIndex);
-                recreate();
-            });
+                swatch.setOnClickListener(v -> {
+                    ThemeHelper.setColor(this, colorIndex);
+                    recreate();
+                });
+            }
         }
-
-        card.addView(colorRow);
     }
 
     private void buildLanguageSection(LinearLayout root) {
