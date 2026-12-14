@@ -34,7 +34,7 @@ final class SafTree {
                 DocumentsContract.Document.COLUMN_DOCUMENT_ID,
                 DocumentsContract.Document.COLUMN_DISPLAY_NAME,
                 DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null)) {
-            if (c == null) return;
+            if (c == null) throw new IOException("cannot read selected folder");
             while (c.moveToNext()) kids.add(new String[]{c.getString(0), c.getString(1), c.getString(2)});
         }
         for (String[] k : kids) {
