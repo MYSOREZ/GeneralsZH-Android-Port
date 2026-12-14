@@ -151,7 +151,7 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private void fatal(String msg) {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        dialog()
                 .setMessage(msg)
                 .setCancelable(false)
                 .setPositiveButton(R.string.lib_close, (d, w) -> finish())
