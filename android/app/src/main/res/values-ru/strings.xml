@@ -549,4 +549,27 @@
     <string name="setup_theme_color_orange">Оранжевый</string>
     <string name="setup_theme_color_red">Красный</string>
     <string name="setup_theme_color_gold">Золотой</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Импорт</string>
+    <string name="replay_library_sort">Сортировка</string>
+    <string name="replay_library_search_empty">Нет записей, соответствующих поиску.</string>
+    <string name="replay_library_play">Воспроизвести запись</string>
+    <string name="replay_library_rename">Переименовать</string>
+    <string name="replay_library_rename_title">Переименовать запись</string>
+    <string name="replay_library_rename_exists">Запись с таким именем уже существует.</string>
+    <string name="replay_library_rename_failed">Не удалось переименовать запись.</string>
+    <string name="replay_library_delete_title">Удалить запись?</string>
+    <string name="replay_library_delete_message">Удалить «%1$s» без возможности восстановления?</string>
+    <string name="replay_library_delete_selected">Удалить (%1$d)</string>
+    <string name="replay_library_delete_many_title">Удалить записей: %1$d?</string>
+    <string name="replay_library_delete_many_message">Выбранные записи будут удалены без возможности восстановления.</string>
+    <string name="replay_library_delete_failed">Не удалось удалить записей: %1$d.</string>
+    <string name="replay_library_import_bad_type">Выберите файл записи .rep.</string>
+    <string name="replay_library_import_folder_failed">Не удалось создать папку Replays.</string>
+    <string name="replay_library_duplicate">Эта запись уже есть в библиотеке: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Не удалось проверить дубликаты: %1$s</string>
+    <string name="replay_library_imported">Запись импортирована.</string>
+    <string name="replay_library_import_failed">Ошибка импорта: %1$s</string>
+    <string name="replay_library_share_failed">Не удалось поделиться записью: %1$s</string>
 </resources>
