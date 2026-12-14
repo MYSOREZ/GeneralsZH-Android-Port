@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Verificar replay</string>
     <string name="replay_library_scope">O gerenciamento de replays oferece suporte apenas ao Zero Hour no momento. Selecione Zero Hour na tela inicial para reproduzir ou verificar estas gravações.</string>
+    <string name="hotkey_editor_title">Editor de botões de atalho</string>
+    <string name="hotkey_editor_hint">Arraste os botões para movê-los e selecione um para ajustar tamanho e opacidade.</string>
+    <string name="hotkey_editor_select">Selecione um botão na prévia</string>
+    <string name="hotkey_editor_width">Largura</string>
+    <string name="hotkey_editor_height">Altura</string>
+    <string name="hotkey_editor_opacity">Opacidade</string>
+    <string name="hotkey_editor_save">Salvar layout</string>
+    <string name="hotkey_editor_cancel">Cancelar</string>
+    <string name="hotkey_editor_saved">Layout salvo. Ele será usado na próxima inicialização do jogo.</string>
+    <string name="hotkey_editor_save_failed">Não foi possível salvar o layout</string>
+    <string name="hotkey_editor_load_failed">Não foi possível abrir o layout dos botões</string>
+    <string name="setup_hotkeys_editor">Editor de botões</string>
 </resources>
