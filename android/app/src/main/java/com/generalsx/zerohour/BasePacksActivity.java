@@ -93,6 +93,7 @@ public abstract class BasePacksActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final AtomicBoolean cancelFlag = new AtomicBoolean();
     private boolean working;
+    private boolean planning;
 
     private LinearLayout liveBox;
     private LinearLayout listBox;
@@ -338,6 +339,7 @@ public abstract class BasePacksActivity extends Activity {
         sw.setOnClickListener(v -> {
             boolean want = sw.isChecked();
             sw.setChecked(!want);          // the list is redrawn from real state when the work finishes
+            if (working || planning) return;
             if (want) onSwitchOn(p); else onSwitchOff(p);
         });
         top.addView(sw);
@@ -442,11 +444,13 @@ public abstract class BasePacksActivity extends Activity {
     /* ------------------------------------------------------- switch on / off */
 
     private void onSwitchOn(final PackManager.Pack p) {
-        if (working) return;
+        if (working || planning) return;
+        planning = true;
         io.execute(() -> {
             PackManager.Pack fresh = pm.find(p.id);
             final PackManager.Plan plan = fresh == null ? null : pm.plan(fresh);
             ui.post(() -> {
+                planning = false;
                 if (!isUiActive()) return;
                 if (plan == null) { refresh(); return; }
                 showPlan(p, plan);
