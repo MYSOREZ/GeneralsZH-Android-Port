@@ -522,4 +522,19 @@
     <string name="setup_langpack_update_done">تم تحديث الترجمة: %1$s</string>
     <string name="setup_switch_subtitles">عرض الترجمة النصية</string>
     <string name="setup_switch_subtitles_desc">نص ما يُقال في المهمات وفي تحدي الجنرالات: الاتصالات اللاسلكية وتهكمات الجنرالات. هذه النصوص موجودة في اللعبة لكنها لم تُعرض قط. يسري عند التشغيل التالي للعبة. مفعّل افتراضيًا إذا كان نص اللعبة بلغة مثبّتة لديك.</string>
+    <string name="setup_shortcuts_title">اختصارات الشاشة الرئيسية</string>
+    <string name="setup_shortcuts_desc">أضف اختصارًا لتشغيل أي من اللعبتين بلمسة واحدة. سيطلب أندرويد تأكيد إضافة الاختصار.</string>
+    <string name="setup_shortcut_generals_add">إضافة اختصار Generals</string>
+    <string name="setup_shortcut_zh_add">إضافة اختصار Zero Hour</string>
+    <string name="setup_shortcut_generals_remove">تعطيل اختصار Generals</string>
+    <string name="setup_shortcut_zh_remove">تعطيل اختصار Zero Hour</string>
+    <string name="setup_shortcut_generals_name">Generals</string>
+    <string name="setup_shortcut_zh_name">Zero Hour</string>
+    <string name="setup_shortcuts_unsupported">مشغّل الشاشة الرئيسية لا يدعم الاختصارات المثبّتة.</string>
+    <string name="setup_shortcuts_requested">تم إرسال طلب الاختصار. أكّد إضافته على الشاشة الرئيسية.</string>
+    <string name="setup_shortcuts_remove_title">تعطيل الاختصار؟</string>
+    <string name="setup_shortcuts_remove_message">سيتم تعطيل الاختصار داخل التطبيق. لا يسمح أندرويد للتطبيق بحذف أيقونته من الشاشة الرئيسية بشكل موثوق.</string>
+    <string name="setup_shortcuts_disable">تعطيل</string>
+    <string name="setup_shortcuts_disabled_message">تم تعطيل هذا الاختصار. احذف أيقونته من الشاشة الرئيسية يدويًا.</string>
+    <string name="setup_shortcuts_remove_manual">تم تعطيل الاختصار. لحذف أيقونته، اضغط عليها مطولًا في الشاشة الرئيسية ثم اختر إزالة.</string>
 </resources>
