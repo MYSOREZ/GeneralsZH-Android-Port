@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">دکمه‌های میانبر روی صفحه</string>
     <string name="setup_hotkeys_help">نمایش دکمه‌های میانبر و دکمه تنظیمات ⚙ درون بازی.</string>
+    <string name="setup_theme_color_title">رنگ پوسته</string>
+    <string name="setup_theme_color_help">رنگ تأکیدی مورد استفاده در سراسر راه‌انداز را انتخاب کنید.</string>
+    <string name="setup_theme_color_purple">بنفش</string>
+    <string name="setup_theme_color_blue">آبی</string>
+    <string name="setup_theme_color_cyan">فیروزه‌ای</string>
+    <string name="setup_theme_color_green">سبز</string>
+    <string name="setup_theme_color_orange">نارنجی</string>
+    <string name="setup_theme_color_red">قرمز</string>
+    <string name="setup_theme_color_gold">طلایی</string>
 </resources>
