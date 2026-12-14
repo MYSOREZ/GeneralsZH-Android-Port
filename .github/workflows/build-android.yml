@@ -454,8 +454,16 @@ jobs:
           # can still override them for a one-off build via the version_name /
           # version_code inputs above; a normal push build passes neither, so
           # Gradle falls back to whatever is committed in build.gradle.
-          echo "version_code=${{ inputs.version_code || '' }}" >> "$GITHUB_OUTPUT"
-          echo "version_name=${{ inputs.version_name || '' }}" >> "$GITHUB_OUTPUT"
+          VERSION_CODE_INPUT="${{ inputs.version_code || '' }}"
+          VERSION_NAME_INPUT="${{ inputs.version_name || '' }}"
+          # Android versionCode is an integer. Ignore accidental display-style
+          # values such as "2.1" and fall back to the committed Gradle default.
+          if [[ -n "$VERSION_CODE_INPUT" && ! "$VERSION_CODE_INPUT" =~ ^[0-9]+$ ]]; then
+            echo "::warning::Ignoring invalid version_code '$VERSION_CODE_INPUT'; expected digits only. Using android/app/build.gradle default."
+            VERSION_CODE_INPUT=""
+          fi
+          echo "version_code=$VERSION_CODE_INPUT" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME_INPUT" >> "$GITHUB_OUTPUT"
           echo "apk_name=GeneralsXZH-android-run${{ github.run_number }}.apk" >> "$GITHUB_OUTPUT"
 
       - name: Prepare signing key
