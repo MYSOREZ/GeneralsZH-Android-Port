@@ -133,7 +133,9 @@ final class UiKit {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         int gutter = dim(c, R.dimen.gzh_gutter);
-        bar.setPadding(gutter, dp(c, 14), gutter, dp(c, 10));
+        // A slightly tighter header gives the content more room on compact
+        // phones while keeping the title and action comfortably touchable.
+        bar.setPadding(gutter, dp(c, 12), gutter, dp(c, 8));
 
         LinearLayout text = new LinearLayout(c);
         text.setOrientation(LinearLayout.VERTICAL);
@@ -158,6 +160,8 @@ final class UiKit {
         titleView.setTextColor(color(c, R.color.gzh_on_surface));
         titleView.setTypeface(Typeface.DEFAULT_BOLD);
         titleView.setLineSpacing(0f, 1.05f);
+        titleView.setMaxLines(1);
+        titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
         text.addView(titleView);
 
         if (trailingIconRes != 0 && trailingAction != null) {
