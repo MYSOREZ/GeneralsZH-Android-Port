@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">屏幕快捷按钮</string>
     <string name="setup_hotkeys_help">在游戏中显示快捷按钮和设置按钮 ⚙。</string>
+    <string name="setup_theme_color_title">主题颜色</string>
+    <string name="setup_theme_color_help">选择启动器界面使用的强调色。</string>
+    <string name="setup_theme_color_purple">紫色</string>
+    <string name="setup_theme_color_blue">蓝色</string>
+    <string name="setup_theme_color_cyan">青色</string>
+    <string name="setup_theme_color_green">绿色</string>
+    <string name="setup_theme_color_orange">橙色</string>
+    <string name="setup_theme_color_red">红色</string>
+    <string name="setup_theme_color_gold">金色</string>
 </resources>
