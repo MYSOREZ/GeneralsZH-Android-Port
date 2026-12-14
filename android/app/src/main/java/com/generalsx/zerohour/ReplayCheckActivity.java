@@ -44,7 +44,6 @@ import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
 import android.widget.CheckBox;
-import android.widget.Button;
 import android.view.ViewGroup;
 import android.view.View;
 import android.view.Gravity;
@@ -113,6 +112,8 @@ public class ReplayCheckActivity extends Activity {
     private boolean newestFirst = true;
     private File[] replayFiles = new File[0];
     private LinearLayout replayButtons;
+    private LinearLayout selectionButtons;
+    private com.google.android.material.button.MaterialButton selectionDeleteButton;
     private final Set<String> selectedReplays = new LinkedHashSet<>();
     private boolean selectionMode;
     private Intent pendingLaunch;
@@ -184,17 +185,31 @@ public class ReplayCheckActivity extends Activity {
         searchInput.setHint(R.string.mods_search_hint);
         listCard.addView(searchInput, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        replayButtons = new LinearLayout(this);
-        replayButtons.setOrientation(LinearLayout.HORIZONTAL);
-        replayButtons.setGravity(Gravity.CENTER_VERTICAL);
-        listCard.addView(replayButtons);
-        UiKit.button(replayButtons, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
+        replayButtons = UiKit.buttonRow(listCard);
+        com.google.android.material.button.MaterialButton importButton = UiKit.button(
+            replayButtons, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
             getString(R.string.replay_library_import), this::pickReplay);
-        UiKit.button(replayButtons, UiKit.BTN_OUTLINE, R.drawable.ic_gzh_refresh,
+        UiKit.share(importButton, true);
+        com.google.android.material.button.MaterialButton sortButton = UiKit.button(
+            replayButtons, UiKit.BTN_OUTLINE, R.drawable.ic_gzh_refresh,
             getString(R.string.replay_library_sort), () -> {
                 newestFirst = !newestFirst;
                 refresh();
             });
+        UiKit.share(sortButton, false);
+        selectionButtons = UiKit.buttonRow(listCard);
+        selectionButtons.setVisibility(View.GONE);
+        selectionDeleteButton = UiKit.button(selectionButtons, UiKit.BTN_DANGER,
+            R.drawable.ic_gzh_trash, getString(R.string.replay_library_delete_selected, 0),
+            this::confirmDeleteSelected);
+        UiKit.share(selectionDeleteButton, true);
+        com.google.android.material.button.MaterialButton cancelSelectionButton = UiKit.button(
+            selectionButtons, UiKit.BTN_OUTLINE, 0, getString(R.string.common_cancel), () -> {
+                selectionMode = false;
+                selectedReplays.clear();
+                renderReplays();
+            });
+        UiKit.share(cancelSelectionButton, false);
         replayList = new LinearLayout(this);
         replayList.setOrientation(LinearLayout.VERTICAL);
         listCard.addView(replayList);
@@ -290,23 +305,9 @@ public class ReplayCheckActivity extends Activity {
     }
 
     private void updateSelectionActions() {
-        if (replayButtons == null) return;
-        View delete = replayButtons.findViewWithTag("replay_delete_selected");
-        if (delete != null) replayButtons.removeView(delete);
-        View cancel = replayButtons.findViewWithTag("replay_cancel_selection");
-        if (cancel != null) replayButtons.removeView(cancel);
-        if (!selectionMode) return;
-        com.google.android.material.button.MaterialButton deleteButton = UiKit.button(
-            replayButtons, UiKit.BTN_DANGER, R.drawable.ic_gzh_trash,
-            getString(R.string.replay_library_delete_selected, selectedReplays.size()), this::confirmDeleteSelected);
-        deleteButton.setTag("replay_delete_selected");
-        com.google.android.material.button.MaterialButton cancelButton = UiKit.button(
-            replayButtons, UiKit.BTN_OUTLINE, 0, getString(R.string.common_cancel), () -> {
-                selectionMode = false;
-                selectedReplays.clear();
-                renderReplays();
-            });
-        cancelButton.setTag("replay_cancel_selection");
+        if (selectionButtons == null) return;
+        selectionButtons.setVisibility(selectionMode ? View.VISIBLE : View.GONE);
+        selectionDeleteButton.setText(getString(R.string.replay_library_delete_selected, selectedReplays.size()));
     }
 
     private void confirmDeleteSelected() {
