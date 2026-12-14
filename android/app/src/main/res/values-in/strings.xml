@@ -537,4 +537,8 @@
     <string name="replay_library_imported">Replay berhasil diimpor.</string>
     <string name="replay_library_import_failed">Impor gagal: %1$s</string>
     <string name="replay_library_share_failed">Tidak dapat membagikan replay: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Periksa replay</string>
+    <string name="replay_library_scope">Pengelolaan replay saat ini hanya mendukung Zero Hour. Pilih Zero Hour di Beranda untuk memutar atau memeriksa rekaman ini.</string>
 </resources>
