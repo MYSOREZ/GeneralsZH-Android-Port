@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Перевірити запис</string>
     <string name="replay_library_scope">Керування записами наразі підтримує лише Zero Hour. Виберіть Zero Hour на головному екрані, щоб відтворити або перевірити записи.</string>
+    <string name="hotkey_editor_title">Редактор кнопок швидкого доступу</string>
+    <string name="hotkey_editor_hint">Перетягуйте кнопки, щоб перемістити їх, а потім виберіть кнопку для налаштування розміру й прозорості.</string>
+    <string name="hotkey_editor_select">Виберіть кнопку в попередньому перегляді</string>
+    <string name="hotkey_editor_width">Ширина</string>
+    <string name="hotkey_editor_height">Висота</string>
+    <string name="hotkey_editor_opacity">Прозорість</string>
+    <string name="hotkey_editor_save">Зберегти макет</string>
+    <string name="hotkey_editor_cancel">Скасувати</string>
+    <string name="hotkey_editor_saved">Макет збережено. Його буде використано під час наступного запуску гри.</string>
+    <string name="hotkey_editor_save_failed">Не вдалося зберегти макет</string>
+    <string name="hotkey_editor_load_failed">Не вдалося відкрити макет кнопок</string>
+    <string name="setup_hotkeys_editor">Редактор кнопок</string>
 </resources>
