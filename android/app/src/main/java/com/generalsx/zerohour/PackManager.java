@@ -194,6 +194,10 @@ public final class PackManager {
     public boolean exclusive() { return kind == Kind.CONTROLBAR; }
     public int slotLimit() { return kind == Kind.MAPS ? MAP_SLOT_LIMIT : 0; }
 
+    private static boolean isSafePackId(String id) {
+        return id != null && id.matches("[a-z0-9][a-z0-9-]{0,63}");
+    }
+
     private File packDir(String id) { return new File(root, id); }
     private File filesDir(String id) { return new File(packDir(id), "files"); }
     private File backupDir(String id) { return new File(packDir(id), "backup"); }
@@ -246,6 +250,7 @@ public final class PackManager {
     }
 
     public synchronized Pack find(String id) {
+        if (!isSafePackId(id)) return null;
         File manifest = new File(packDir(id), "pack.json");
         if (!manifest.isFile()) return null;
         try {
@@ -738,6 +743,7 @@ public final class PackManager {
     }
 
     public synchronized void delete(String packId) throws IOException {
+        if (!isSafePackId(packId)) throw new IOException("invalid pack id");
         Pack p = find(packId);
         if (p == null) {
             File dir = packDir(packId);
@@ -984,7 +990,9 @@ public final class PackManager {
         JSONObject o = new JSONObject(new String(data, StandardCharsets.UTF_8));
         Pack p = new Pack();
         p.id = o.getString("id");
-        if (!p.id.equals(manifest.getParentFile().getName())) throw new IOException("pack id does not match directory");
+        if (!isSafePackId(p.id) || !p.id.equals(manifest.getParentFile().getName())) {
+            throw new IOException("invalid pack id or directory mismatch");
+        }
         p.name = o.getString("name");
         p.kind = Kind.valueOf(o.getString("kind"));
         if (p.kind != expectedKind) throw new IOException("pack kind does not match library");
