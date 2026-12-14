@@ -569,4 +569,8 @@
     <string name="replay_library_imported">بازپخش وارد شد.</string>
     <string name="replay_library_import_failed">وارد کردن ناموفق بود: %1$s</string>
     <string name="replay_library_share_failed">اشتراک‌گذاری بازپخش انجام نشد: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">بررسی بازپخش</string>
+    <string name="replay_library_scope">مدیریت بازپخش در حال حاضر فقط از Zero Hour پشتیبانی می‌کند. برای پخش یا بررسی این ضبط‌ها، Zero Hour را در صفحه اصلی انتخاب کنید.</string>
 </resources>
