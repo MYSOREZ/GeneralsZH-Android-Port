@@ -583,6 +583,15 @@ public class SetupActivity extends Activity {
 
         statusText = UiKit.body(folder, null);
         statusText.setTextIsSelectable(true);
+        statusText.setTextSize(13);
+        statusText.setLineSpacing(UiKit.dp(this, 2), 1.08f);
+        statusText.setPadding(UiKit.dp(this, 12), UiKit.dp(this, 10),
+            UiKit.dp(this, 12), UiKit.dp(this, 10));
+        android.graphics.drawable.GradientDrawable statusPanel =
+            new android.graphics.drawable.GradientDrawable();
+        statusPanel.setColor(UiKit.color(this, R.color.gzh_surface_container_high));
+        statusPanel.setCornerRadius(UiKit.dp(this, 12));
+        statusText.setBackground(statusPanel);
         buildDataSourcesRow(folder, generals);
 
         UiKit.button(folder, UiKit.BTN_TONAL, R.drawable.ic_gzh_folder,
