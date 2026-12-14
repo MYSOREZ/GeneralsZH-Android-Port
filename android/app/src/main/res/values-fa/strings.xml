@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">نارنجی</string>
     <string name="setup_theme_color_red">قرمز</string>
     <string name="setup_theme_color_gold">طلایی</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">وارد کردن</string>
+    <string name="replay_library_sort">مرتب‌سازی</string>
+    <string name="replay_library_search_empty">هیچ بازپخشی با جستجو مطابقت ندارد.</string>
+    <string name="replay_library_play">پخش بازپخش</string>
+    <string name="replay_library_rename">تغییر نام</string>
+    <string name="replay_library_rename_title">تغییر نام بازپخش</string>
+    <string name="replay_library_rename_exists">بازپخشی با این نام از قبل وجود دارد.</string>
+    <string name="replay_library_rename_failed">تغییر نام بازپخش انجام نشد.</string>
+    <string name="replay_library_delete_title">بازپخش حذف شود؟</string>
+    <string name="replay_library_delete_message">«%1$s» برای همیشه حذف شود؟</string>
+    <string name="replay_library_delete_selected">حذف (%1$d)</string>
+    <string name="replay_library_delete_many_title">%1$d بازپخش حذف شود؟</string>
+    <string name="replay_library_delete_many_message">بازپخش‌های انتخاب‌شده برای همیشه حذف می‌شوند.</string>
+    <string name="replay_library_delete_failed">حذف %1$d بازپخش انجام نشد.</string>
+    <string name="replay_library_import_bad_type">یک فایل بازپخش ‎.rep انتخاب کنید.</string>
+    <string name="replay_library_import_folder_failed">ساخت پوشه Replays انجام نشد.</string>
+    <string name="replay_library_duplicate">این بازپخش از قبل در کتابخانه وجود دارد: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">بررسی موارد تکراری انجام نشد: %1$s</string>
+    <string name="replay_library_imported">بازپخش وارد شد.</string>
+    <string name="replay_library_import_failed">وارد کردن ناموفق بود: %1$s</string>
+    <string name="replay_library_share_failed">اشتراک‌گذاری بازپخش انجام نشد: %1$s</string>
 </resources>
