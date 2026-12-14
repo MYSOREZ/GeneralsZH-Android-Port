@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared pack library strings -->
+    <string name="lib_add_title">Ajouter du contenu</string>
+    <string name="lib_from_folder">Choisir un dossier</string>
+    <string name="lib_from_zip">Choisir un ZIP</string>
+    <string name="lib_library_title">Bibliothèque</string>
+    <string name="lib_details">Détails</string>
+    <string name="lib_remove">Supprimer</string>
+    <string name="lib_close">Fermer</string>
+    <string name="lib_cancel">Annuler</string>
+    <string name="lib_working">Traitement…</string>
+    <string name="lib_importing">Ajout de « %1$s »</string>
+    <string name="lib_busy_on">Activation de « %1$s »</string>
+    <string name="lib_busy_off">Désactivation de « %1$s »</string>
+    <string name="lib_busy_remove">Suppression de « %1$s »</string>
+    <string name="lib_added">« %1$s » ajouté</string>
+    <string name="lib_cancelled">Annulé</string>
+    <string name="lib_error">Une erreur s’est produite : %1$s</string>
+    <string name="lib_no_game_dir">Le dossier du jeu n’est pas défini. Choisissez-le d’abord dans Configuration.</string>
+    <string name="lib_need_storage">L’accès à tous les fichiers est requis. Accordez-le dans Configuration, puis réessayez.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">ACTIF</string>
+    <string name="lib_nothing_installable">Tous les éléments de ce pack sont en conflit avec des éléments existants ; rien ne peut être installé.</string>
+    <string name="lib_conflict_title">Certains éléments existent déjà</string>
+    <string name="lib_conflict_pack">%1$s — utilisé par « %2$s »</string>
+    <string name="lib_conflict_existing">%1$s — déjà présent dans le dossier du jeu</string>
+    <string name="lib_conflict_more">…et %1$d de plus</string>
+    <string name="lib_conflict_hint_replace">Le remplacement met l’élément existant de côté et le restaure lorsque ce pack est désactivé.</string>
+    <string name="lib_btn_replace">Remplacer (%1$d)</string>
+    <string name="lib_btn_rest">Installer le reste (%1$d)</string>
+    <string name="lib_switch_off_note">Cela désactivera également : %1$s</string>
+    <string name="lib_remove_title">Supprimer « %1$s » ?</string>
+    <string name="lib_remove_msg">S’il est actif, le pack sera d’abord désactivé : ses ajouts seront retirés et les éléments remplacés seront restaurés. La copie stockée sera ensuite supprimée.</string>
+    <string name="lib_limit_title">Espace insuffisant</string>
+    <string name="lib_limit_msg">Cette opération nécessite %1$d emplacements sur %2$d. Désactivez ou supprimez d’abord un autre pack.</string>
+    <string name="lib_warn_duplicate">Doublon ignoré : %1$s</string>
+    <string name="lib_details_empty">Rien à afficher.</string>
+
+    <!-- Map library -->
+    <string name="maps_title">Bibliothèque de cartes</string>
+    <string name="maps_add_hint">Choisissez un dossier contenant une ou plusieurs cartes, ou une archive ZIP. Le contenu est d’abord vérifié et stocké ; il n’est ajouté au jeu qu’à l’activation d’un pack, et sa désactivation retire exactement ce qu’il a ajouté.</string>
+    <string name="maps_live_title">Dans le jeu actuellement</string>
+    <string name="maps_slots">%1$d emplacements de carte utilisés sur %2$d</string>
+    <string name="maps_empty">Aucun pack de cartes pour le moment. Ajoutez un dossier ou un ZIP ci-dessus.</string>
+    <string name="maps_none_found">Aucune carte trouvée. Une carte est un fichier .map, généralement dans son propre dossier.</string>
+    <plurals name="maps_count">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+
+    <!-- Control bar styles -->
+    <string name="cb_title">Styles de barre de commande</string>
+    <string name="cb_add_hint">Choisissez un dossier ou un ZIP contenant des archives .big de barre de commande. Un seul style peut être actif à la fois : en choisir un autre désactive le précédent et restaure tout fichier du jeu qu’il avait remplacé.</string>
+    <string name="cb_live_title">Style actif</string>
+    <string name="cb_live_none">Aucun — le jeu utilise sa propre barre de commande</string>
+    <string name="cb_empty">Aucun style pour le moment. Ajoutez un dossier ou un ZIP ci-dessus.</string>
+    <string name="cb_none_found">Aucune archive .big trouvée.</string>
+    <plurals name="cb_count">
+        <item quantity="one">%d archive</item>
+        <item quantity="other">%d archives</item>
+    </plurals>
+</resources>
