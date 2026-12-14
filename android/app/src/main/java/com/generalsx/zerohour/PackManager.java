@@ -444,6 +444,12 @@ public final class PackManager {
                 throw new IOException("imported content contains too many entries");
             }
             String r = rel.isEmpty() ? k.getName() : rel + "/" + k.getName();
+            // Imported payloads are ordinary files and directories. Never follow
+            // symbolic links while scanning: a modified pack could otherwise make
+            // the scan escape its files/ tree or recurse through a link cycle.
+            if (Files.isSymbolicLink(k.toPath())) {
+                throw new IOException("symbolic links are not allowed in imported content: " + k);
+            }
             if (k.isDirectory()) walk(base, r, out, depth + 1, entryCounter);
             else if (k.isFile()) out.add(r);
             else throw new IOException("unsupported imported filesystem entry: " + k);
