@@ -31,6 +31,9 @@ package com.generalsx.zerohour;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
 import android.content.SharedPreferences;
 import android.content.pm.FeatureInfo;
 import android.content.pm.PackageManager;
@@ -186,6 +189,86 @@ public class SetupActivity extends Activity {
 
     private TextView statusText;
 
+    private static final String EXTRA_SHORTCUT_GAME = "gx_shortcut_game";
+    private static final String SHORTCUT_GENERALS = "gx_shortcut_generals";
+    private static final String SHORTCUT_ZERO_HOUR = "gx_shortcut_zero_hour";
+
+    private static String shortcutId(String game) {
+        return GAME_GENERALS.equals(game) ? SHORTCUT_GENERALS : SHORTCUT_ZERO_HOUR;
+    }
+
+    private void addGameShortcutButtons(LinearLayout parent) {
+        LinearLayout card = UiKit.card(parent);
+        UiKit.sectionHeader(card, R.drawable.ic_gzh_play, getString(R.string.setup_shortcuts_title), false);
+        UiKit.supporting(card, getString(R.string.setup_shortcuts_desc));
+        UiKit.button(card, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
+            getString(R.string.setup_shortcut_generals_add), () -> requestGameShortcut(GAME_GENERALS));
+        UiKit.button(card, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
+            getString(R.string.setup_shortcut_zh_add), () -> requestGameShortcut(GAME_ZERO_HOUR));
+        UiKit.button(card, UiKit.BTN_DANGER, R.drawable.ic_gzh_broom,
+            getString(R.string.setup_shortcut_generals_remove), () -> confirmDisableShortcut(GAME_GENERALS));
+        UiKit.button(card, UiKit.BTN_DANGER, R.drawable.ic_gzh_broom,
+            getString(R.string.setup_shortcut_zh_remove), () -> confirmDisableShortcut(GAME_ZERO_HOUR));
+    }
+
+    private void requestGameShortcut(String game) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            Toast.makeText(this, R.string.setup_shortcuts_unsupported, Toast.LENGTH_LONG).show();
+            return;
+        }
+        ShortcutManager manager = getSystemService(ShortcutManager.class);
+        if (manager == null || !manager.isRequestPinShortcutSupported()) {
+            Toast.makeText(this, R.string.setup_shortcuts_unsupported, Toast.LENGTH_LONG).show();
+            return;
+        }
+        boolean generals = GAME_GENERALS.equals(game);
+        Intent launch = new Intent(this, SetupActivity.class);
+        launch.setAction(Intent.ACTION_VIEW);
+        launch.putExtra(EXTRA_SHORTCUT_GAME, game);
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        ShortcutInfo shortcut = new ShortcutInfo.Builder(this, shortcutId(game))
+            .setShortLabel(getString(generals ? R.string.setup_shortcut_generals_name : R.string.setup_shortcut_zh_name))
+            .setLongLabel(getString(generals ? R.string.setup_shortcut_generals_name : R.string.setup_shortcut_zh_name))
+            .setIcon(Icon.createWithResource(this, generals ? R.drawable.shortcut_generals : R.drawable.shortcut_zero_hour))
+            .setIntent(launch).build();
+        if (manager.requestPinShortcut(shortcut, null)) {
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                .putBoolean("pinned_" + shortcutId(game), true).apply();
+            Toast.makeText(this, R.string.setup_shortcuts_requested, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void confirmDisableShortcut(String game) {
+        final String id = shortcutId(game);
+        new android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.setup_shortcuts_remove_title)
+            .setMessage(R.string.setup_shortcuts_remove_message)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.setup_shortcuts_disable, (dialog, which) -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    ShortcutManager manager = getSystemService(ShortcutManager.class);
+                    if (manager != null) {
+                        try {
+                            manager.disableShortcuts(java.util.Collections.singletonList(id),
+                                getString(R.string.setup_shortcuts_disabled_message));
+                        } catch (RuntimeException ignored) { }
+                    }
+                }
+                getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putBoolean("pinned_" + id, false).apply();
+                new android.app.AlertDialog.Builder(this)
+                    .setMessage(R.string.setup_shortcuts_remove_manual)
+                    .setPositiveButton(android.R.string.ok, null).show();
+            }).show();
+    }
+
+    private void launchShortcutGameIfRequested(Bundle savedInstanceState) {
+        if (savedInstanceState != null) return;
+        String game = getIntent() != null ? getIntent().getStringExtra(EXTRA_SHORTCUT_GAME) : null;
+        if (!GAME_GENERALS.equals(game) && !GAME_ZERO_HOUR.equals(game)) return;
+        setSelectedGame(this, game);
+        new android.os.Handler(getMainLooper()).postDelayed(this::onLaunchGame, 350);
+    }
+
     @Override
     protected void attachBaseContext(android.content.Context newBase) {
         super.attachBaseContext(LocaleHelper.wrap(newBase));
@@ -225,6 +308,7 @@ public class SetupActivity extends Activity {
             buildFallbackUi(t);
         }
         moveOffVulkanOnce();
+        launchShortcutGameIfRequested(savedInstanceState);
         //maybeShowSupportPopup();
     }
 
@@ -267,6 +351,10 @@ public class SetupActivity extends Activity {
         addPlainButton(root, getString(R.string.setup_button_select_game_folder), this::onSelectGameFolder);
         addPlainButton(root, getString(R.string.setup_button_view_logs), this::onViewLogs);
         addPlainButton(root, getString(R.string.setup_button_launch_game), this::onLaunchGame);
+        addPlainButton(root, getString(R.string.setup_shortcut_generals_add), () -> requestGameShortcut(GAME_GENERALS));
+        addPlainButton(root, getString(R.string.setup_shortcut_zh_add), () -> requestGameShortcut(GAME_ZERO_HOUR));
+        addPlainButton(root, getString(R.string.setup_shortcut_generals_remove), () -> confirmDisableShortcut(GAME_GENERALS));
+        addPlainButton(root, getString(R.string.setup_shortcut_zh_remove), () -> confirmDisableShortcut(GAME_ZERO_HOUR));
         addPlainButton(root, getString(R.string.setup_button_clear_game_folder), this::onClearGameFolder);
     }
 
@@ -567,6 +655,7 @@ public class SetupActivity extends Activity {
         // The one thing this app exists to do, as the first thing on it.
         UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_play,
             getString(R.string.setup_button_launch_game), this::onLaunchGame);
+        addGameShortcutButtons(page);
 
         LinearLayout folder = UiKit.card(page);
         UiKit.sectionHeader(folder, R.drawable.ic_gzh_folder,
