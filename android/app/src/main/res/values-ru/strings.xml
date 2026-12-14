@@ -540,4 +540,13 @@
 
     <string name="setup_hotkeys_title">Экранные кнопки быстрого доступа</string>
     <string name="setup_hotkeys_help">Показывать в игре кнопки быстрого доступа и кнопку настроек ⚙.</string>
+    <string name="setup_theme_color_title">Цвет темы</string>
+    <string name="setup_theme_color_help">Выберите акцентный цвет для интерфейса лаунчера.</string>
+    <string name="setup_theme_color_purple">Фиолетовый</string>
+    <string name="setup_theme_color_blue">Синий</string>
+    <string name="setup_theme_color_cyan">Голубой</string>
+    <string name="setup_theme_color_green">Зелёный</string>
+    <string name="setup_theme_color_orange">Оранжевый</string>
+    <string name="setup_theme_color_red">Красный</string>
+    <string name="setup_theme_color_gold">Золотой</string>
 </resources>
