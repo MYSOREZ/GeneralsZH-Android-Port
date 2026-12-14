@@ -569,4 +569,8 @@
     <string name="replay_library_imported">Replay importado.</string>
     <string name="replay_library_import_failed">Falha ao importar: %1$s</string>
     <string name="replay_library_share_failed">Não foi possível compartilhar o replay: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Verificar replay</string>
+    <string name="replay_library_scope">O gerenciamento de replays oferece suporte apenas ao Zero Hour no momento. Selecione Zero Hour na tela inicial para reproduzir ou verificar estas gravações.</string>
 </resources>
