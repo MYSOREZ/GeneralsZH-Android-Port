@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">Ekranne knopky bystrogo dostupa</string>
     <string name="setup_hotkeys_help">Pokazovati knopky bystrogo dostupa i knopku nastavjenij ⚙ v igře.</string>
+    <string name="setup_theme_color_title">Barva teme</string>
+    <string name="setup_theme_color_help">Vyberte akcentnu barvu, ktora bude uživana v celym launcheru.</string>
+    <string name="setup_theme_color_purple">Purpurna</string>
+    <string name="setup_theme_color_blue">Modra</string>
+    <string name="setup_theme_color_cyan">Cyanova</string>
+    <string name="setup_theme_color_green">Zelena</string>
+    <string name="setup_theme_color_orange">Oranžova</string>
+    <string name="setup_theme_color_red">Červena</string>
+    <string name="setup_theme_color_gold">Zlata</string>
 </resources>
