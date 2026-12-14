@@ -475,7 +475,11 @@ public final class PackManager {
     private Map<String, String> targetNames() {
         Map<String, String> m = new HashMap<>();
         File[] kids = target.listFiles();
-        if (kids != null) for (File k : kids) m.put(k.getName().toLowerCase(Locale.ROOT), k.getName());
+        if (kids == null) {
+            if (!target.exists()) return m;
+            throw new IllegalStateException("Cannot read pack target directory: " + target.getAbsolutePath());
+        }
+        for (File k : kids) m.put(k.getName().toLowerCase(Locale.ROOT), k.getName());
         return m;
     }
 
@@ -660,13 +664,17 @@ public final class PackManager {
         File dst = new File(backupDir(packId), actualName);
         File parent = dst.getParentFile();
         if (parent != null && !parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
+        if (dst.exists()) throw new IOException("backup destination already exists: " + dst);
         moveTree(src, dst);
     }
 
     private void restoreAside(String actualName, String packId) throws IOException {
         File src = new File(backupDir(packId), actualName);
-        if (!src.exists()) return;
         File dst = new File(target, actualName);
+        if (!src.exists()) {
+            if (dst.exists()) return; // A prior recovery already restored this entry.
+            throw new IOException("missing pack backup: " + src);
+        }
         if (dst.exists()) deleteTreeChecked(dst);
         moveTree(src, dst);
     }
