@@ -282,6 +282,20 @@ public class ReplayCheckActivity extends Activity {
             Toast.makeText(this, "Could not create the Replays folder.", Toast.LENGTH_LONG).show();
             return;
         }
+        try {
+            String incomingHash = sha256(uri);
+            for (File existing : dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".rep"))) {
+                if (existing.length() > 0 && incomingHash.equals(sha256(existing))) {
+                    Toast.makeText(this, "This replay is already in your library: " + existing.getName(),
+                        Toast.LENGTH_LONG).show();
+                    return;
+                }
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Could not check for duplicate replay: " + e.getMessage(),
+                Toast.LENGTH_LONG).show();
+            return;
+        }
         String base = name.substring(0, name.length() - 4);
         File dest = new File(dir, name);
         int suffix = 2;
@@ -299,15 +313,53 @@ public class ReplayCheckActivity extends Activity {
         }
     }
 
+    private String sha256(Uri uri) throws Exception {
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("Unable to read replay");
+            byte[] buffer = new byte[65536];
+            int n;
+            while ((n = in.read(buffer)) != -1) digest.update(buffer, 0, n);
+        }
+        return toHex(digest.digest());
+    }
+
+    private String sha256(File file) throws Exception {
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new java.io.FileInputStream(file)) {
+            byte[] buffer = new byte[65536];
+            int n;
+            while ((n = in.read(buffer)) != -1) digest.update(buffer, 0, n);
+        }
+        return toHex(digest.digest());
+    }
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder out = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) out.append(String.format(Locale.ROOT, "%02x", value & 0xff));
+        return out.toString();
+    }
+
     private void shareReplay(File replay) {
         try {
-            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", replay);
+            // Replays live in shared /Generals data, outside FileProvider's intentionally
+            // narrow roots. Share a temporary copy from cache instead of exposing that tree.
+            File shareDir = new File(getCacheDir(), "shared-replays");
+            if (!shareDir.exists() && !shareDir.mkdirs()) throw new IOException("Could not create share cache");
+            File sharedCopy = new File(shareDir, replay.getName());
+            try (InputStream in = new java.io.FileInputStream(replay);
+                 OutputStream out = new java.io.FileOutputStream(sharedCopy, false)) {
+                byte[] buffer = new byte[65536];
+                int n;
+                while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+            }
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", sharedCopy);
             Intent share = new Intent(Intent.ACTION_SEND);
             share.setType("application/octet-stream");
             share.putExtra(Intent.EXTRA_STREAM, uri);
             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(share, getString(R.string.logviewer_share_chooser_title)));
-        } catch (RuntimeException e) {
+        } catch (IOException | RuntimeException e) {
             Toast.makeText(this, "Could not share replay: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
