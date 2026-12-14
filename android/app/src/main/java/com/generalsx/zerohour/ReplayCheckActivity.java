@@ -46,6 +46,7 @@ import android.widget.EditText;
 import android.widget.CheckBox;
 import android.widget.Button;
 import android.view.ViewGroup;
+import android.view.View;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -59,6 +60,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DateFormat;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -230,6 +232,10 @@ public class ReplayCheckActivity extends Activity {
         resultText.setText(describeLastResult());
         File[] files = replayDirectory().listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".rep"));
         replayFiles = files == null ? new File[0] : files;
+        selectedReplays.removeIf(name -> {
+            for (File replay : replayFiles) if (replay.getName().equals(name)) return false;
+            return true;
+        });
         Arrays.sort(replayFiles, (a, b) -> newestFirst
             ? Long.compare(b.lastModified(), a.lastModified())
             : a.getName().compareToIgnoreCase(b.getName()));
@@ -291,20 +297,17 @@ public class ReplayCheckActivity extends Activity {
         View cancel = replayButtons.findViewWithTag("replay_cancel_selection");
         if (cancel != null) replayButtons.removeView(cancel);
         if (!selectionMode) return;
-        Button deleteButton = new Button(this);
-        deleteButton.setText("Delete (" + selectedReplays.size() + ")");
+        com.google.android.material.button.MaterialButton deleteButton = UiKit.button(
+            replayButtons, UiKit.BTN_DANGER, R.drawable.ic_gzh_trash,
+            "Delete (" + selectedReplays.size() + ")", this::confirmDeleteSelected);
         deleteButton.setTag("replay_delete_selected");
-        deleteButton.setOnClickListener(v -> confirmDeleteSelected());
-        replayButtons.addView(deleteButton);
-        Button cancelButton = new Button(this);
-        cancelButton.setText(getString(R.string.common_cancel));
+        com.google.android.material.button.MaterialButton cancelButton = UiKit.button(
+            replayButtons, UiKit.BTN_OUTLINE, 0, getString(R.string.common_cancel), () -> {
+                selectionMode = false;
+                selectedReplays.clear();
+                renderReplays();
+            });
         cancelButton.setTag("replay_cancel_selection");
-        cancelButton.setOnClickListener(v -> {
-            selectionMode = false;
-            selectedReplays.clear();
-            renderReplays();
-        });
-        replayButtons.addView(cancelButton);
     }
 
     private void confirmDeleteSelected() {
@@ -363,11 +366,14 @@ public class ReplayCheckActivity extends Activity {
         }
         try {
             String incomingHash = sha256(uri);
-            for (File existing : dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".rep"))) {
-                if (existing.length() > 0 && incomingHash.equals(sha256(existing))) {
-                    Toast.makeText(this, "This replay is already in your library: " + existing.getName(),
-                        Toast.LENGTH_LONG).show();
-                    return;
+            File[] existingFiles = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".rep"));
+            if (existingFiles != null) {
+                for (File existing : existingFiles) {
+                    if (existing.length() > 0 && incomingHash.equals(sha256(existing))) {
+                        Toast.makeText(this, "This replay is already in your library: " + existing.getName(),
+                            Toast.LENGTH_LONG).show();
+                        return;
+                    }
                 }
             }
         } catch (Exception e) {
