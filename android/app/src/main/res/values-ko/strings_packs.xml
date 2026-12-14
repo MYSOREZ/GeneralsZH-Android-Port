@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">콘텐츠 추가</string>
+    <string name="lib_from_folder">폴더 선택</string>
+    <string name="lib_from_zip">ZIP 선택</string>
+    <string name="lib_library_title">라이브러리</string>
+    <string name="lib_details">세부 정보</string>
+    <string name="lib_remove">제거</string>
+    <string name="lib_close">닫기</string>
+    <string name="lib_cancel">취소</string>
+    <string name="lib_working">처리 중…</string>
+    <string name="lib_importing">“%1$s” 추가 중</string>
+    <string name="lib_busy_on">“%1$s” 활성화 중</string>
+    <string name="lib_busy_off">“%1$s” 비활성화 중</string>
+    <string name="lib_busy_remove">“%1$s” 제거 중</string>
+    <string name="lib_added">“%1$s” 추가됨</string>
+    <string name="lib_cancelled">취소됨</string>
+    <string name="lib_error">오류가 발생했습니다: %1$s</string>
+    <string name="lib_no_game_dir">게임 폴더가 설정되지 않았습니다. 먼저 설정에서 선택하세요.</string>
+    <string name="lib_need_storage">모든 파일 접근 권한이 필요합니다. 설정에서 권한을 허용한 후 다시 시도하세요.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">켜짐</string>
+    <string name="lib_nothing_installable">이 팩의 모든 항목이 기존 항목과 충돌하여 설치할 항목이 없습니다.</string>
+    <string name="lib_conflict_title">일부 항목이 이미 존재합니다</string>
+    <string name="lib_conflict_pack">%1$s — “%2$s”에서 사용 중</string>
+    <string name="lib_conflict_existing">%1$s — 게임 폴더에 이미 있음</string>
+    <string name="lib_conflict_more">…외 %1$d개</string>
+    <string name="lib_conflict_hint_replace">교체하면 기존 항목을 따로 보관하고 이 팩을 끌 때 복원합니다.</string>
+    <string name="lib_btn_replace">교체 (%1$d)</string>
+    <string name="lib_btn_rest">나머지 설치 (%1$d)</string>
+    <string name="lib_switch_off_note">다음 항목도 꺼집니다: %1$s</string>
+    <string name="lib_remove_title">“%1$s”을(를) 제거할까요?</string>
+    <string name="lib_remove_msg">팩이 켜져 있으면 먼저 끕니다. 추가한 파일은 제거하고 교체했던 파일은 복원한 다음 저장된 사본을 삭제합니다.</string>
+    <string name="lib_limit_title">공간 부족</string>
+    <string name="lib_limit_msg">%2$d개 슬롯 중 %1$d개가 필요합니다. 먼저 다른 팩을 끄거나 제거하세요.</string>
+    <string name="lib_warn_duplicate">중복 항목 건너뜀: %1$s</string>
+    <string name="lib_details_empty">표시할 내용이 없습니다.</string>
+    <!-- Maps -->
+    <string name="maps_title">지도 라이브러리</string>
+    <string name="maps_add_hint">하나 이상의 지도가 들어 있는 폴더 또는 ZIP 파일을 선택하세요. 콘텐츠를 먼저 확인하고 저장하며, 팩을 켜야 게임에 적용됩니다. 끄면 해당 팩이 추가한 항목만 제거됩니다.</string>
+    <string name="maps_live_title">현재 게임에 적용됨</string>
+    <string name="maps_slots">지도 슬롯 %2$d개 중 %1$d개 사용</string>
+    <string name="maps_empty">아직 지도 팩이 없습니다. 위에서 폴더 또는 ZIP을 추가하세요.</string>
+    <string name="maps_none_found">지도를 찾을 수 없습니다. 지도는 일반적으로 자체 폴더 안에 있는 .map 파일입니다.</string>
+    <plurals name="maps_count"><item quantity="one">지도 %d개</item><item quantity="other">지도 %d개</item></plurals>
+    <!-- Control bar -->
+    <string name="cb_title">컨트롤 바 스킨</string>
+    <string name="cb_add_hint">컨트롤 바 .big 아카이브가 들어 있는 폴더 또는 ZIP을 선택하세요. 한 번에 하나의 스킨만 켤 수 있습니다. 다른 스킨으로 전환하면 현재 스킨을 끄고 교체했던 게임 파일을 복원합니다.</string>
+    <string name="cb_live_title">활성 스킨</string>
+    <string name="cb_live_none">없음 — 게임 기본 컨트롤 바 사용 중</string>
+    <string name="cb_empty">아직 스킨이 없습니다. 위에서 폴더 또는 ZIP을 추가하세요.</string>
+    <string name="cb_none_found">.big 아카이브를 찾을 수 없습니다.</string>
+    <plurals name="cb_count"><item quantity="one">아카이브 %d개</item><item quantity="other">아카이브 %d개</item></plurals>
+</resources>
