@@ -560,7 +560,8 @@ public abstract class BasePacksActivity extends Activity {
             if (w.startsWith("duplicate:")) sb.append('\n').append(getString(R.string.lib_warn_duplicate, w.substring(10)));
         }
         TextView body = text(sb.length() == 0 ? getString(R.string.lib_details_empty) : sb.toString().trim(), 14, TEXT, false);
-        body.setPadding(dp(22), dp(12), dp(22), dp(12));
+        int detailsInset = getResources().getConfiguration().screenWidthDp <= 360 ? 14 : 22;
+        body.setPadding(dp(detailsInset), dp(12), dp(detailsInset), dp(12));
         body.setTextIsSelectable(true);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
@@ -643,7 +644,14 @@ public abstract class BasePacksActivity extends Activity {
     private void showBusy(String title) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(24), dp(8), dp(24), dp(4));
+        int dialogInset = getResources().getConfiguration().screenWidthDp <= 360 ? 16 : 24;
+        box.setPadding(dp(dialogInset), dp(8), dp(dialogInset), dp(4));
+
+        TextView heading = text(title, 17, TEXT, true);
+        heading.setMaxLines(2);
+        heading.setEllipsize(TextUtils.TruncateAt.END);
+        box.addView(heading);
+
         busyText = text(getString(R.string.lib_working), 13, MUTED, false);
         busyText.setSingleLine(true);
         busyText.setEllipsize(TextUtils.TruncateAt.MIDDLE);
@@ -651,10 +659,10 @@ public abstract class BasePacksActivity extends Activity {
         busyBar.setIndeterminate(true);
         busyBar.setProgressTintList(ColorStateList.valueOf(ACCENT));
         busyBar.setIndeterminateTintList(ColorStateList.valueOf(ACCENT));
-        box.addView(busyText);
+        box.addView(busyText, lp(-1, -2, 8));
         box.addView(busyBar, lp(-1, -2, 12));
 
-        busyDialog = dialog().setTitle(title).setView(box).setCancelable(false)
+        busyDialog = dialog().setView(box).setCancelable(false)
                 .setNegativeButton(R.string.lib_cancel, null).create();
         busyDialog.show();
         final Button cancel = busyDialog.getButton(AlertDialog.BUTTON_NEGATIVE);
