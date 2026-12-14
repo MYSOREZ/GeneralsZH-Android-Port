@@ -235,6 +235,11 @@ public class SetupActivity extends Activity {
             return;
         }
         boolean generals = GAME_GENERALS.equals(game);
+        // A shortcut disabled by the user's previous "disable" action must be
+        // re-enabled before Android can deliver it again.
+        try {
+            manager.enableShortcuts(java.util.Collections.singletonList(shortcutId(game)));
+        } catch (RuntimeException ignored) { }
         Intent launch = new Intent(this, SetupActivity.class);
         launch.setAction(Intent.ACTION_VIEW);
         launch.putExtra(EXTRA_SHORTCUT_GAME, game);
@@ -248,6 +253,8 @@ public class SetupActivity extends Activity {
             getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
                 .putBoolean("pinned_" + shortcutId(game), true).apply();
             Toast.makeText(this, R.string.setup_shortcuts_requested, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.setup_shortcuts_unsupported, Toast.LENGTH_LONG).show();
         }
     }
 
