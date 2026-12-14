@@ -111,7 +111,6 @@ public class ReplayCheckActivity extends Activity {
     private EditText searchInput;
     private boolean newestFirst = true;
     private File[] replayFiles = new File[0];
-    private LinearLayout replayButtons;
     private LinearLayout selectionButtons;
     private com.google.android.material.button.MaterialButton selectionDeleteButton;
     private final Set<String> selectedReplays = new LinkedHashSet<>();
@@ -185,7 +184,7 @@ public class ReplayCheckActivity extends Activity {
         searchInput.setHint(R.string.mods_search_hint);
         listCard.addView(searchInput, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        replayButtons = UiKit.buttonRow(listCard);
+        LinearLayout replayButtons = UiKit.buttonRow(listCard);
         com.google.android.material.button.MaterialButton importButton = UiKit.button(
             replayButtons, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
             getString(R.string.replay_library_import), this::pickReplay);
@@ -300,7 +299,9 @@ public class ReplayCheckActivity extends Activity {
             });
             replayList.addView(row);
         }
-        if (shown == 0) UiKit.supporting(replayList, getString(R.string.replaycheck_none, replayDirectory().getAbsolutePath()));
+        if (shown == 0) UiKit.supporting(replayList, query.isEmpty()
+            ? getString(R.string.replaycheck_none, replayDirectory().getAbsolutePath())
+            : getString(R.string.replay_library_search_empty));
         updateSelectionActions();
     }
 
