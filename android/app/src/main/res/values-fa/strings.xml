@@ -520,4 +520,21 @@
     <string name="setup_langpack_update_done">ترجمه به‌روز شد: %1$s</string>
     <string name="setup_switch_subtitles">نمایش زیرنویس</string>
     <string name="setup_switch_subtitles_desc">متن آنچه در مأموریت‌ها و چالش ژنرال‌ها گفته می‌شود: مکالمه‌های بی‌سیم، طعنه‌های ژنرال‌ها. این متن‌ها در بازی هست ولی هیچ‌وقت نشان داده نمی‌شد. از اجرای بعدی بازی اعمال می‌شود. اگر متن بازی به زبانی باشد که نصب دارید، به‌طور پیش‌فرض روشن است.</string>
+
+    <!-- Legal notice, contact, and on-screen shortcut buttons -->
+    <string name="setup_legal_title">اطلاعیه حقوقی</string>
+    <string name="setup_legal_developer">توسعه‌دهنده</string>
+    <string name="setup_legal_original_developer">توسعه‌دهنده نسخه انتقال‌یافته اصلی</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour © 2003 Electronic Arts Inc. است. نام‌های Command &amp; Conquer، Generals و Zero Hour علامت تجاری یا علامت تجاری ثبت‌شده Electronic Arts Inc. هستند. تمام دارایی‌های بازی متعلق به صاحبان حقوق مربوطه باقی می‌مانند.</string>
+    <string name="setup_legal_p2">این یک پروژه هواداری غیررسمی و غیرتجاری است. این پروژه وابسته به Electronic Arts، Westwood Studios یا هیچ صاحب حق دیگری نیست و از سوی آن‌ها تأیید، حمایت مالی یا تولید نشده است. این برنامه هیچ‌یک از دارایی‌های بازی را شامل یا توزیع نمی‌کند؛ باید نسخه‌ای از بازی را که به‌طور قانونی تهیه کرده‌اید، خودتان فراهم کنید.</string>
+    <string name="setup_legal_p3">کد منبع موتور از انتشار کد Electronic Arts تحت GPL v3 و نسخه‌های انتقال‌یافته جامعه که بر پایه آن ساخته شده‌اند، از جمله TheSuperHackers، Fighter19، fbraz3/GeneralsX و MYSOREZ/GeneralsZH-Android-Port سرچشمه می‌گیرد. EZ Generals اثری مشتق‌شده از MYSOREZ/GeneralsZH-Android-Port است. نویسندگان و مشارکت‌کنندگان نسخه بالادستی، مالکیت و حق انتساب آثار خود را حفظ می‌کنند.</string>
+    <string name="setup_legal_p4">افزوده‌های اصلی EZ Generals © 2026 Eng Zain هستند و همراه با شرایط اضافی Electronic Arts تحت GNU General Public License نسخه ۳ منتشر می‌شوند. این اطلاعیه ادعای مالکیت انحصاری موتور پایه، نسخه انتقال‌یافته اصلی، بازی اصلی یا دارایی‌های آن را ندارد. می‌توانید کد منبع مشمول GPL را مطابق این مجوزها مطالعه، تغییر و بازتوزیع کنید.</string>
+    <string name="setup_legal_p5">کد منبع و مجوز: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (این نسخه) و https://github.com/MYSOREZ/GeneralsZH-Android-Port (پروژه بالادستی).</string>
+    <string name="setup_legal_p6">اجزای شخص ثالث شامل SDL3، DXVK، OpenAL Soft، FFmpeg، GameNetworkingSockets و وابستگی‌های آن‌ها هستند. هرکدام تابع مجوز و حق نشر مستقل خود هستند؛ برای جزئیات به درخت کد منبع و پروژه‌های مربوطه مراجعه کنید.</string>
+    <string name="setup_legal_p7">این نرم‌افزار «همان‌گونه که هست» و بدون هیچ‌گونه ضمانت صریح یا ضمنی، از جمله ضمانت قابلیت فروش، تناسب برای هدفی خاص و عدم نقض حقوق، ارائه می‌شود. در هیچ شرایطی نویسندگان یا صاحبان حق نشر در قبال ادعاها، خسارت‌ها یا مسئولیت‌های دیگر ناشی از استفاده از این نرم‌افزار مسئول نخواهند بود.</string>
+    <string name="setup_contact_title">تماس و گزارش مشکل</string>
+    <string name="setup_contact_help">اگر با مشکلی روبه‌رو شدید یا پیشنهادی دارید، از طریق Telegram با من تماس بگیرید و در صورت امکان تصویر صفحه یا گزارش خطا را نیز ارسال کنید.</string>
+    <string name="setup_contact_telegram">Telegram</string>
+    <string name="setup_hotkeys_title">دکمه‌های میانبر روی صفحه</string>
+    <string name="setup_hotkeys_help">نمایش دکمه‌های میانبر و دکمه تنظیمات ⚙ درون بازی.</string>
 </resources>
