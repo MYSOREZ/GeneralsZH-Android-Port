@@ -586,6 +586,10 @@ final class UiKit {
         textColumn.addView(descView, dlp);
 
         MaterialSwitch toggle = new MaterialSwitch(c);
+        // The visible title and description are siblings, not the switch's
+        // native label. Expose both on the control for TalkBack users.
+        toggle.setContentDescription(android.text.TextUtils.concat(
+            title, title == null || description == null ? "" : ". ", description));
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.setMarginStart(dim(c, R.dimen.gzh_item_gap));
