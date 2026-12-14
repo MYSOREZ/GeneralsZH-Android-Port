@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared pack library strings -->
+    <string name="lib_add_title">Tambah konten</string>
+    <string name="lib_from_folder">Pilih folder</string>
+    <string name="lib_from_zip">Pilih ZIP</string>
+    <string name="lib_library_title">Pustaka</string>
+    <string name="lib_details">Detail</string>
+    <string name="lib_remove">Hapus</string>
+    <string name="lib_close">Tutup</string>
+    <string name="lib_cancel">Batal</string>
+    <string name="lib_working">Memproses…</string>
+    <string name="lib_importing">Menambahkan “%1$s”</string>
+    <string name="lib_busy_on">Mengaktifkan “%1$s”</string>
+    <string name="lib_busy_off">Menonaktifkan “%1$s”</string>
+    <string name="lib_busy_remove">Menghapus “%1$s”</string>
+    <string name="lib_added">“%1$s” ditambahkan</string>
+    <string name="lib_cancelled">Dibatalkan</string>
+    <string name="lib_error">Terjadi kesalahan: %1$s</string>
+    <string name="lib_no_game_dir">Folder game belum ditentukan. Pilih foldernya terlebih dahulu di Pengaturan.</string>
+    <string name="lib_need_storage">Akses ke semua file diperlukan. Berikan izin melalui Pengaturan, lalu coba lagi.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">AKTIF</string>
+    <string name="lib_nothing_installable">Semua item dalam paket ini bertentangan dengan item yang sudah ada, jadi tidak ada yang dapat dipasang.</string>
+    <string name="lib_conflict_title">Beberapa item sudah ada</string>
+    <string name="lib_conflict_pack">%1$s — digunakan oleh “%2$s”</string>
+    <string name="lib_conflict_existing">%1$s — sudah ada di folder game</string>
+    <string name="lib_conflict_more">…dan %1$d lainnya</string>
+    <string name="lib_conflict_hint_replace">Mengganti item akan menyimpan sementara item yang ada dan mengembalikannya saat paket ini dinonaktifkan.</string>
+    <string name="lib_btn_replace">Ganti (%1$d)</string>
+    <string name="lib_btn_rest">Pasang sisanya (%1$d)</string>
+    <string name="lib_switch_off_note">Ini juga akan menonaktifkan: %1$s</string>
+    <string name="lib_remove_title">Hapus “%1$s”?</string>
+    <string name="lib_remove_msg">Jika aktif, paket akan dinonaktifkan terlebih dahulu: file yang ditambahkan akan dihapus dan file yang diganti akan dipulihkan. Salinan yang tersimpan kemudian dihapus.</string>
+    <string name="lib_limit_title">Ruang tidak cukup</string>
+    <string name="lib_limit_msg">Tindakan ini memerlukan %1$d dari %2$d slot. Nonaktifkan atau hapus paket lain terlebih dahulu.</string>
+    <string name="lib_warn_duplicate">Duplikat dilewati: %1$s</string>
+    <string name="lib_details_empty">Tidak ada yang dapat ditampilkan.</string>
+
+    <!-- Map library -->
+    <string name="maps_title">Pustaka Peta</string>
+    <string name="maps_add_hint">Pilih folder yang berisi satu atau beberapa peta, atau file ZIP. Konten akan diperiksa dan disimpan terlebih dahulu; konten baru masuk ke game saat paket diaktifkan, dan menonaktifkannya akan menghapus tepat file yang ditambahkan.</string>
+    <string name="maps_live_title">Saat ini di dalam game</string>
+    <string name="maps_slots">%1$d dari %2$d slot peta digunakan</string>
+    <string name="maps_empty">Belum ada paket peta. Tambahkan folder atau ZIP di atas.</string>
+    <string name="maps_none_found">Tidak ada peta yang ditemukan. Peta adalah file .map, biasanya di dalam folder tersendiri.</string>
+    <plurals name="maps_count">
+        <item quantity="one">%d peta</item>
+        <item quantity="other">%d peta</item>
+    </plurals>
+
+    <!-- Control bar styles -->
+    <string name="cb_title">Tema Bilah Kontrol</string>
+    <string name="cb_add_hint">Pilih folder atau ZIP yang berisi arsip .big bilah kontrol. Hanya satu tema yang dapat aktif pada satu waktu: mengaktifkan tema lain akan menonaktifkan tema saat ini dan memulihkan file game yang digantikannya.</string>
+    <string name="cb_live_title">Tema aktif</string>
+    <string name="cb_live_none">Tidak ada — game menggunakan bilah kontrol bawaan</string>
+    <string name="cb_empty">Belum ada tema. Tambahkan folder atau ZIP di atas.</string>
+    <string name="cb_none_found">Tidak ditemukan arsip .big.</string>
+    <plurals name="cb_count">
+        <item quantity="one">%d arsip</item>
+        <item quantity="other">%d arsip</item>
+    </plurals>
+</resources>
