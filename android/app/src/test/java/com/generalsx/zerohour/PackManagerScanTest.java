@@ -77,4 +77,46 @@ public class PackManagerScanTest {
         assertEquals(2, item.files.size());
         assertEquals(2L, item.bytes);
     }
+    @Test
+    public void keepsNestedMapPayloadsOutOfParentMap() throws Exception {
+        File files = temporary.newFolder("nested-maps");
+        write(files, "Root.map");
+        write(files, "root-data.bin");
+        write(files, "Sub/Sub.map");
+        write(files, "Sub/sub-data.bin");
+        PackManager.Pack pack = new PackManager.Pack();
+
+        PackManager.scanMaps(files, pack);
+
+        assertEquals(2, pack.items.size());
+        PackManager.Item root = pack.items.get(0);
+        PackManager.Item nested = pack.items.get(1);
+        assertEquals("Root", root.name);
+        assertEquals(2, root.files.size());
+        assertEquals("Sub", nested.name);
+        assertEquals(2, nested.files.size());
+        for (PackManager.FileRef file : root.files) {
+            assertFalse(file.src.startsWith("Sub/"));
+        }
+    }
+
+    @Test
+    public void associatesSidecarFilesWithMatchingMapsInSharedFolder() throws Exception {
+        File files = temporary.newFolder("multi-maps");
+        write(files, "Maps/Alpha.map");
+        write(files, "Maps/Alpha.tga");
+        write(files, "Maps/Beta.map");
+        write(files, "Maps/Beta.tga");
+        write(files, "Maps/shared.txt");
+        PackManager.Pack pack = new PackManager.Pack();
+
+        PackManager.scanMaps(files, pack);
+
+        assertEquals(2, pack.items.size());
+        assertEquals("Alpha", pack.items.get(0).name);
+        assertEquals(2, pack.items.get(0).files.size());
+        assertEquals("Beta", pack.items.get(1).name);
+        assertEquals(2, pack.items.get(1).files.size());
+    }
+
 }
