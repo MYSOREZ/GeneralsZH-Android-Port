@@ -427,6 +427,13 @@ public final class PackManager {
 
     private static final int MAX_SCAN_DEPTH = 64;
     private static final int MAX_SCAN_ENTRIES = 200_000;
+    private static final long MAX_MAP_SCAN_WORK = 5_000_000L;
+
+    private static void countMapScanWork(long[] work) throws IOException {
+        if (++work[0] > MAX_MAP_SCAN_WORK) {
+            throw new IOException("map pack layout is too complex to scan safely");
+        }
+    }
 
     private static void walk(File base, String rel, List<String> out,
                              int depth, int[] entryCounter) throws IOException {
@@ -472,8 +479,10 @@ public final class PackManager {
     static void scanMaps(File filesDir, Pack p) throws IOException {
         List<String> all = new ArrayList<>();
         walk(filesDir, "", all, 0, new int[]{0});
+        long[] scanWork = {0};
         Map<String, List<String>> mapsByDir = new TreeMap<>();
         for (String f : all) {
+            countMapScanWork(scanWork);
             if (f.toLowerCase(Locale.ROOT).endsWith(".map")) {
                 List<String> l = mapsByDir.get(parentOf(f));
                 if (l == null) { l = new ArrayList<>(); mapsByDir.put(parentOf(f), l); }
@@ -493,9 +502,11 @@ public final class PackManager {
                 it.fileRoot = false;
                 if (maps.size() == 1) {
                     for (String f : all) {
+                        countMapScanWork(scanWork);
                         if (!isUnder(f, dir)) continue;
                         boolean nested = false;
                         for (String other : mapsByDir.keySet()) {
+                            countMapScanWork(scanWork);
                             if (!other.isEmpty() && !other.equals(dir) && isUnder(other, dir) && isUnder(f, other)) { nested = true; break; }
                         }
                         if (nested) continue;
@@ -504,6 +515,7 @@ public final class PackManager {
                 } else {
                     String prefix = base.toLowerCase(Locale.ROOT) + ".";
                     for (String f : all) {
+                        countMapScanWork(scanWork);
                         if (parentOf(f).equals(dir) && nameOf(f).toLowerCase(Locale.ROOT).startsWith(prefix)) {
                             it.files.add(new FileRef(f, nameOf(f)));
                         }
