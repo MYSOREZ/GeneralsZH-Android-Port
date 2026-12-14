@@ -4567,7 +4567,25 @@ public class SetupActivity extends Activity {
         }
 
         File destDir = new File(gameFolderPath, "Window");
-        copyWindowTree(srcDir, destDir);
+        if (!destDir.isDirectory() && !destDir.mkdirs()) {
+            return;
+        }
+
+        // TEMPORARY SAFETY WORKAROUND:
+        // Do not copy the bundled Window/Menus overrides into the game folder.
+        // This leaves the game's existing menu files untouched while the
+        // source of the menu-related problem is investigated.
+        File[] children = srcDir.listFiles();
+        if (children == null) {
+            return;
+        }
+
+        for (File child : children) {
+            if ("Menus".equalsIgnoreCase(child.getName()) && child.isDirectory()) {
+                continue;
+            }
+            copyWindowTree(child, new File(destDir, child.getName()));
+        }
     }
 
     private static void copyWindowTree(File src, File dest) {
