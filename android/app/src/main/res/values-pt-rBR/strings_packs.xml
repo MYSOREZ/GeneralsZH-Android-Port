@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">Adicionar conteúdo</string>
+    <string name="lib_from_folder">Escolher pasta</string>
+    <string name="lib_from_zip">Escolher ZIP</string>
+    <string name="lib_library_title">Biblioteca</string>
+    <string name="lib_details">Detalhes</string>
+    <string name="lib_remove">Remover</string>
+    <string name="lib_close">Fechar</string>
+    <string name="lib_cancel">Cancelar</string>
+    <string name="lib_working">Processando…</string>
+    <string name="lib_importing">Adicionando “%1$s”</string>
+    <string name="lib_busy_on">Ativando “%1$s”</string>
+    <string name="lib_busy_off">Desativando “%1$s”</string>
+    <string name="lib_busy_remove">Removendo “%1$s”</string>
+    <string name="lib_added">“%1$s” adicionado</string>
+    <string name="lib_cancelled">Cancelado</string>
+    <string name="lib_error">Algo deu errado: %1$s</string>
+    <string name="lib_no_game_dir">A pasta do jogo não está definida. Escolha-a primeiro em Configuração.</string>
+    <string name="lib_need_storage">É necessário acesso a todos os arquivos. Conceda-o em Configuração e tente novamente.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">ATIVO</string>
+    <string name="lib_nothing_installable">Todos os itens deste pacote entram em conflito com itens existentes; não há nada para instalar.</string>
+    <string name="lib_conflict_title">Alguns itens já existem</string>
+    <string name="lib_conflict_pack">%1$s — usado por “%2$s”</string>
+    <string name="lib_conflict_existing">%1$s — já existe na pasta do jogo</string>
+    <string name="lib_conflict_more">…e mais %1$d</string>
+    <string name="lib_conflict_hint_replace">A substituição guarda o item existente e o restaura quando este pacote é desativado.</string>
+    <string name="lib_btn_replace">Substituir (%1$d)</string>
+    <string name="lib_btn_rest">Instalar o restante (%1$d)</string>
+    <string name="lib_switch_off_note">Isto também desativará: %1$s</string>
+    <string name="lib_remove_title">Remover “%1$s”?</string>
+    <string name="lib_remove_msg">Se estiver ativo, o pacote será desativado primeiro: os arquivos adicionados serão removidos e os substituídos serão restaurados. Depois, a cópia armazenada será excluída.</string>
+    <string name="lib_limit_title">Espaço insuficiente</string>
+    <string name="lib_limit_msg">Isso exige %1$d de %2$d espaços. Desative ou remova outro pacote primeiro.</string>
+    <string name="lib_warn_duplicate">Duplicado ignorado: %1$s</string>
+    <string name="lib_details_empty">Nada para mostrar.</string>
+    <!-- Maps -->
+    <string name="maps_title">Biblioteca de mapas</string>
+    <string name="maps_add_hint">Escolha uma pasta com um ou mais mapas ou um arquivo ZIP. O conteúdo é verificado e armazenado primeiro; só vai para o jogo quando o pacote é ativado, e desativá-lo remove exatamente o que ele adicionou.</string>
+    <string name="maps_live_title">Atualmente no jogo</string>
+    <string name="maps_slots">%1$d de %2$d espaços de mapa usados</string>
+    <string name="maps_empty">Ainda não há pacotes de mapas. Adicione uma pasta ou ZIP acima.</string>
+    <string name="maps_none_found">Nenhum mapa encontrado. Um mapa é um arquivo .map, normalmente dentro de sua própria pasta.</string>
+    <plurals name="maps_count"><item quantity="one">%d mapa</item><item quantity="other">%d mapas</item></plurals>
+    <!-- Control bar -->
+    <string name="cb_title">Temas da barra de controle</string>
+    <string name="cb_add_hint">Escolha uma pasta ou ZIP contendo arquivos .big da barra de controle. Apenas um tema pode ficar ativo por vez: ativar outro desliga o atual e restaura qualquer arquivo do jogo que ele substituiu.</string>
+    <string name="cb_live_title">Tema ativo</string>
+    <string name="cb_live_none">Nenhum — o jogo usa sua própria barra de controle</string>
+    <string name="cb_empty">Ainda não há temas. Adicione uma pasta ou ZIP acima.</string>
+    <string name="cb_none_found">Nenhum arquivo .big encontrado.</string>
+    <plurals name="cb_count"><item quantity="one">%d arquivo</item><item quantity="other">%d arquivos</item></plurals>
+</resources>
