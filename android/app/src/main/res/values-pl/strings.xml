@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">Pomarańczowy</string>
     <string name="setup_theme_color_red">Czerwony</string>
     <string name="setup_theme_color_gold">Złoty</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Importuj</string>
+    <string name="replay_library_sort">Sortuj</string>
+    <string name="replay_library_search_empty">Brak powtórek pasujących do wyszukiwania.</string>
+    <string name="replay_library_play">Odtwórz powtórkę</string>
+    <string name="replay_library_rename">Zmień nazwę</string>
+    <string name="replay_library_rename_title">Zmień nazwę powtórki</string>
+    <string name="replay_library_rename_exists">Powtórka o tej nazwie już istnieje.</string>
+    <string name="replay_library_rename_failed">Nie udało się zmienić nazwy powtórki.</string>
+    <string name="replay_library_delete_title">Usunąć powtórkę?</string>
+    <string name="replay_library_delete_message">Trwale usunąć „%1$s”?</string>
+    <string name="replay_library_delete_selected">Usuń (%1$d)</string>
+    <string name="replay_library_delete_many_title">Usunąć powtórki: %1$d?</string>
+    <string name="replay_library_delete_many_message">Wybrane powtórki zostaną trwale usunięte.</string>
+    <string name="replay_library_delete_failed">Nie udało się usunąć powtórek: %1$d.</string>
+    <string name="replay_library_import_bad_type">Wybierz plik powtórki .rep.</string>
+    <string name="replay_library_import_folder_failed">Nie udało się utworzyć folderu Replays.</string>
+    <string name="replay_library_duplicate">Ta powtórka jest już w bibliotece: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Nie udało się sprawdzić duplikatów: %1$s</string>
+    <string name="replay_library_imported">Zaimportowano powtórkę.</string>
+    <string name="replay_library_import_failed">Import nie powiódł się: %1$s</string>
+    <string name="replay_library_share_failed">Nie udało się udostępnić powtórki: %1$s</string>
 </resources>
