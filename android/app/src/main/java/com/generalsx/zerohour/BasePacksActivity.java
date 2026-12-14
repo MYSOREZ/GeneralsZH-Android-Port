@@ -198,9 +198,13 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private TextView pill(CharSequence label, boolean primary, View.OnClickListener l) {
-        TextView t = text(label, 15, primary ? 0xFF1A1405 : TEXT, true);
+        TextView t = text(label, 15,
+                primary ? UiKit.color(this, R.color.gzh_on_primary) : TEXT, true);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(14), dp(12), dp(14), dp(12));
+        t.setPadding(dp(8), dp(12), dp(8), dp(12));
+        t.setMinHeight(dp(48));
+        t.setMaxLines(3);
+        t.setLineSpacing(0, 1.05f);
         GradientDrawable bg = round(primary ? ACCENT : CARD_HI, 26);
         t.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), bg, null));
         t.setClickable(true);
@@ -306,8 +310,14 @@ public abstract class BasePacksActivity extends Activity {
 
         final Switch sw = new Switch(this);
         sw.setChecked(p.isActive());
-        sw.setThumbTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{ACCENT, MUTED}));
-        sw.setTrackTintList(new ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{0x66F2C14E, CARD_HI}));
+        sw.setContentDescription(p.name);
+        sw.setThumbTintList(new ColorStateList(
+                new int[][]{{android.R.attr.state_checked}, {}},
+                new int[]{ACCENT, MUTED}));
+        int accentTrack = Color.argb(102, Color.red(ACCENT), Color.green(ACCENT), Color.blue(ACCENT));
+        sw.setTrackTintList(new ColorStateList(
+                new int[][]{{android.R.attr.state_checked}, {}},
+                new int[]{accentTrack, CARD_HI}));
         sw.setOnClickListener(v -> {
             boolean want = sw.isChecked();
             sw.setChecked(!want);          // the list is redrawn from real state when the work finishes
