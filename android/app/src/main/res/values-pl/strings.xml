@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Sprawdź powtórkę</string>
     <string name="replay_library_scope">Zarządzanie powtórkami obsługuje obecnie tylko Zero Hour. Wybierz Zero Hour na ekranie głównym, aby odtworzyć lub sprawdzić nagrania.</string>
+    <string name="hotkey_editor_title">Edytor przycisków skrótów</string>
+    <string name="hotkey_editor_hint">Przeciągaj przyciski, aby je przesuwać, a następnie wybierz przycisk, by zmienić jego rozmiar i krycie.</string>
+    <string name="hotkey_editor_select">Wybierz przycisk w podglądzie</string>
+    <string name="hotkey_editor_width">Szerokość</string>
+    <string name="hotkey_editor_height">Wysokość</string>
+    <string name="hotkey_editor_opacity">Nieprzezroczystość</string>
+    <string name="hotkey_editor_save">Zapisz układ</string>
+    <string name="hotkey_editor_cancel">Anuluj</string>
+    <string name="hotkey_editor_saved">Układ zapisano. Zostanie użyty przy następnym uruchomieniu gry.</string>
+    <string name="hotkey_editor_save_failed">Nie udało się zapisać układu</string>
+    <string name="hotkey_editor_load_failed">Nie udało się otworzyć układu przycisków</string>
+    <string name="setup_hotkeys_editor">Edytor przycisków</string>
 </resources>
