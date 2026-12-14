@@ -218,7 +218,7 @@ public final class PackManager {
             File manifest = new File(d, "pack.json");
             if (!manifest.isFile()) continue;
             try {
-                Pack p = readPack(manifest);
+                Pack p = readPack(manifest, kind);
                 if ("activating".equals(p.state)) {
                     rollbackPlanned(p);
                     p.state = "idle";
@@ -240,7 +240,7 @@ public final class PackManager {
         File manifest = new File(packDir(id), "pack.json");
         if (!manifest.isFile()) return null;
         try {
-            return readPack(manifest);
+            return readPack(manifest, kind);
         } catch (Exception e) {
             return null;
         }
@@ -849,13 +849,38 @@ public final class PackManager {
         return into;
     }
 
-    private static Pack readPack(File manifest) throws IOException, org.json.JSONException {
+    private static boolean safeStoredPath(String path, boolean allowEmpty) {
+        if (path == null || path.indexOf('\\0') >= 0 || path.indexOf('\\\\') >= 0
+                || path.startsWith("/") || path.matches("^[A-Za-z]:.*")) return false;
+        if (path.isEmpty()) return allowEmpty;
+        String[] parts = path.split("/", -1);
+        for (String part : parts) {
+            if (part.isEmpty() || part.equals(".") || part.equals("..")) return false;
+        }
+        return true;
+    }
+
+    private static void validateRootName(String name) throws IOException {
+        if (!safeStoredPath(name, false) || name.indexOf('/') >= 0
+                || name.equalsIgnoreCase("pack.json") || name.equalsIgnoreCase("files")
+                || name.equalsIgnoreCase("backup")) {
+            throw new IOException("unsafe pack root name");
+        }
+    }
+
+    private static Pack readPack(File manifest, Kind expectedKind) throws IOException, org.json.JSONException {
+        if (manifest.length() <= 0 || manifest.length() > (8L << 20)) {
+            throw new IOException("invalid pack manifest size: " + manifest);
+        }
         byte[] data = Files.readAllBytes(manifest.toPath());
         JSONObject o = new JSONObject(new String(data, StandardCharsets.UTF_8));
         Pack p = new Pack();
         p.id = o.getString("id");
+        if (!p.id.equals(manifest.getParentFile().getName())) throw new IOException("pack id does not match directory");
         p.name = o.getString("name");
         p.kind = Kind.valueOf(o.getString("kind"));
+        if (p.kind != expectedKind) throw new IOException("pack kind does not match library");
+        if (p.name.trim().isEmpty()) throw new IOException("empty pack name");
         p.importedAt = o.optLong("importedAt");
         p.activatedAt = o.optLong("activatedAt");
         p.bytes = o.optLong("bytes");
@@ -866,14 +891,31 @@ public final class PackManager {
                 JSONObject jo = items.getJSONObject(i);
                 Item it = new Item();
                 it.name = jo.getString("name");
+                validateRootName(it.name);
+                String itemKey = it.name.toLowerCase(Locale.ROOT);
+                for (Item prior : p.items) {
+                    if (prior.name.toLowerCase(Locale.ROOT).equals(itemKey)) throw new IOException("duplicate pack item root");
+                }
                 it.fileRoot = jo.optBoolean("fileRoot");
                 it.bytes = jo.optLong("bytes");
+                if (it.bytes < 0) throw new IOException("negative item size");
                 JSONArray fl = jo.optJSONArray("files");
-                if (fl != null) {
-                    for (int k = 0; k < fl.length(); k++) {
-                        JSONArray pair = fl.getJSONArray(k);
-                        it.files.add(new FileRef(pair.getString(0), pair.getString(1)));
+                if (fl == null || fl.length() == 0) throw new IOException("pack item has no files");
+                File filesRoot = new File(manifest.getParentFile(), "files");
+                String canonicalFiles = filesRoot.getCanonicalPath() + File.separator;
+                for (int k = 0; k < fl.length(); k++) {
+                    JSONArray pair = fl.getJSONArray(k);
+                    String src = pair.getString(0);
+                    String rel = pair.getString(1);
+                    if (!safeStoredPath(src, false) || !safeStoredPath(rel, true)) {
+                        throw new IOException("unsafe stored pack path");
                     }
+                    File source = new File(filesRoot, src);
+                    if (!source.getCanonicalPath().startsWith(canonicalFiles) || !source.isFile()) {
+                        throw new IOException("missing or escaped stored pack file");
+                    }
+                    if (it.fileRoot && !rel.isEmpty()) throw new IOException("invalid file-root item");
+                    it.files.add(new FileRef(src, rel));
                 }
                 p.items.add(it);
             }
@@ -881,14 +923,21 @@ public final class PackManager {
         readStrings(o.optJSONArray("warnings"), p.warnings);
         readStrings(o.optJSONArray("placed"), p.placed);
         readStrings(o.optJSONArray("backups"), p.backups);
+        if (!"idle".equals(p.state) && !"active".equals(p.state) && !"activating".equals(p.state)) {
+            throw new IOException("invalid pack state");
+        }
+        for (String value : p.placed) validateRootName(value);
+        for (String value : p.backups) validateRootName(value);
         JSONArray pl = o.optJSONArray("planned");
         if (pl != null) {
             for (int i = 0; i < pl.length(); i++) {
                 JSONObject jo = pl.getJSONObject(i);
                 Planned pn = new Planned();
                 pn.root = jo.getString("root");
+                validateRootName(pn.root);
                 String ex = jo.optString("existing", "");
                 pn.existing = ex.isEmpty() ? null : ex;
+                if (pn.existing != null) validateRootName(pn.existing);
                 p.planned.add(pn);
             }
         }
