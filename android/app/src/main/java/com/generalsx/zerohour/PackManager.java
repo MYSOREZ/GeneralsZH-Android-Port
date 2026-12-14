@@ -407,7 +407,10 @@ public final class PackManager {
     }
 
     static String cleanRel(String raw) {
-        if (raw == null) return null;
+        if (raw == null || raw.isEmpty()) return null;
+        // Archive entry names must be relative; do not flatten absolute paths.
+        if (raw.startsWith("/") || raw.startsWith("\\\\")
+                || raw.matches("^[A-Za-z]:.*")) return null;
         String[] parts = raw.replace('\\', '/').split("/");
         StringBuilder sb = new StringBuilder();
         for (String part : parts) {
