@@ -27,6 +27,13 @@ final class SafTree {
     private static final int MAX_DEPTH = 64;
     private static final int MAX_ENTRIES = 100000;
 
+    static boolean isSafeDocumentName(String name) {
+        return name != null && !name.isEmpty()
+                && !name.equals(".") && !name.equals("..")
+                && name.indexOf('/') < 0 && name.indexOf('\\') < 0
+                && name.indexOf(0) < 0;
+    }
+
     static void importTree(ContentResolver cr, Uri tree, PackManager.ImportSession session, PackManager.Progress prog) throws IOException {
         int[] fileCounter = {0};
         int[] entryCounter = {0};
@@ -63,10 +70,7 @@ final class SafTree {
             // A document provider controls display names. Treat each returned
             // name as one path component; never let a provider smuggle extra
             // path segments into the relative import path.
-            if (name == null || name.isEmpty()
-                    || name.equals(".") || name.equals("..")
-                    || name.indexOf('/') >= 0 || name.indexOf('\\') >= 0
-                    || name.indexOf(0) >= 0) {
+            if (!isSafeDocumentName(name)) {
                 throw new IOException("selected folder contains an invalid entry name");
             }
             if (DocumentsContract.Document.MIME_TYPE_DIR.equals(k[2])) {
