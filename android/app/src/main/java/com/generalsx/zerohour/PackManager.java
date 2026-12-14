@@ -861,15 +861,18 @@ public final class PackManager {
             part.delete();
             throw new IOException("incomplete copy: " + src);
         }
-        if (dst.exists() && !dst.delete()) {
+        try {
+            // Replace the destination directly from the staged file. Do not delete
+            // the old destination first: if the final rename fails, it must remain.
+            Files.move(part.toPath(), dst.toPath(),
+                    StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (AtomicMoveNotSupportedException unsupported) {
+            // Compatibility fallback for filesystems without atomic replacement.
+            Files.move(part.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException | RuntimeException error) {
             //noinspection ResultOfMethodCallIgnored
             part.delete();
-            throw new IOException("cannot replace " + dst);
-        }
-        if (!part.renameTo(dst)) {
-            //noinspection ResultOfMethodCallIgnored
-            part.delete();
-            throw new IOException("cannot finish " + dst);
+            throw error;
         }
     }
 
