@@ -570,4 +570,8 @@
     <string name="replay_library_imported">Repetición importada.</string>
     <string name="replay_library_import_failed">Error al importar: %1$s</string>
     <string name="replay_library_share_failed">No se pudo compartir la repetición: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Comprobar repetición</string>
+    <string name="replay_library_scope">La gestión de repeticiones solo admite Zero Hour por ahora. Selecciona Zero Hour en Inicio para reproducir o comprobar estas grabaciones.</string>
 </resources>
