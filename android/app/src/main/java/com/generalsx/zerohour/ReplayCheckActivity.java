@@ -328,11 +328,14 @@ public class ReplayCheckActivity extends Activity {
             }).show();
     }
     private void showReplayActions(File replay) {
-        String[] actions = {getString(R.string.replay_library_play), getString(R.string.logviewer_button_share), getString(R.string.replay_library_rename), getString(R.string.mods_delete_button)};
+        String[] actions = {getString(R.string.replay_library_play), getString(R.string.replay_library_check),
+            getString(R.string.logviewer_button_share), getString(R.string.replay_library_rename),
+            getString(R.string.mods_delete_button)};
         new AlertDialog.Builder(this).setTitle(replay.getName()).setItems(actions, (d, which) -> {
-            if (which == 0) launch(replay);
-            else if (which == 1) shareReplay(replay);
-            else if (which == 2) renameReplay(replay);
+            if (which == 0) playNormally(replay);
+            else if (which == 1) launch(replay);
+            else if (which == 2) shareReplay(replay);
+            else if (which == 3) renameReplay(replay);
             else confirmDelete(replay);
         }).show();
     }
@@ -510,6 +513,24 @@ public class ReplayCheckActivity extends Activity {
         return getString(R.string.replaycheck_result_match, replay, matched, checkpoints, frames, seconds);
     }
 
+    private void playNormally(File replay) {
+        // Ordinary playback must not inherit the checksum screen's auto-quit or trace markers.
+        clearCheckMarkers(this);
+        Intent intent = new Intent(this, GeneralsZHActivity.class);
+        intent.putExtra(GeneralsZHActivity.EXTRA_REPLAY, replay.getName());
+        startReplayIntent(intent);
+    }
+
+    private void startReplayIntent(Intent intent) {
+        // Rotate first, so the engine's window-size probe never sees portrait.
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            startActivity(intent);
+            return;
+        }
+        pendingLaunch = intent;
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+    }
+
     private void launch(File replay) {
         String gamePath = SetupActivity.getSavedGamePath(this, SetupActivity.GAME_ZERO_HOUR);
         if (gamePath == null) {
@@ -565,14 +586,7 @@ public class ReplayCheckActivity extends Activity {
         intent.putExtra(GeneralsZHActivity.EXTRA_AUTO_QUIT, autoQuit);
         intent.putExtra(GeneralsZHActivity.EXTRA_CRC_EVERY_FRAME, everyFrame);
 
-        // Same as SetupActivity.onLaunchGame(): rotate first, start once the OS has
-        // confirmed landscape, so the game's window-size probe never sees portrait.
-        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
-            startActivity(intent);
-            return;
-        }
-        pendingLaunch = intent;
-        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        startReplayIntent(intent);
     }
 
     @Override
