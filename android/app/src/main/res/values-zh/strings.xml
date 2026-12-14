@@ -569,4 +569,8 @@
     <string name="replay_library_imported">录像已导入。</string>
     <string name="replay_library_import_failed">导入失败：%1$s</string>
     <string name="replay_library_share_failed">无法分享录像：%1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">检查录像</string>
+    <string name="replay_library_scope">录像管理目前仅支持 Zero Hour。请在主页选择 Zero Hour 以播放或检查这些录像。</string>
 </resources>
