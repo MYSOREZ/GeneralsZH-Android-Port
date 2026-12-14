@@ -569,4 +569,8 @@
     <string name="replay_library_imported">Zaimportowano powtórkę.</string>
     <string name="replay_library_import_failed">Import nie powiódł się: %1$s</string>
     <string name="replay_library_share_failed">Nie udało się udostępnić powtórki: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Sprawdź powtórkę</string>
+    <string name="replay_library_scope">Zarządzanie powtórkami obsługuje obecnie tylko Zero Hour. Wybierz Zero Hour na ekranie głównym, aby odtworzyć lub sprawdzić nagrania.</string>
 </resources>
