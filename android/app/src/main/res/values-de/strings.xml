@@ -520,4 +520,19 @@
     <string name="setup_langpack_update_done">Übersetzung aktualisiert: %1$s</string>
     <string name="setup_switch_subtitles">Untertitel anzeigen</string>
     <string name="setup_switch_subtitles_desc">Der Text dessen, was in den Missionen und in der Generals Challenge gesagt wird: Funksprüche, die Sprüche der Generäle. Das Spiel hat diese Texte, hat sie aber nie gezeigt. Wirkt ab dem nächsten Spielstart. Standardmäßig an, wenn der Spieltext in einer bei dir installierten Sprache ist.</string>
+
+    <!-- Legal notice and contact -->
+    <string name="setup_legal_title">Rechtliche Hinweise</string>
+    <string name="setup_legal_developer">Entwickler</string>
+    <string name="setup_legal_original_developer">Entwickler des ursprünglichen Ports</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour ist © 2003 Electronic Arts Inc. Command &amp; Conquer, Generals und Zero Hour sind Marken oder eingetragene Marken von Electronic Arts Inc. Sämtliche Spielinhalte bleiben Eigentum der jeweiligen Rechteinhaber.</string>
+    <string name="setup_legal_p2">Dies ist ein inoffizielles, nicht kommerzielles Fanprojekt. Es ist nicht mit Electronic Arts, Westwood Studios oder anderen Rechteinhabern verbunden und wird von ihnen weder unterstützt noch gesponsert oder produziert. Diese App enthält oder verbreitet keine Spielinhalte; du musst eine rechtmäßig erworbene eigene Spielkopie bereitstellen.</string>
+    <string name="setup_legal_p3">Der Quellcode der Engine stammt aus der GPL-v3-Veröffentlichung von Electronic Arts sowie aus darauf aufbauenden Community-Ports, darunter TheSuperHackers, Fighter19, fbraz3/GeneralsX und MYSOREZ/GeneralsZH-Android-Port. EZ Generals ist ein abgeleitetes Werk von MYSOREZ/GeneralsZH-Android-Port. Die ursprünglichen Autoren und Mitwirkenden behalten die Urheberschaft und Rechte an ihren Arbeiten.</string>
+    <string name="setup_legal_p4">Die eigenen Ergänzungen von EZ Generals sind © 2026 Eng Zain und werden unter der GNU General Public License Version 3 zusammen mit den zusätzlichen Bedingungen von Electronic Arts veröffentlicht. Dieser Hinweis beansprucht kein ausschließliches Eigentum an der Basis-Engine, dem ursprünglichen Port, dem Originalspiel oder dessen Inhalten. Den GPL-lizenzierten Quellcode darfst du gemäß diesen Lizenzen untersuchen, ändern und weitergeben.</string>
+    <string name="setup_legal_p5">Quellcode und Lizenz: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (diese Version) und https://github.com/MYSOREZ/GeneralsZH-Android-Port (Upstream-Projekt).</string>
+    <string name="setup_legal_p6">Zu den Komponenten von Drittanbietern gehören SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets und deren Abhängigkeiten. Für jede gelten eigene Lizenz- und Urheberrechtsbedingungen; Einzelheiten findest du im Quellcode und in den jeweiligen Projekten.</string>
+    <string name="setup_legal_p7">Diese Software wird „wie besehen“ und ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt, einschließlich der Gewährleistung der Marktgängigkeit, Eignung für einen bestimmten Zweck und Nichtverletzung von Rechten. Die Autoren oder Rechteinhaber haften unter keinen Umständen für Ansprüche, Schäden oder sonstige Verpflichtungen aus der Nutzung dieser Software.</string>
+    <string name="setup_contact_title">Kontakt und Problem melden</string>
+    <string name="setup_contact_help">Bei Problemen oder Vorschlägen kontaktiere mich bitte über Telegram und füge nach Möglichkeit einen Screenshot oder das Protokoll hinzu.</string>
+    <string name="setup_contact_telegram">Telegram</string>
 </resources>
