@@ -574,4 +574,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Comprobar repetición</string>
     <string name="replay_library_scope">La gestión de repeticiones solo admite Zero Hour por ahora. Selecciona Zero Hour en Inicio para reproducir o comprobar estas grabaciones.</string>
+    <string name="hotkey_editor_title">Editor de botones de acceso rápido</string>
+    <string name="hotkey_editor_hint">Arrastra los botones para moverlos y selecciona uno para ajustar su tamaño y opacidad.</string>
+    <string name="hotkey_editor_select">Selecciona un botón en la vista previa</string>
+    <string name="hotkey_editor_width">Ancho</string>
+    <string name="hotkey_editor_height">Alto</string>
+    <string name="hotkey_editor_opacity">Opacidad</string>
+    <string name="hotkey_editor_save">Guardar diseño</string>
+    <string name="hotkey_editor_cancel">Cancelar</string>
+    <string name="hotkey_editor_saved">Diseño guardado. Se usará la próxima vez que inicies el juego.</string>
+    <string name="hotkey_editor_save_failed">No se pudo guardar el diseño</string>
+    <string name="hotkey_editor_load_failed">No se pudo abrir el diseño de botones</string>
+    <string name="setup_hotkeys_editor">Editor de botones</string>
 </resources>
