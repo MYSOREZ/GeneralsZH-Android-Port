@@ -572,6 +572,11 @@ public final class PackManager {
         if (chosen.isEmpty()) throw new EmptyPackException("nothing to install");
         if (!pl.fits(res)) throw new LimitException(pl.slotsAfter(res), pl.limit);
 
+        // Validate every selected payload before switching off any currently
+        // active exclusive pack. A damaged/missing imported file must not leave
+        // the user's current control-bar pack disabled.
+        validateActivationSources(p, chosen);
+
         if (exclusive()) {
             for (Pack other : list()) {
                 if (other.isActive() && !other.id.equals(p.id)) deactivateLocked(other, prog);
@@ -639,6 +644,36 @@ public final class PackManager {
         p.activatedAt = System.currentTimeMillis();
         p.planned.clear();
         save(p);
+    }
+
+    /**
+     * Performs a read-only preflight of selected pack payloads. This deliberately
+     * runs before exclusive packs are deactivated, so missing or unreadable import
+     * files fail without changing the currently installed control bar.
+     */
+    private void validateActivationSources(Pack p, List<Item> chosen) throws IOException {
+        File store = filesDir(p.id);
+        String canonicalStore = store.getCanonicalPath();
+        for (Item item : chosen) {
+            for (FileRef ref : item.files) {
+                File source = new File(store, ref.src);
+                String canonicalSource = source.getCanonicalPath();
+                if (!canonicalSource.startsWith(canonicalStore + File.separator)
+                        || !source.isFile() || !source.canRead()) {
+                    throw new IOException("pack payload is missing or unreadable: " + ref.src);
+                }
+            }
+        }
+        if (target.exists()) {
+            if (!target.isDirectory() || !target.canWrite()) {
+                throw new IOException("pack target is not a writable directory: " + target);
+            }
+        } else {
+            File parent = target.getParentFile();
+            if (parent == null || (!parent.isDirectory() && !parent.mkdirs()) || !parent.canWrite()) {
+                throw new IOException("pack target parent is not writable: " + parent);
+            }
+        }
     }
 
     /* ------------------------------------------------------------- switch off */
