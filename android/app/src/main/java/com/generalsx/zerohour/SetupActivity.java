@@ -571,9 +571,10 @@ public class SetupActivity extends Activity {
         skipIntro.setChecked(isSkipIntroEnabled(this));
         skipIntro.setOnCheckedChangeListener((button, checked) ->
             getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit().putBoolean(PREF_SKIP_INTRO, checked).apply());
-        
-        // The one thing this app exists to do, as the first thing on it.
-        UiKit.button(page, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_play,
+
+        // Keep the primary action inside the selected-game card so the game
+        // choice, launch preference and launch action read as one clear group.
+        UiKit.button(game, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_play,
             getString(R.string.setup_button_launch_game), this::onLaunchGame);
 
         LinearLayout folder = UiKit.card(page);
