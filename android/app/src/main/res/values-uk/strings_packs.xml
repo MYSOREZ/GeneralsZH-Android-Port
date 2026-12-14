@@ -46,7 +46,9 @@
     <string name="maps_none_found">Мап не знайдено. Мапа — це файл .map, зазвичай у власній папці.</string>
     <plurals name="maps_count">
         <item quantity="one">%d мапа</item>
-        <item quantity="other">%d мап</item>
+        <item quantity="few">%d мапи</item>
+        <item quantity="many">%d мап</item>
+        <item quantity="other">%d мапи</item>
     </plurals>
 
     <!-- Control bar styles -->
@@ -58,6 +60,8 @@
     <string name="cb_none_found">BIG-архівів не знайдено.</string>
     <plurals name="cb_count">
         <item quantity="one">%d архів</item>
-        <item quantity="other">%d архіви</item>
+        <item quantity="few">%d архіви</item>
+        <item quantity="many">%d архівів</item>
+        <item quantity="other">%d архіву</item>
     </plurals>
 </resources>
