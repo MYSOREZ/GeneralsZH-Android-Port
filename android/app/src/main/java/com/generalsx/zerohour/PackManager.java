@@ -981,12 +981,15 @@ public final class PackManager {
                     if (saved.exists() || !orig.exists()) {
                         throw new IOException("could not verify restoration of " + orig);
                     }
-                } else if (!orig.exists()) {
-                    // A missing backup is acceptable only when the original is
-                    // already back in place from an earlier recovery attempt.
-                    // Otherwise clearing the activating state would lose the
-                    // only recorded path to the user's original game content.
-                    throw new IOException("missing both recovery backup and restored original: " + orig);
+                } else {
+                    // A missing backup is acceptable only after the original has
+                    // been restored and the newly installed root is gone. Compare
+                    // canonical paths because Android storage is normally
+                    // case-sensitive, while some supported filesystems are not.
+                    boolean samePath = dst.getCanonicalFile().equals(orig.getCanonicalFile());
+                    if (!orig.exists() || (!samePath && dst.exists())) {
+                        throw new IOException("recovery backup is missing or installed content remains: " + orig);
+                    }
                 }
             }
         }
