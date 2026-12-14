@@ -219,9 +219,17 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private TextView link(CharSequence label, int color, View.OnClickListener l) {
-        TextView t = text(label, 14, color, true);
-        t.setPadding(dp(4), dp(10), dp(16), dp(4));
+        TextView t = text(label, 13, color, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(12), dp(8), dp(12), dp(8));
+        t.setMinHeight(dp(44));
+        t.setMinWidth(dp(76));
+        t.setMaxLines(2);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setBackground(new RippleDrawable(
+                ColorStateList.valueOf(0x22FFFFFF), round(CARD_HI, 18), null));
         t.setClickable(true);
+        t.setFocusable(true);
         t.setOnClickListener(l);
         return t;
     }
