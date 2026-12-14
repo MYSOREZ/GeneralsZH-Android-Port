@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">Помаранчевий</string>
     <string name="setup_theme_color_red">Червоний</string>
     <string name="setup_theme_color_gold">Золотий</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Імпорт</string>
+    <string name="replay_library_sort">Сортування</string>
+    <string name="replay_library_search_empty">Немає записів, що відповідають пошуку.</string>
+    <string name="replay_library_play">Відтворити запис</string>
+    <string name="replay_library_rename">Перейменувати</string>
+    <string name="replay_library_rename_title">Перейменувати запис</string>
+    <string name="replay_library_rename_exists">Запис із такою назвою вже існує.</string>
+    <string name="replay_library_rename_failed">Не вдалося перейменувати запис.</string>
+    <string name="replay_library_delete_title">Видалити запис?</string>
+    <string name="replay_library_delete_message">Назавжди видалити «%1$s»?</string>
+    <string name="replay_library_delete_selected">Видалити (%1$d)</string>
+    <string name="replay_library_delete_many_title">Видалити записів: %1$d?</string>
+    <string name="replay_library_delete_many_message">Вибрані записи буде видалено назавжди.</string>
+    <string name="replay_library_delete_failed">Не вдалося видалити записів: %1$d.</string>
+    <string name="replay_library_import_bad_type">Виберіть файл запису .rep.</string>
+    <string name="replay_library_import_folder_failed">Не вдалося створити папку Replays.</string>
+    <string name="replay_library_duplicate">Цей запис уже є у бібліотеці: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Не вдалося перевірити дублікати: %1$s</string>
+    <string name="replay_library_imported">Запис імпортовано.</string>
+    <string name="replay_library_import_failed">Помилка імпорту: %1$s</string>
+    <string name="replay_library_share_failed">Не вдалося поділитися записом: %1$s</string>
 </resources>
