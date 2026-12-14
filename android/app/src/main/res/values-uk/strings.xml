@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">Екранні кнопки швидкого доступу</string>
     <string name="setup_hotkeys_help">Показувати в грі кнопки швидкого доступу та кнопку налаштувань ⚙.</string>
+    <string name="setup_theme_color_title">Колір теми</string>
+    <string name="setup_theme_color_help">Виберіть акцентний колір для інтерфейсу лаунчера.</string>
+    <string name="setup_theme_color_purple">Фіолетовий</string>
+    <string name="setup_theme_color_blue">Синій</string>
+    <string name="setup_theme_color_cyan">Блакитний</string>
+    <string name="setup_theme_color_green">Зелений</string>
+    <string name="setup_theme_color_orange">Помаранчевий</string>
+    <string name="setup_theme_color_red">Червоний</string>
+    <string name="setup_theme_color_gold">Золотий</string>
 </resources>
