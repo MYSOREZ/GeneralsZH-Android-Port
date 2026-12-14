@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">화면 바로가기 버튼</string>
     <string name="setup_hotkeys_help">게임 안에 바로가기 버튼과 설정 버튼 ⚙을 표시합니다.</string>
+    <string name="setup_theme_color_title">테마 색상</string>
+    <string name="setup_theme_color_help">런처 전체에 사용할 강조 색상을 선택하세요.</string>
+    <string name="setup_theme_color_purple">보라색</string>
+    <string name="setup_theme_color_blue">파란색</string>
+    <string name="setup_theme_color_cyan">청록색</string>
+    <string name="setup_theme_color_green">초록색</string>
+    <string name="setup_theme_color_orange">주황색</string>
+    <string name="setup_theme_color_red">빨간색</string>
+    <string name="setup_theme_color_gold">금색</string>
 </resources>
