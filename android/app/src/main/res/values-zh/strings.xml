@@ -520,4 +520,21 @@
     <string name="setup_langpack_update_done">翻译已更新：%1$s</string>
     <string name="setup_switch_subtitles">显示字幕</string>
     <string name="setup_switch_subtitles_desc">任务和将军挑战中的台词文字：无线电通话、将军们的嘲讽。游戏里有这些文字，但从未显示过。下次启动游戏时生效。 当游戏文字是你已安装的语言时，默认开启。</string>
+
+    <!-- Legal notice, contact, and on-screen shortcut buttons -->
+    <string name="setup_legal_title">法律声明</string>
+    <string name="setup_legal_developer">开发者</string>
+    <string name="setup_legal_original_developer">原始移植版开发者</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour 版权所有 © 2003 Electronic Arts Inc。Command &amp; Conquer、Generals 和 Zero Hour 是 Electronic Arts Inc. 的商标或注册商标。所有游戏资源仍归各自权利人所有。</string>
+    <string name="setup_legal_p2">这是一个非官方、非商业的粉丝项目。它与 Electronic Arts、Westwood Studios 或任何其他权利人均无关联，也未获其认可、赞助或制作。本应用不包含或分发游戏资源；您必须自行提供合法取得的游戏副本。</string>
+    <string name="setup_legal_p3">引擎源代码源自 Electronic Arts 根据 GPL v3 发布的源代码，以及基于该代码的社区移植项目，包括 TheSuperHackers、Fighter19、fbraz3/GeneralsX 和 MYSOREZ/GeneralsZH-Android-Port。EZ Generals 是 MYSOREZ/GeneralsZH-Android-Port 的衍生作品。上游移植项目的作者和贡献者保留其作品的作者身份及所有权。</string>
+    <string name="setup_legal_p4">EZ Generals 的原创新增内容版权所有 © 2026 Eng Zain，并依据 GNU 通用公共许可证第 3 版及 Electronic Arts 的附加条款发布。本声明不主张对基础引擎、上游移植项目、原版游戏或其资源拥有独占所有权。您可以根据这些许可证研究、修改和重新分发受 GPL 约束的源代码。</string>
+    <string name="setup_legal_p5">源代码和许可证：https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port（此版本）以及 https://github.com/MYSOREZ/GeneralsZH-Android-Port（上游项目）。</string>
+    <string name="setup_legal_p6">第三方组件包括 SDL3、DXVK、OpenAL Soft、FFmpeg、GameNetworkingSockets 及其依赖项。每个组件均遵循其自身的许可证和版权条款；详情请参阅源代码目录及相应项目。</string>
+    <string name="setup_legal_p7">本软件按“原样”提供，不附带任何明示或暗示的保证，包括适销性、特定用途适用性及不侵权的保证。在任何情况下，作者或版权持有人均不对因使用本软件而产生的索赔、损害或其他责任承担责任。</string>
+    <string name="setup_contact_title">联系与问题反馈</string>
+    <string name="setup_contact_help">如果遇到问题或有建议，请通过 Telegram 联系我，并尽可能附上屏幕截图或日志。</string>
+    <string name="setup_contact_telegram">Telegram</string>
+    <string name="setup_hotkeys_title">屏幕快捷按钮</string>
+    <string name="setup_hotkeys_help">在游戏中显示快捷按钮和设置按钮 ⚙。</string>
 </resources>
