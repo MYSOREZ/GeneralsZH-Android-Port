@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">Oranžova</string>
     <string name="setup_theme_color_red">Červena</string>
     <string name="setup_theme_color_gold">Zlata</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Importovati</string>
+    <string name="replay_library_sort">Sortovati</string>
+    <string name="replay_library_search_empty">Nema zapisov, ktore odgovarajut iskanju.</string>
+    <string name="replay_library_play">Igrati zapis</string>
+    <string name="replay_library_rename">Pereimenovati</string>
+    <string name="replay_library_rename_title">Pereimenovati zapis</string>
+    <string name="replay_library_rename_exists">Zapis s takovym imenem uže postoji.</string>
+    <string name="replay_library_rename_failed">Ne moglo se pereimenovati zapis.</string>
+    <string name="replay_library_delete_title">Udaliti zapis?</string>
+    <string name="replay_library_delete_message">Udaliti «%1$s» navsegda?</string>
+    <string name="replay_library_delete_selected">Udaliti (%1$d)</string>
+    <string name="replay_library_delete_many_title">Udaliti zapisov: %1$d?</string>
+    <string name="replay_library_delete_many_message">Vybrany zapisy budut udaljeni navsegda.</string>
+    <string name="replay_library_delete_failed">Ne moglo se udaliti zapisov: %1$d.</string>
+    <string name="replay_library_import_bad_type">Vyberite .rep fajl zapisa.</string>
+    <string name="replay_library_import_folder_failed">Ne moglo se stvoriti papku Replays.</string>
+    <string name="replay_library_duplicate">Taj zapis uže jest v biblioteke: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Ne moglo se proveriti duplikaty: %1$s</string>
+    <string name="replay_library_imported">Zapis importovan.</string>
+    <string name="replay_library_import_failed">Import ne uspel: %1$s</string>
+    <string name="replay_library_share_failed">Ne moglo se podeliti zapis: %1$s</string>
 </resources>
