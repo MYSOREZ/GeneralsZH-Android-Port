@@ -5,6 +5,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -66,7 +67,24 @@ final class SafTree {
                 Uri doc = DocumentsContract.buildDocumentUriUsingTree(tree, k[0]);
                 try (InputStream in = cr.openInputStream(doc)) {
                     if (in == null) throw new IOException("cannot open selected file: " + name);
-                    session.addFile(rel + name, in);
+                    // Check cancellation while a large document is being copied, not only
+                    // between documents. This keeps the import screen responsive to Cancel.
+                    InputStream cancellable = new FilterInputStream(in) {
+                        private void checkCancelled() throws IOException {
+                            if (prog.cancelled()) throw new PackManager.CancelledException();
+                        }
+
+                        @Override public int read() throws IOException {
+                            checkCancelled();
+                            return super.read();
+                        }
+
+                        @Override public int read(byte[] buffer, int offset, int length) throws IOException {
+                            checkCancelled();
+                            return super.read(buffer, offset, length);
+                        }
+                    };
+                    session.addFile(rel + name, cancellable);
                 }
                 prog.onProgress(rel + name, ++fileCounter[0], -1);
             }
