@@ -265,6 +265,7 @@ public final class PackManager {
         private long bytes;
         private int count;
         private boolean closed;
+        private final Set<String> importedPaths = new HashSet<>();
 
         private ImportSession(File dir, String displayName) throws IOException {
             this.dir = dir;
@@ -279,6 +280,7 @@ public final class PackManager {
 
         /** Stores one file. The stream is read to its end but not closed. Unsafe or junk paths are ignored. */
         public void addFile(String rawPath, InputStream in) throws IOException {
+            if (in == null) throw new IOException("cannot read imported file: " + rawPath);
             String rel = cleanRel(rawPath);
             if (rel == null) return;
             // Stored skins must not look like live archives: the engine may scan the game folder
@@ -287,23 +289,39 @@ public final class PackManager {
             if (count >= MAX_IMPORT_FILES) throw new IOException("too many files");
             File out = new File(files, rel);
             String canon = out.getCanonicalPath();
-            if (!canon.startsWith(canonicalFiles + File.separator)) return;
-            // Never silently overwrite an earlier archive/tree entry with the same path.
-            // Rejecting duplicates keeps byte/file accounting accurate and prevents an
-            // ambiguous pack from hiding content based on entry order.
-            if (out.exists()) throw new IOException("duplicate file path: " + rel);
+            if (!canon.startsWith(canonicalFiles + File.separator)) {
+                throw new IOException("import path escapes storage: " + rawPath);
+            }
+            String key = rel.toLowerCase(Locale.ROOT);
+            if (!importedPaths.add(key) || out.exists()) {
+                throw new IOException("duplicate file path: " + rel);
+            }
             File parent = out.getParentFile();
-            if (parent != null && !parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
-            if (files.getUsableSpace() < MIN_FREE_BYTES) throw new IOException("not enough free space");
+            if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
+                importedPaths.remove(key);
+                throw new IOException("cannot create " + parent);
+            }
+            if (files.getUsableSpace() < MIN_FREE_BYTES) {
+                importedPaths.remove(key);
+                throw new IOException("not enough free space");
+            }
+            long fileBytes = 0;
             try (OutputStream os = new FileOutputStream(out)) {
                 byte[] buf = new byte[64 * 1024];
                 int n;
                 while ((n = in.read(buf)) > 0) {
+                    if (bytes + fileBytes + n > MAX_IMPORT_BYTES) {
+                        throw new IOException("import too large");
+                    }
                     os.write(buf, 0, n);
-                    bytes += n;
-                    if (bytes > MAX_IMPORT_BYTES) throw new IOException("import too large");
+                    fileBytes += n;
                 }
+            } catch (IOException | RuntimeException error) {
+                deleteRecursive(out);
+                importedPaths.remove(key);
+                throw error;
             }
+            bytes += fileBytes;
             count++;
         }
 
