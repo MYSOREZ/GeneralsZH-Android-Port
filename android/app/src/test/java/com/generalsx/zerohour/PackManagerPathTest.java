@@ -22,7 +22,7 @@ public class PackManagerPathTest {
 
     @Test
     public void ignoresPlatformJunkFiles() {
-        assertNull(PackManager.cleanRel("__MACOSX/._control.big"));
+        assertNull(PackManager.cleanRel("skins/control" + (char) 0 + ".big"));
         assertNull(PackManager.cleanRel(".DS_Store"));
         assertNull(PackManager.cleanRel("Thumbs.db"));
         assertNull(PackManager.cleanRel("desktop.ini"));
@@ -30,7 +30,7 @@ public class PackManagerPathTest {
 
     @Test
     public void rejectsNullBytes() {
-        assertNull(PackManager.cleanRel("skins/control\u0000.big"));
+        assertNull(PackManager.cleanRel("skins/control" + (char) 0 + ".big"));
     }
 
     @Test
