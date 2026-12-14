@@ -655,12 +655,37 @@ public final class PackManager {
         } else if (p.isActive()) {
             int total = p.placed.size(), done = 0;
             for (String r : p.placed) {
-                deleteTreeChecked(new File(target, r));
+                String original = null;
+                for (String backup : p.backups) {
+                    if (backup.equalsIgnoreCase(r)) {
+                        original = backup;
+                        break;
+                    }
+                }
+                if (original != null) {
+                    File saved = new File(backupDir(p.id), original);
+                    File destination = new File(target, original);
+                    if (saved.exists()) {
+                        // Replace the modded entry only while its original backup
+                        // is still present. Once restored, a retry must not delete it.
+                        deleteTreeChecked(destination);
+                        moveTree(saved, destination);
+                        if (saved.exists() || !destination.exists()) {
+                            throw new IOException("could not verify restoration of " + destination);
+                        }
+                    } else if (!destination.exists()) {
+                        throw new IOException("missing both backup and restored entry: " + destination);
+                    }
+                    // No backup means this original was already restored by an
+                    // earlier attempt; leave it untouched on retry.
+                } else {
+                    // This root had no original content before activation.
+                    deleteTreeChecked(new File(target, r));
+                }
                 prog.onProgress(r, ++done, total);
             }
-            for (String b : p.backups) restoreAside(b, p.id);
         }
-        deleteRecursive(backupDir(p.id));
+        deleteTreeChecked(backupDir(p.id));
         p.state = "idle";
         p.placed.clear();
         p.backups.clear();
