@@ -538,4 +538,13 @@
 
     <string name="setup_hotkeys_title">Bildschirm-Schnellzugriffstasten</string>
     <string name="setup_hotkeys_help">Schnellzugriffstasten und die Einstellungsschaltfläche ⚙ im Spiel anzeigen.</string>
+    <string name="setup_theme_color_title">Designfarbe</string>
+    <string name="setup_theme_color_help">Wähle die Akzentfarbe für den Launcher.</string>
+    <string name="setup_theme_color_purple">Lila</string>
+    <string name="setup_theme_color_blue">Blau</string>
+    <string name="setup_theme_color_cyan">Türkis</string>
+    <string name="setup_theme_color_green">Grün</string>
+    <string name="setup_theme_color_orange">Orange</string>
+    <string name="setup_theme_color_red">Rot</string>
+    <string name="setup_theme_color_gold">Gold</string>
 </resources>
