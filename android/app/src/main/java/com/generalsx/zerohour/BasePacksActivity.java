@@ -200,12 +200,14 @@ public abstract class BasePacksActivity extends Activity {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(round(CARD, 22));
-        c.setPadding(dp(18), dp(16), dp(18), dp(18));
+        int inset = getResources().getConfiguration().screenWidthDp <= 360 ? 14 : 18;
+        c.setPadding(dp(inset), dp(16), dp(inset), dp(18));
         return c;
     }
 
     private TextView pill(CharSequence label, boolean primary, View.OnClickListener l) {
-        TextView t = text(label, 15,
+        float labelSize = getResources().getConfiguration().screenWidthDp <= 360 ? 14 : 15;
+        TextView t = text(label, labelSize,
                 primary ? UiKit.color(this, R.color.gzh_on_primary) : TEXT, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(8), dp(12), dp(8), dp(12));
@@ -224,7 +226,7 @@ public abstract class BasePacksActivity extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(12), dp(8), dp(12), dp(8));
         t.setMinHeight(dp(44));
-        t.setMinWidth(dp(76));
+        t.setMinWidth(dp(getResources().getConfiguration().screenWidthDp <= 360 ? 68 : 76));
         t.setMaxLines(2);
         t.setEllipsize(TextUtils.TruncateAt.END);
         t.setBackground(new RippleDrawable(
@@ -245,13 +247,15 @@ public abstract class BasePacksActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(18), dp(16), dp(18), dp(32));
+        int pageInset = getResources().getConfiguration().screenWidthDp <= 360 ? 14 : 18;
+        root.setPadding(dp(pageInset), dp(16), dp(pageInset), dp(32));
         scroll.addView(root, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView over = text(getString(R.string.app_name).toUpperCase(), 12, MUTED, false);
         over.setLetterSpacing(0.12f);
         root.addView(over);
-        TextView title = text(getString(L.title), 30, TEXT, true);
+        float titleSize = getResources().getConfiguration().screenWidthDp <= 360 ? 27 : 30;
+        TextView title = text(getString(L.title), titleSize, TEXT, true);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         root.addView(title, lp(-1, -2, 4));
