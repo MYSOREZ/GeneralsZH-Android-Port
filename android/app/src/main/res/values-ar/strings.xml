@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">برتقالي</string>
     <string name="setup_theme_color_red">أحمر</string>
     <string name="setup_theme_color_gold">ذهبي</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">استيراد</string>
+    <string name="replay_library_sort">ترتيب</string>
+    <string name="replay_library_search_empty">لا توجد تسجيلات تطابق البحث.</string>
+    <string name="replay_library_play">تشغيل التسجيل</string>
+    <string name="replay_library_rename">إعادة تسمية</string>
+    <string name="replay_library_rename_title">إعادة تسمية التسجيل</string>
+    <string name="replay_library_rename_exists">يوجد تسجيل بهذا الاسم بالفعل.</string>
+    <string name="replay_library_rename_failed">تعذرت إعادة تسمية التسجيل.</string>
+    <string name="replay_library_delete_title">حذف التسجيل؟</string>
+    <string name="replay_library_delete_message">هل تريد حذف «%1$s» نهائياً؟</string>
+    <string name="replay_library_delete_selected">حذف (%1$d)</string>
+    <string name="replay_library_delete_many_title">حذف %1$d تسجيلات؟</string>
+    <string name="replay_library_delete_many_message">سيؤدي هذا إلى حذف التسجيلات المحددة نهائياً.</string>
+    <string name="replay_library_delete_failed">تعذر حذف %1$d من التسجيلات.</string>
+    <string name="replay_library_import_bad_type">اختر ملف تسجيل بامتداد ‎.rep.</string>
+    <string name="replay_library_import_folder_failed">تعذر إنشاء مجلد Replays.</string>
+    <string name="replay_library_duplicate">هذا التسجيل موجود بالفعل في المكتبة: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">تعذر التحقق من التسجيلات المكررة: %1$s</string>
+    <string name="replay_library_imported">تم استيراد التسجيل.</string>
+    <string name="replay_library_import_failed">فشل استيراد التسجيل: %1$s</string>
+    <string name="replay_library_share_failed">تعذرت مشاركة التسجيل: %1$s</string>
 </resources>
