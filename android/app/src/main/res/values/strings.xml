@@ -538,4 +538,19 @@
     <string name="setup_langpack_update_done">Translation updated: %1$s</string>
     <string name="setup_switch_subtitles">Show subtitles</string>
     <string name="setup_switch_subtitles_desc">The text of what is said in the missions and the Generals Challenge: radio chatter, the generals\' taunts. The game has these texts but never showed them. Takes effect at the next start of the game. On by default when the game\'s text is in a language you have.</string>
+    <string name="setup_shortcuts_title">Home screen shortcuts</string>
+    <string name="setup_shortcuts_desc">Add a one-tap shortcut for either game. Android will ask you to confirm adding it.</string>
+    <string name="setup_shortcut_generals_add">Add Generals shortcut</string>
+    <string name="setup_shortcut_zh_add">Add Zero Hour shortcut</string>
+    <string name="setup_shortcut_generals_remove">Disable Generals shortcut</string>
+    <string name="setup_shortcut_zh_remove">Disable Zero Hour shortcut</string>
+    <string name="setup_shortcut_generals_name">Generals</string>
+    <string name="setup_shortcut_zh_name">Zero Hour</string>
+    <string name="setup_shortcuts_unsupported">This launcher does not support pinned shortcuts.</string>
+    <string name="setup_shortcuts_requested">Shortcut request sent. Confirm it on your home screen.</string>
+    <string name="setup_shortcuts_remove_title">Disable shortcut?</string>
+    <string name="setup_shortcuts_remove_message">This disables the selected shortcut in the app. Android does not let the app reliably remove its icon from your home screen.</string>
+    <string name="setup_shortcuts_disable">Disable</string>
+    <string name="setup_shortcuts_disabled_message">This shortcut was disabled. Remove its icon from your home screen manually.</string>
+    <string name="setup_shortcuts_remove_manual">The shortcut is disabled. To remove its icon, long-press it on your home screen and choose Remove.</string>
 </resources>
