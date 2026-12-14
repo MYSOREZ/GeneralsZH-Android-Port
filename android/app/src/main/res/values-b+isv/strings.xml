@@ -520,4 +520,21 @@
     <string name="setup_langpack_update_done">Prěvod obnovjen: %1$s</string>
     <string name="setup_switch_subtitles">Pokazyvati podpisi</string>
     <string name="setup_switch_subtitles_desc">Tekst togo, čto se govori v misijah i v Izpytanju generalov: radijne razgovory, podkolky generalov. Igra imaje te teksty, ale nikdy jih ne pokazyvala. Dějstvuje od slědnjego zapuska igry. Po umolčanju vključeno, ako tekst igry jest na jezyku, ktory imate.</string>
+
+    <!-- Legal notice, contact, and on-screen shortcut buttons -->
+    <string name="setup_legal_title">Pravne izvěšćenje</string>
+    <string name="setup_legal_developer">Razvijatelj</string>
+    <string name="setup_legal_original_developer">Razvijatelj izhodnoj portacije</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour © 2003 Electronic Arts Inc. Imena Command &amp; Conquer, Generals i Zero Hour sut trgovačke marki ili registrirane trgovačke marki Electronic Arts Inc. Vse igrove resursy ostajut sobstvenostju svojih pravnyh vlasnikov.</string>
+    <string name="setup_legal_p2">To jest neoficialny, nekomercijny fan-projekt. On ne jest povezan, odobren, sponzorovan ili proizvedeny Electronic Arts, Westwood Studios ili drugymi pravnymi vlasnikami. Aplikacija ne sodrži i ne razprostranjuje igrove resursy; ty moraš dostaviti svoju zakonno nabudtu kopiju igry.</string>
+    <string name="setup_legal_p3">Izhodny kod motora izhodi iz publikacije koda Electronic Arts pod GPL v3 i iz komunitarnyh portacij, osnovanyh na njem, uključajuči TheSuperHackers, Fighter19, fbraz3/GeneralsX i MYSOREZ/GeneralsZH-Android-Port. EZ Generals jest derivativna rabota MYSOREZ/GeneralsZH-Android-Port. Avtory i učestniki izhodnoj portacije sohranjajut avtorstvo i prava na svoje raboty.</string>
+    <string name="setup_legal_p4">Originalne dodatky EZ Generals sut © 2026 Eng Zain i razprostranjajut se pod GNU General Public License verzije 3, vměste s dodatnymi uslovjami Electronic Arts. To izvěšćenje ne tvrdi isključitelno pravo sobstvenosti na bazovy motor, izhodnu portaciju, originalnu igru ili jeje resursy. Ty možeš učiti, měnjati i razprostranjati izhodny kod, pokryty GPL, po těm licencijam.</string>
+    <string name="setup_legal_p5">Izhodny kod i licencija: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (ta verzija) i https://github.com/MYSOREZ/GeneralsZH-Android-Port (upstream projekt).</string>
+    <string name="setup_legal_p6">Komponenty tretjih stran sut SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets i njih zavisnosti. Každy komponent ostaje pod svojom licencijeju i autorskim pravom; vidi izhodny kod i odgovarajuče projekty za podrobnosti.</string>
+    <string name="setup_legal_p7">To programno obezpečenje jest podano «kako jest», bez kakvyh-libo garancij, izričityh ili podrazuměvanyh, uključajuči garancije trgovačkoj sposobnosti, podobnosti za posebnu cěl i neporušenja prav. Avtory ili vlasniki autorskih prav nikako ne sut odgovorni za zahtěvy, škody ili druge obveznosti, vznikajuče iz upotrěby togo programnogo obezpečenja.</string>
+    <string name="setup_contact_title">Kontakt i soobšćenje o problemě</string>
+    <string name="setup_contact_help">Ako imaš problem ili predloženje, kontaktuj mene v Telegram i, ako možno, priloži snimku ekrana ili log.</string>
+    <string name="setup_contact_telegram">Telegram</string>
+    <string name="setup_hotkeys_title">Ekranne knopky bystrogo dostupa</string>
+    <string name="setup_hotkeys_help">Pokazovati knopky bystrogo dostupa i knopku nastavjenij ⚙ v igře.</string>
 </resources>
