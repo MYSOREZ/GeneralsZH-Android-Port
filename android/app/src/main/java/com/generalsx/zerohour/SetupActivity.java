@@ -199,16 +199,29 @@ public class SetupActivity extends Activity {
 
     private void addGameShortcutButtons(LinearLayout parent) {
         LinearLayout card = UiKit.card(parent);
-        UiKit.sectionHeader(card, R.drawable.ic_gzh_play, getString(R.string.setup_shortcuts_title), false);
-        UiKit.supporting(card, getString(R.string.setup_shortcuts_desc));
-        UiKit.button(card, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
-            getString(R.string.setup_shortcut_generals_add), () -> requestGameShortcut(GAME_GENERALS));
-        UiKit.button(card, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
-            getString(R.string.setup_shortcut_zh_add), () -> requestGameShortcut(GAME_ZERO_HOUR));
-        UiKit.button(card, UiKit.BTN_DANGER, R.drawable.ic_gzh_broom,
-            getString(R.string.setup_shortcut_generals_remove), () -> confirmDisableShortcut(GAME_GENERALS));
-        UiKit.button(card, UiKit.BTN_DANGER, R.drawable.ic_gzh_broom,
-            getString(R.string.setup_shortcut_zh_remove), () -> confirmDisableShortcut(GAME_ZERO_HOUR));
+        TextView heading = new TextView(this);
+        heading.setText(R.string.setup_shortcuts_title);
+        heading.setTextSize(18);
+        heading.setTypeface(null, android.graphics.Typeface.BOLD);
+        card.addView(heading);
+        TextView description = new TextView(this);
+        description.setText(R.string.setup_shortcuts_desc);
+        description.setTextSize(14);
+        card.addView(description);
+        addShortcutButton(card, R.string.setup_shortcut_generals_add, () -> requestGameShortcut(GAME_GENERALS));
+        addShortcutButton(card, R.string.setup_shortcut_zh_add, () -> requestGameShortcut(GAME_ZERO_HOUR));
+        addShortcutButton(card, R.string.setup_shortcut_generals_remove, () -> confirmDisableShortcut(GAME_GENERALS));
+        addShortcutButton(card, R.string.setup_shortcut_zh_remove, () -> confirmDisableShortcut(GAME_ZERO_HOUR));
+    }
+
+    private void addShortcutButton(LinearLayout parent, int label, Runnable action) {
+        MaterialButton button = new MaterialButton(this);
+        button.setText(label);
+        button.setOnClickListener(view -> action.run());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = UiKit.dp(this, 6);
+        parent.addView(button, lp);
     }
 
     private void requestGameShortcut(String game) {
