@@ -43,6 +43,8 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
+import android.widget.CheckBox;
+import android.widget.Button;
 import android.view.ViewGroup;
 import android.view.Gravity;
 import android.widget.LinearLayout;
@@ -61,6 +63,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Locale;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import androidx.core.content.FileProvider;
 
 public class ReplayCheckActivity extends Activity {
@@ -106,6 +110,9 @@ public class ReplayCheckActivity extends Activity {
     private EditText searchInput;
     private boolean newestFirst = true;
     private File[] replayFiles = new File[0];
+    private LinearLayout replayButtons;
+    private final Set<String> selectedReplays = new LinkedHashSet<>();
+    private boolean selectionMode;
     private Intent pendingLaunch;
     private com.google.android.material.materialswitch.MaterialSwitch crcEveryFrameSwitch;
 
@@ -175,7 +182,7 @@ public class ReplayCheckActivity extends Activity {
         searchInput.setHint(R.string.mods_search_hint);
         listCard.addView(searchInput, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout replayButtons = new LinearLayout(this);
+        replayButtons = new LinearLayout(this);
         replayButtons.setOrientation(LinearLayout.HORIZONTAL);
         replayButtons.setGravity(Gravity.CENTER_VERTICAL);
         listCard.addView(replayButtons);
@@ -238,12 +245,84 @@ public class ReplayCheckActivity extends Activity {
         for (File f : replayFiles) {
             if (!f.getName().toLowerCase(Locale.ROOT).contains(query)) continue;
             if (shown++ > 0) UiKit.divider(replayList);
-            String note = fmt.format(new Date(f.lastModified())) + " · " + (f.length() / 1024) + " KB";
-            UiKit.listRow(replayList, R.drawable.ic_gzh_play, f.getName(), note, () -> showReplayActions(f));
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            int pad = UiKit.dim(this, R.dimen.gzh_item_gap);
+            row.setPadding(pad, pad, pad, pad);
+            CheckBox check = new CheckBox(this);
+            check.setButtonTintList(UiKit.tint(this, R.color.gzh_primary));
+            check.setVisibility(selectionMode ? View.VISIBLE : View.GONE);
+            check.setChecked(selectedReplays.contains(f.getName()));
+            check.setOnCheckedChangeListener((button, checked) -> {
+                if (checked) selectedReplays.add(f.getName());
+                else selectedReplays.remove(f.getName());
+                updateSelectionActions();
+            });
+            row.addView(check);
+            LinearLayout labels = new LinearLayout(this);
+            labels.setOrientation(LinearLayout.VERTICAL);
+            TextView title = UiKit.body(labels, f.getName());
+            title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            UiKit.supporting(labels, fmt.format(new Date(f.lastModified())) + " · " + (f.length() / 1024) + " KB");
+            row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.setClickable(true);
+            row.setFocusable(true);
+            row.setOnClickListener(v -> {
+                if (selectionMode) check.setChecked(!check.isChecked());
+                else showReplayActions(f);
+            });
+            row.setOnLongClickListener(v -> {
+                selectionMode = true;
+                selectedReplays.add(f.getName());
+                renderReplays();
+                return true;
+            });
+            replayList.addView(row);
         }
         if (shown == 0) UiKit.supporting(replayList, getString(R.string.replaycheck_none, replayDirectory().getAbsolutePath()));
+        updateSelectionActions();
     }
 
+    private void updateSelectionActions() {
+        if (replayButtons == null) return;
+        View delete = replayButtons.findViewWithTag("replay_delete_selected");
+        if (delete != null) replayButtons.removeView(delete);
+        View cancel = replayButtons.findViewWithTag("replay_cancel_selection");
+        if (cancel != null) replayButtons.removeView(cancel);
+        if (!selectionMode) return;
+        Button deleteButton = new Button(this);
+        deleteButton.setText("Delete (" + selectedReplays.size() + ")");
+        deleteButton.setTag("replay_delete_selected");
+        deleteButton.setOnClickListener(v -> confirmDeleteSelected());
+        replayButtons.addView(deleteButton);
+        Button cancelButton = new Button(this);
+        cancelButton.setText(getString(R.string.common_cancel));
+        cancelButton.setTag("replay_cancel_selection");
+        cancelButton.setOnClickListener(v -> {
+            selectionMode = false;
+            selectedReplays.clear();
+            renderReplays();
+        });
+        replayButtons.addView(cancelButton);
+    }
+
+    private void confirmDeleteSelected() {
+        ArrayList<File> targets = new ArrayList<>();
+        for (String name : selectedReplays) targets.add(new File(replayDirectory(), name));
+        if (targets.isEmpty()) return;
+        new AlertDialog.Builder(this).setTitle("Delete " + targets.size() + " replays?")
+            .setMessage("This permanently deletes the selected replay files.")
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.mods_delete_button, (dialog, which) -> {
+                int failed = 0;
+                for (File f : targets) if (f.exists() && !f.delete()) failed++;
+                selectionMode = false;
+                selectedReplays.clear();
+                refresh();
+                if (failed > 0) Toast.makeText(this, "Could not delete " + failed + " replay(s).", Toast.LENGTH_LONG).show();
+            }).show();
+    }
     private void showReplayActions(File replay) {
         String[] actions = {"Play replay", getString(R.string.logviewer_button_share), "Rename", getString(R.string.mods_delete_button)};
         new AlertDialog.Builder(this).setTitle(replay.getName()).setItems(actions, (d, which) -> {
