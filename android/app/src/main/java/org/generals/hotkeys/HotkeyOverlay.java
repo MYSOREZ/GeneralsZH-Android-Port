@@ -1219,21 +1219,29 @@ public class HotkeyOverlay {
         float alpha = t.isEmpty() ? 0.78f : t.get(0).alpha;
         String who = selected == null ? " (كل الأزرار)" : " (الزر المحدد)";
 
-        LinearLayout row = new LinearLayout(activity);
-        row.setBackground(box(PANEL_BG, dp(18), LINE));
-        row.setPadding(dp(12), dp(10), dp(12), dp(4));
-        slider(row, "العرض" + who, Math.round(width * 100) - 45, 235, 45, p -> {
+        LinearLayout panel = new LinearLayout(activity);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setBackground(box(PANEL_BG, dp(18), LINE));
+        panel.setPadding(dp(8), dp(8), dp(8), dp(6));
+
+        LinearLayout dimensions = new LinearLayout(activity);
+        slider(dimensions, "العرض" + who, Math.round(width * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.widthScale = (p + 45) / 100f;
         });
-        slider(row, "الارتفاع" + who, Math.round(height * 100) - 45, 235, 45, p -> {
+        slider(dimensions, "الارتفاع" + who, Math.round(height * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.heightScale = (p + 45) / 100f;
         });
-        slider(row, "الشفافية" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
+        panel.addView(dimensions, new LinearLayout.LayoutParams(-1, -2));
+
+        LinearLayout opacity = new LinearLayout(activity);
+        slider(opacity, "الشفافية" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
             for (Key k : targets()) k.alpha = (p + 20) / 100f;
         });
+        panel.addView(opacity, new LinearLayout.LayoutParams(-1, -2));
+
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         lp.setMargins(dp(8), 0, dp(8), dp(6));
-        add(row, lp);
+        add(panel, lp);
     }
 
     private interface IntSetter { void set(int value); }
@@ -1290,7 +1298,9 @@ public class HotkeyOverlay {
         });
         box.addView(title);
         box.addView(bar);
-        row.addView(box, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(0, -2, 1);
+        sliderLp.setMargins(dp(3), dp(2), dp(3), dp(2));
+        row.addView(box, sliderLp);
     }
 
     // ------------------------------------------------------------ dialog toolkit
