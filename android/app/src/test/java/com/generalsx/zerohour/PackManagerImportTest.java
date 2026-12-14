@@ -106,4 +106,42 @@ public class PackManagerImportTest {
         }
     }
 
+    @Test
+    public void storesControlBarArchivesWithKeepSuffixAndImportsOriginalName() throws Exception {
+        File game = temporary.newFolder("controlbar-game");
+        PackManager manager = PackManager.forControlBar(game);
+        PackManager.ImportSession session = manager.beginImport("Blue skin");
+        session.addFile("skins/Blue.big", new ByteArrayInputStream(new byte[]{1, 2, 3}));
+        PackManager.Pack pack = session.commit();
+
+        try {
+            assertEquals(1, pack.items.size());
+            assertEquals("Blue.big", pack.items.get(0).name);
+            assertEquals("skins/Blue.big.keep", pack.items.get(0).files.get(0).src);
+            assertEquals(3L, pack.bytes);
+        } finally {
+            manager.delete(pack.id);
+        }
+    }
+
+    @Test
+    public void rejectsCaseInsensitiveDuplicateImportPaths() throws Exception {
+        File game = temporary.newFolder("duplicate-game");
+        File target = temporary.newFolder("duplicate-target");
+        PackManager manager = new PackManager(PackManager.Kind.MAPS, game, target);
+        PackManager.ImportSession session = manager.beginImport("duplicate paths");
+        try {
+            session.addFile("Maps/Alpha.map", new ByteArrayInputStream(new byte[]{1}));
+            try {
+                session.addFile("maps/alpha.MAP", new ByteArrayInputStream(new byte[]{2}));
+                throw new AssertionError("case-insensitive duplicate should fail");
+            } catch (IOException expected) {
+                assertEquals(1, session.count());
+                assertEquals(1L, session.bytes());
+            }
+        } finally {
+            session.abort();
+        }
+    }
+
 }
