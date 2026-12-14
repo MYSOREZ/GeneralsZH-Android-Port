@@ -1,0 +1,65 @@
+package com.generalsx.zerohour;
+
+import static org.junit.Assert.assertEquals;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+
+/** Regression tests for import streams supplied by storage providers. */
+public class PackManagerImportTest {
+
+    @Rule public TemporaryFolder temporary = new TemporaryFolder();
+
+    @Test
+    public void makesProgressWhenBulkReadTemporarilyReturnsZero() throws Exception {
+        File game = temporary.newFolder("game");
+        File target = temporary.newFolder("target");
+        PackManager manager = new PackManager(PackManager.Kind.MAPS, game, target);
+        PackManager.ImportSession session = manager.beginImport("stream test");
+        byte[] expected = new byte[]{10, 20, 30};
+
+        InputStream unusual = new ByteArrayInputStream(expected) {
+            private boolean first = true;
+
+            @Override public synchronized int read(byte[] buffer, int offset, int length) {
+                if (first) {
+                    first = false;
+                    return 0;
+                }
+                return super.read(buffer, offset, length);
+            }
+        };
+
+        try {
+            session.addFile("folder/data.bin", unusual);
+            assertEquals(1, session.count());
+            assertEquals(expected.length, session.bytes());
+        } finally {
+            session.abort();
+        }
+    }
+
+    @Test
+    public void rejectsNullImportStreams() throws Exception {
+        File game = temporary.newFolder("game-null");
+        File target = temporary.newFolder("target-null");
+        PackManager manager = new PackManager(PackManager.Kind.MAPS, game, target);
+        PackManager.ImportSession session = manager.beginImport("null stream");
+        try {
+            try {
+                session.addFile("map/entry.map", null);
+                throw new AssertionError("null stream should fail");
+            } catch (IOException expected) {
+                // Expected: a null provider stream must not be treated as an empty file.
+            }
+        } finally {
+            session.abort();
+        }
+    }
+}
