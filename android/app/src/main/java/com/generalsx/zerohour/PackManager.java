@@ -348,6 +348,7 @@ public final class PackManager {
             p.name = displayName;
             p.importedAt = System.currentTimeMillis();
             if (kind == Kind.MAPS) scanMaps(files, p); else scanBig(files, p);
+            for (Item item : p.items) validateRootName(item.name, kind);
             if (p.items.isEmpty()) {
                 deleteRecursive(dir);
                 throw new EmptyPackException(kind == Kind.MAPS ? "no maps" : "no archives");
@@ -1109,6 +1110,16 @@ public final class PackManager {
         }
     }
 
+    private static void validateRootName(String name, Kind packKind) throws IOException {
+        validateRootName(name);
+        // Control-bar packs are stored below gameDir/Packs/ControlBar while
+        // their live target is gameDir itself. Replacing the Packs directory
+        // would move the library containing the pack and its recovery backups.
+        if (packKind == Kind.CONTROLBAR && name.equalsIgnoreCase("Packs")) {
+            throw new IOException("control-bar packs cannot replace the pack library directory");
+        }
+    }
+
     private static Pack readPack(File manifest, Kind expectedKind) throws IOException, org.json.JSONException {
         if (manifest.length() <= 0 || manifest.length() > (8L << 20)) {
             throw new IOException("invalid pack manifest size: " + manifest);
@@ -1134,7 +1145,7 @@ public final class PackManager {
                 JSONObject jo = items.getJSONObject(i);
                 Item it = new Item();
                 it.name = jo.getString("name");
-                validateRootName(it.name);
+                validateRootName(it.name, expectedKind);
                 String itemKey = it.name.toLowerCase(Locale.ROOT);
                 for (Item prior : p.items) {
                     if (prior.name.toLowerCase(Locale.ROOT).equals(itemKey)) throw new IOException("duplicate pack item root");
@@ -1169,18 +1180,18 @@ public final class PackManager {
         if (!"idle".equals(p.state) && !"active".equals(p.state) && !"activating".equals(p.state)) {
             throw new IOException("invalid pack state");
         }
-        for (String value : p.placed) validateRootName(value);
-        for (String value : p.backups) validateRootName(value);
+        for (String value : p.placed) validateRootName(value, p.kind);
+        for (String value : p.backups) validateRootName(value, p.kind);
         JSONArray pl = o.optJSONArray("planned");
         if (pl != null) {
             for (int i = 0; i < pl.length(); i++) {
                 JSONObject jo = pl.getJSONObject(i);
                 Planned pn = new Planned();
                 pn.root = jo.getString("root");
-                validateRootName(pn.root);
+                validateRootName(pn.root, p.kind);
                 String ex = jo.optString("existing", "");
                 pn.existing = ex.isEmpty() ? null : ex;
-                if (pn.existing != null) validateRootName(pn.existing);
+                if (pn.existing != null) validateRootName(pn.existing, p.kind);
                 p.planned.add(pn);
             }
         }
