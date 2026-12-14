@@ -569,4 +569,8 @@
     <string name="replay_library_imported">리플레이를 가져왔습니다.</string>
     <string name="replay_library_import_failed">가져오기 실패: %1$s</string>
     <string name="replay_library_share_failed">리플레이를 공유할 수 없습니다: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">리플레이 검사</string>
+    <string name="replay_library_scope">리플레이 관리는 현재 Zero Hour만 지원합니다. 이 녹화를 재생하거나 검사하려면 홈에서 Zero Hour를 선택하세요.</string>
 </resources>
