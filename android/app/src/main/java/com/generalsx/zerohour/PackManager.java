@@ -841,10 +841,14 @@ public final class PackManager {
         if (parent != null && !parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
         File part = new File(dst.getPath() + ".part");
         try (InputStream in = new BufferedInputStream(new FileInputStream(src), 64 * 1024);
-             OutputStream out = new FileOutputStream(part)) {
+             FileOutputStream out = new FileOutputStream(part)) {
             byte[] buf = new byte[64 * 1024];
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            // Do not publish the staged file until its contents have been
+            // pushed to stable storage as far as the filesystem supports.
+            out.flush();
+            out.getFD().sync();
         } catch (IOException e) {
             //noinspection ResultOfMethodCallIgnored
             part.delete();
