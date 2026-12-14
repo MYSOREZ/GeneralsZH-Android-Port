@@ -62,4 +62,48 @@ public class PackManagerImportTest {
             session.abort();
         }
     }
+    @Test
+    public void removesPartialFileAndAllowsRetryAfterReadFailure() throws Exception {
+        File game = temporary.newFolder("game-retry");
+        File target = temporary.newFolder("target-retry");
+        PackManager manager = new PackManager(PackManager.Kind.MAPS, game, target);
+        PackManager.ImportSession session = manager.beginImport("retry import");
+        InputStream broken = new InputStream() {
+            private boolean delivered;
+
+            @Override public int read() throws IOException {
+                if (!delivered) {
+                    delivered = true;
+                    return 42;
+                }
+                throw new IOException("simulated provider failure");
+            }
+
+            @Override public int read(byte[] buffer, int offset, int length) throws IOException {
+                if (!delivered) {
+                    delivered = true;
+                    buffer[offset] = 42;
+                    return 1;
+                }
+                throw new IOException("simulated provider failure");
+            }
+        };
+
+        try {
+            try {
+                session.addFile("folder/retry.bin", broken);
+                throw new AssertionError("broken stream should fail");
+            } catch (IOException expected) {
+                assertEquals(0, session.count());
+                assertEquals(0L, session.bytes());
+            }
+
+            session.addFile("folder/retry.bin", new ByteArrayInputStream(new byte[]{1, 2}));
+            assertEquals(1, session.count());
+            assertEquals(2L, session.bytes());
+        } finally {
+            session.abort();
+        }
+    }
+
 }
