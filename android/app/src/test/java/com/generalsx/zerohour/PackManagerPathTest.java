@@ -23,6 +23,14 @@ public class PackManagerPathTest {
     }
 
     @Test
+    public void rejectsAbsoluteAndDriveQualifiedPaths() {
+        assertNull(PackManager.cleanRel("/etc/passwd"));
+        assertNull(PackManager.cleanRel("\\\\server\\share\\file.big"));
+        assertNull(PackManager.cleanRel("\\rooted\\file.big"));
+        assertNull(PackManager.cleanRel("C:\\\\Windows\\\\file.big"));
+    }
+
+    @Test
     public void ignoresPlatformJunkFiles() {
         assertNull(PackManager.cleanRel("__MACOSX/._control.big"));
         assertNull(PackManager.cleanRel(".DS_Store"));
