@@ -854,6 +854,13 @@ public final class PackManager {
             part.delete();
             throw e;
         }
+        // Catch short writes before touching an existing destination or
+        // allowing moveTree() to remove the source backup.
+        if (part.length() != src.length()) {
+            //noinspection ResultOfMethodCallIgnored
+            part.delete();
+            throw new IOException("incomplete copy: " + src);
+        }
         if (dst.exists() && !dst.delete()) {
             //noinspection ResultOfMethodCallIgnored
             part.delete();
