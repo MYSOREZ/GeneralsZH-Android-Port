@@ -323,7 +323,22 @@ public final class PackManager {
             try (OutputStream os = new FileOutputStream(out)) {
                 byte[] buf = new byte[64 * 1024];
                 int n;
-                while ((n = in.read(buf)) > 0) {
+                while (true) {
+                    n = in.read(buf);
+                    if (n < 0) break;
+                    if (n == 0) {
+                        // Some document providers return zero from a bulk read.
+                        // Fall back to a single-byte read so the import cannot
+                        // spin forever without making progress.
+                        int one = in.read();
+                        if (one < 0) break;
+                        if (bytes + fileBytes + 1 > MAX_IMPORT_BYTES) {
+                            throw new IOException("import too large");
+                        }
+                        os.write(one);
+                        fileBytes++;
+                        continue;
+                    }
                     if (bytes + fileBytes + n > MAX_IMPORT_BYTES) {
                         throw new IOException("import too large");
                     }
