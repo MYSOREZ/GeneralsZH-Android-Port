@@ -597,12 +597,19 @@ public final class PackManager {
                 p.placed.add(it.name);
             }
         } catch (IOException | RuntimeException e) {
-            rollbackPlanned(p);
-            p.state = "idle";
-            p.placed.clear();
-            p.backups.clear();
-            p.planned.clear();
-            save(p);
+            try {
+                rollbackPlanned(p);
+                p.state = "idle";
+                p.placed.clear();
+                p.backups.clear();
+                p.planned.clear();
+                save(p);
+            } catch (IOException rollbackError) {
+                // Keep the activating state and recovery plan on disk so a later
+                // library scan can retry without discarding the only backup.
+                rollbackError.addSuppressed(e);
+                throw rollbackError;
+            }
             throw e;
         }
         p.state = "active";
@@ -625,7 +632,7 @@ public final class PackManager {
         } else if (p.isActive()) {
             int total = p.placed.size(), done = 0;
             for (String r : p.placed) {
-                deleteRecursive(new File(target, r));
+                deleteTreeChecked(new File(target, r));
                 prog.onProgress(r, ++done, total);
             }
             for (String b : p.backups) restoreAside(b, p.id);
@@ -660,21 +667,22 @@ public final class PackManager {
         File src = new File(backupDir(packId), actualName);
         if (!src.exists()) return;
         File dst = new File(target, actualName);
-        if (dst.exists()) deleteRecursive(dst);
+        if (dst.exists()) deleteTreeChecked(dst);
         moveTree(src, dst);
     }
 
     private static void moveTree(File src, File dst) throws IOException {
         if (src.renameTo(dst)) return;
         copyTree(src, dst);
-        deleteRecursive(src);
+        deleteTreeChecked(src);
     }
 
     private static void copyTree(File src, File dst) throws IOException {
         if (src.isDirectory()) {
             if (!dst.isDirectory() && !dst.mkdirs()) throw new IOException("cannot create " + dst);
             File[] kids = src.listFiles();
-            if (kids != null) for (File k : kids) copyTree(k, new File(dst, k.getName()));
+            if (kids == null) throw new IOException("cannot read " + src);
+            for (File k : kids) copyTree(k, new File(dst, k.getName()));
         } else {
             copyFile(src, dst);
         }
@@ -707,28 +715,38 @@ public final class PackManager {
     }
 
     /** Undoes an interrupted or cancelled activation using only what was recorded before it began. */
-    private void rollbackPlanned(Pack p) {
+    private void rollbackPlanned(Pack p) throws IOException {
         for (int i = p.planned.size() - 1; i >= 0; i--) {
             Planned pn = p.planned.get(i);
             File dst = new File(target, pn.root);
             File part = new File(dst.getPath() + ".part");
-            if (part.exists()) //noinspection ResultOfMethodCallIgnored
-                part.delete();
+            if (part.exists()) deleteTreeChecked(part);
             if (pn.existing == null) {
-                deleteRecursive(dst);
+                deleteTreeChecked(dst);
             } else {
                 File saved = new File(backupDir(p.id), pn.existing);
                 if (saved.exists()) {
-                    deleteRecursive(dst);
+                    deleteTreeChecked(dst);
                     File orig = new File(target, pn.existing);
-                    try {
-                        moveTree(saved, orig);
-                    } catch (IOException ignored) {
-                        // leave the saved copy in backup/ so it is not lost
+                    if (orig.exists()) throw new IOException("cannot restore original; destination is occupied: " + orig);
+                    moveTree(saved, orig);
+                    if (saved.exists() || !orig.exists()) {
+                        throw new IOException("could not verify restoration of " + orig);
                     }
                 }
             }
         }
+    }
+
+    /** Deletes a tree only when every entry can be enumerated and removed. */
+    private static void deleteTreeChecked(File f) throws IOException {
+        if (f == null || !f.exists()) return;
+        if (f.isDirectory() && !Files.isSymbolicLink(f.toPath())) {
+            File[] kids = f.listFiles();
+            if (kids == null) throw new IOException("cannot read directory " + f);
+            for (File k : kids) deleteTreeChecked(k);
+        }
+        Files.deleteIfExists(f.toPath());
     }
 
     static void deleteRecursive(File f) {
