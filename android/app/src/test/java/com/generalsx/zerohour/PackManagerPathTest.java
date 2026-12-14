@@ -1,8 +1,8 @@
 package com.generalsx.zerohour;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -17,6 +17,7 @@ public class PackManagerPathTest {
 
     @Test
     public void rejectsTraversalAndEmptyPaths() {
+        assertNull(PackManager.cleanRel(null));
         assertNull(PackManager.cleanRel("../outside.big"));
         assertNull(PackManager.cleanRel("skins/../../outside.big"));
         assertNull(PackManager.cleanRel(""));
@@ -36,6 +37,7 @@ public class PackManagerPathTest {
         assertNull(PackManager.cleanRel(".DS_Store"));
         assertNull(PackManager.cleanRel("Thumbs.db"));
         assertNull(PackManager.cleanRel("desktop.ini"));
+        assertNull(PackManager.cleanRel("folder/Thumbs.DB"));
     }
 
     @Test
@@ -54,5 +56,6 @@ public class PackManagerPathTest {
     @Test
     public void keepsSafeNestedRelativePaths() {
         assertEquals("Maps/Desert/Map.big", PackManager.cleanRel("Maps/Desert/Map.big"));
+        assertEquals("Maps/Desert/Map.big", PackManager.cleanRel("./Maps//Desert/Map.big"));
     }
 }
