@@ -930,8 +930,9 @@ public class HotkeyOverlay {
     private boolean drag(Key k, KeyView v, MotionEvent e) {
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                boolean handleWasVisible = selected == k;
                 selected = k;
-                resizing = isResizeHandle(v, e.getX(), e.getY());
+                resizing = handleWasVisible && isResizeHandle(v, e.getX(), e.getY());
                 if (resizing) {
                     resizeStartRawX = e.getRawX();
                     resizeStartRawY = e.getRawY();
@@ -981,6 +982,7 @@ public class HotkeyOverlay {
                 return true;
             }
             case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
                 resizing = false;
                 content.post(this::rebuild); // refresh the slider labels
                 return true;
@@ -1226,7 +1228,7 @@ public class HotkeyOverlay {
         slider(row, "الارتفاع" + who, Math.round(height * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.heightScale = (p + 45) / 100f;
         });
-        slider(row, "السطوع" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
+        slider(row, "الشفافية" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
             for (Key k : targets()) k.alpha = (p + 20) / 100f;
         });
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
