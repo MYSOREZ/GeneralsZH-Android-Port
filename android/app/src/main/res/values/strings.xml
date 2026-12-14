@@ -564,6 +564,7 @@
     <string name="replay_library_rename_failed">Could not rename replay.</string>
     <string name="replay_library_delete_title">Delete replay?</string>
     <string name="replay_library_delete_message">Permanently delete “%1$s”?</string>
+    <string name="replay_library_delete_selected">Delete (%1$d)</string>
     <string name="replay_library_delete_many_title">Delete %1$d replays?</string>
     <string name="replay_library_delete_many_message">This permanently deletes the selected replay files.</string>
     <string name="replay_library_delete_failed">Could not delete %1$d replay(s).</string>
