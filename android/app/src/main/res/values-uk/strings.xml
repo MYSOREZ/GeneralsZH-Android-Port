@@ -520,4 +520,21 @@
     <string name="setup_langpack_update_done">Переклад оновлено: %1$s</string>
     <string name="setup_switch_subtitles">Показувати субтитри</string>
     <string name="setup_switch_subtitles_desc">Текст того, що кажуть у місіях і у «Випробуванні генералів»: переговори по радіо, підколки генералів. Ці тексти в грі є, але вона їх ніколи не показувала. Діє з наступного запуску гри. Типово увімкнено, якщо текст гри мовою, яка у вас встановлена.</string>
+
+    <!-- Legal notice, contact, and on-screen shortcut buttons -->
+    <string name="setup_legal_title">Правова інформація</string>
+    <string name="setup_legal_developer">Розробник</string>
+    <string name="setup_legal_original_developer">Розробник початкового порту</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour © 2003 Electronic Arts Inc. Command &amp; Conquer, Generals і Zero Hour є торговельними марками або зареєстрованими торговельними марками Electronic Arts Inc. Усі ігрові матеріали залишаються власністю відповідних правовласників.</string>
+    <string name="setup_legal_p2">Це неофіційний некомерційний фанатський проєкт. Він не пов’язаний з Electronic Arts, Westwood Studios чи іншими правовласниками, не схвалений, не спонсорується й не створений ними. Ця програма не містить і не поширює ігрові ресурси; ви маєте надати власну законно придбану копію гри.</string>
+    <string name="setup_legal_p3">Вихідний код рушія походить із випуску Electronic Arts за GPL v3 та створених спільнотою портів на його основі, зокрема TheSuperHackers, Fighter19, fbraz3/GeneralsX і MYSOREZ/GeneralsZH-Android-Port. EZ Generals є похідною роботою MYSOREZ/GeneralsZH-Android-Port. Автори й учасники початкового порту зберігають авторство та права на свої роботи.</string>
+    <string name="setup_legal_p4">Оригінальні доповнення EZ Generals © 2026 Eng Zain і поширюються за GNU General Public License версії 3 разом із додатковими умовами Electronic Arts. Це повідомлення не претендує на виключне володіння базовим рушієм, початковим портом, оригінальною грою чи її ресурсами. Ви можете вивчати, змінювати й поширювати вихідний код, охоплений GPL, відповідно до цих ліцензій.</string>
+    <string name="setup_legal_p5">Вихідний код і ліцензія: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (ця версія) та https://github.com/MYSOREZ/GeneralsZH-Android-Port (початковий проєкт).</string>
+    <string name="setup_legal_p6">Сторонні компоненти включають SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets та їхні залежності. Кожен компонент має власні умови ліцензування й авторського права; подробиці дивіться у вихідному коді та відповідних проєктах.</string>
+    <string name="setup_legal_p7">Це програмне забезпечення надається «як є», без будь-яких явних або неявних гарантій, зокрема гарантій товарної придатності, придатності для певної мети та непорушення прав. За жодних обставин автори або правовласники не несуть відповідальності за претензії, збитки чи інші зобов’язання, що виникають унаслідок використання цього ПЗ.</string>
+    <string name="setup_contact_title">Зв’язок і повідомлення про проблему</string>
+    <string name="setup_contact_help">Якщо виникла проблема або є пропозиція, зв’яжіться зі мною в Telegram і, за можливості, додайте знімок екрана або журнал.</string>
+    <string name="setup_contact_telegram">Telegram</string>
+    <string name="setup_hotkeys_title">Екранні кнопки швидкого доступу</string>
+    <string name="setup_hotkeys_help">Показувати в грі кнопки швидкого доступу та кнопку налаштувань ⚙.</string>
 </resources>
