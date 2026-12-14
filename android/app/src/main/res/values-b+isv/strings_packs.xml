@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">Dodati sadržaj</string>
+    <string name="lib_from_folder">Izbrati papku</string>
+    <string name="lib_from_zip">Izbrati ZIP</string>
+    <string name="lib_library_title">Biblioteka</string>
+    <string name="lib_details">Detalji</string>
+    <string name="lib_remove">Odstraniti</string>
+    <string name="lib_close">Zatvoriti</string>
+    <string name="lib_cancel">Otkazati</string>
+    <string name="lib_working">Rabota…</string>
+    <string name="lib_importing">Dodavanje «%1$s»</string>
+    <string name="lib_busy_on">Vključanje «%1$s»</string>
+    <string name="lib_busy_off">Isključanje «%1$s»</string>
+    <string name="lib_busy_remove">Odstranjenje «%1$s»</string>
+    <string name="lib_added">Dodano «%1$s»</string>
+    <string name="lib_cancelled">Otkazano</string>
+    <string name="lib_error">Něčto ne uspělo: %1$s</string>
+    <string name="lib_no_game_dir">Papka igry ne jest nastavljena. Najprvo izberite jeju v Nastavjenjah.</string>
+    <string name="lib_need_storage">Dostup do vseh fajlov jest potrěbny. Dajte jego v Nastavjenjah i probujte iznova.</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">VKLJUČENO</string>
+    <string name="lib_nothing_installable">Vse elementi togo paketa konfliktujut s uže prisutnymi, zato ničto ne možno ustanoviti.</string>
+    <string name="lib_conflict_title">Někoji elementi uže sut</string>
+    <string name="lib_conflict_pack">%1$s — upotrěbjaje se «%2$s»</string>
+    <string name="lib_conflict_existing">%1$s — uže jest v papkě igry</string>
+    <string name="lib_conflict_more">…i ešče %1$d</string>
+    <string name="lib_conflict_hint_replace">Zaměna privremeno sohranjuje postoječi element i vrati jego, kogda toj paket bude isključen.</string>
+    <string name="lib_btn_replace">Zaměniti (%1$d)</string>
+    <string name="lib_btn_rest">Ustanoviti ostale (%1$d)</string>
+    <string name="lib_switch_off_note">To takože isključi: %1$s</string>
+    <string name="lib_remove_title">Odstraniti «%1$s»?</string>
+    <string name="lib_remove_msg">Ako paket jest uključeny, on najprvo bude isključeny: dodane fajly budu odstranjeny, a zaměnjene — vraćene. Potom sohranjena kopija bude izbrisana.</string>
+    <string name="lib_limit_title">Ne dostaje prostora</string>
+    <string name="lib_limit_msg">To potrěbuje %1$d iz %2$d slotov. Najprvo isključi ili odstrani drugy paket.</string>
+    <string name="lib_warn_duplicate">Propusćeny duplikat: %1$s</string>
+    <string name="lib_details_empty">Ničto ne jest za pokazanje.</string>
+    <!-- Maps -->
+    <string name="maps_title">Biblioteka kart</string>
+    <string name="maps_add_hint">Izberite papku s jednoj ili vęćeju kartami, ili ZIP-arhiv. Sadržaj najprvo bude prověreny i sohranjeny; v igru on ide samo kogda paket jest uključeny, a isključenje odstranjuje točno to, čto on dodal.</string>
+    <string name="maps_live_title">Nyně v igře</string>
+    <string name="maps_slots">Upotrěbljeno %1$d iz %2$d slotov kart</string>
+    <string name="maps_empty">Ješče ne jest paketov kart. Dodajte papku ili ZIP vyše.</string>
+    <string name="maps_none_found">Kart ne najdeno. Karta jest fajl .map, obyčno v svojoj papkě.</string>
+    <plurals name="maps_count"><item quantity="one">%d karta</item><item quantity="other">%d kart</item></plurals>
+    <!-- Control bar -->
+    <string name="cb_title">Stili komandnoj paneli</string>
+    <string name="cb_add_hint">Izberite papku ili ZIP s .big-arhivami komandnoj paneli. Samo jedan stil može byti uključeny odjednom: prěhod na drugy isključi tekųči i vrati igrovy fajl, ktory on zaměnil.</string>
+    <string name="cb_live_title">Aktivny stil</string>
+    <string name="cb_live_none">Ničto — igra upotrěbjaje svoju sobstvenu komandnu panel</string>
+    <string name="cb_empty">Ješče ne jest stilov. Dodajte papku ili ZIP vyše.</string>
+    <string name="cb_none_found">.big-arhivy ne najdeny.</string>
+    <plurals name="cb_count"><item quantity="one">%d arhiv</item><item quantity="other">%d arhivy</item></plurals>
+</resources>
