@@ -537,4 +537,13 @@
     <string name="setup_contact_title">تواصل والإبلاغ عن مشكلة</string>
     <string name="setup_contact_help">لأي مشكلة أو اقتراح، تواصل معي عبر تيليغرام وأرسل لقطة شاشة أو سجل الأخطاء (Log) إن أمكن.</string>
     <string name="setup_contact_telegram">تيليغرام</string>
+    <string name="setup_theme_color_title">لون السمة</string>
+    <string name="setup_theme_color_help">اختر اللون البارز المستخدم في أنحاء واجهة المشغّل.</string>
+    <string name="setup_theme_color_purple">بنفسجي</string>
+    <string name="setup_theme_color_blue">أزرق</string>
+    <string name="setup_theme_color_cyan">سماوي</string>
+    <string name="setup_theme_color_green">أخضر</string>
+    <string name="setup_theme_color_orange">برتقالي</string>
+    <string name="setup_theme_color_red">أحمر</string>
+    <string name="setup_theme_color_gold">ذهبي</string>
 </resources>
