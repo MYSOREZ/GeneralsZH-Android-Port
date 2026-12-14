@@ -505,4 +505,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">Tombol Pintasan di Layar</string>
     <string name="setup_hotkeys_help">Tampilkan tombol pintasan dan tombol pengaturan ⚙ di dalam game.</string>
+    <string name="setup_theme_color_title">Warna tema</string>
+    <string name="setup_theme_color_help">Pilih warna aksen yang digunakan di seluruh peluncur.</string>
+    <string name="setup_theme_color_purple">Ungu</string>
+    <string name="setup_theme_color_blue">Biru</string>
+    <string name="setup_theme_color_cyan">Sian</string>
+    <string name="setup_theme_color_green">Hijau</string>
+    <string name="setup_theme_color_orange">Oranye</string>
+    <string name="setup_theme_color_red">Merah</string>
+    <string name="setup_theme_color_gold">Emas</string>
 </resources>
