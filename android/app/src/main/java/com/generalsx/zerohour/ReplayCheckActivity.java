@@ -245,6 +245,12 @@ public class ReplayCheckActivity extends Activity {
 
     private void refresh() {
         resultText.setText(describeLastResult());
+        if (!SetupActivity.hasStorageAccess(this)) {
+            replayFiles = new File[0];
+            replayList.removeAllViews();
+            UiKit.supporting(replayList, getString(R.string.setup_toast_grant_all_files));
+            return;
+        }
         File[] files = replayDirectory().listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".rep"));
         replayFiles = files == null ? new File[0] : files;
         Set<String> availableNames = new LinkedHashSet<>();
@@ -342,6 +348,11 @@ public class ReplayCheckActivity extends Activity {
     }
 
     private void pickReplay() {
+        if (!SetupActivity.hasStorageAccess(this)) {
+            Toast.makeText(this, R.string.setup_toast_grant_all_files, Toast.LENGTH_LONG).show();
+            SetupActivity.requestStorageAccess(this);
+            return;
+        }
         Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         pick.setType("*/*");
         pick.addCategory(Intent.CATEGORY_OPENABLE);
