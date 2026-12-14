@@ -378,8 +378,23 @@ public abstract class BasePacksActivity extends Activity {
     private void refresh() {
         if (pm == null) return;
         io.execute(() -> {
-            final List<PackManager.Pack> packs = pm.list();
-            ui.post(() -> { if (isUiActive()) render(packs); });
+            List<PackManager.Pack> packs = null;
+            Throwable error = null;
+            try {
+                packs = pm.list();
+            } catch (Throwable t) {
+                error = t;
+            }
+            final List<PackManager.Pack> result = packs;
+            final Throwable failure = error;
+            ui.post(() -> {
+                if (!isUiActive()) return;
+                if (failure != null) {
+                    reportError(failure);
+                    return;
+                }
+                render(result);
+            });
         });
     }
 
