@@ -221,8 +221,16 @@ public final class PackManager {
             try {
                 Pack p = readPack(manifest, kind);
                 if ("activating".equals(p.state)) {
+                    // Finish recovery before publishing the pack as idle. The
+                    // manifest may have been left in "activating" by a process
+                    // death at any point in the install loop.
                     rollbackPlanned(p);
+                    deleteTreeChecked(backupDir(p.id));
                     p.state = "idle";
+                    p.placed.clear();
+                    p.backups.clear();
+                    p.planned.clear();
+                    p.activatedAt = 0;
                     save(p);
                 }
                 out.add(p);
