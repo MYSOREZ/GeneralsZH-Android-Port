@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- GeneralsX @tweak Android port 03/10/2026 The Zero Hour emblem from the game's own
-     GeneralsZH.ico at 256x256 (the copy in GeneralsMD/Code/Main/Generals.ico stops at 48x48, and
-     the old icon was that one blown up nine times). One PNG per density, the emblem sized so its
-     farthest pixel stays inside the 66dp safe circle: no launcher mask cuts a wing. The
-     monochrome layer is the emblem's shape for Android 13+ themed icons. minSdk 28, so this
-     adaptive icon is the only one any supported Android shows. -->
+<!-- EZ Generals launcher artwork -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_background" />
-    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <foreground android:drawable="@drawable/launcher_icon" />
     <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
 </adaptive-icon>
