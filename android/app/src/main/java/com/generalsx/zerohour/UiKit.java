@@ -465,8 +465,12 @@ final class UiKit {
      */
     static void share(MaterialButton button, boolean firstInRow) {
         Context c = button.getContext();
-        button.setPadding(dp(c, 8), dp(c, 10), dp(c, 8), dp(c, 10));
-        button.setMaxLines(2);
+        button.setPadding(dp(c, 6), dp(c, 10), dp(c, 6), dp(c, 10));
+        // These paired actions are used in a half-width row. Three lines give
+        // long translations room before the label is shortened, while the
+        // shared MATCH_PARENT height keeps both buttons aligned.
+        button.setMaxLines(3);
+        button.setLineSpacing(0f, 1.05f);
         button.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) button.getLayoutParams();
         lp.width = 0;
