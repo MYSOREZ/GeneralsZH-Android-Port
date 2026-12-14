@@ -189,9 +189,9 @@ public class ReplayCheckActivity extends Activity {
         replayButtons.setGravity(Gravity.CENTER_VERTICAL);
         listCard.addView(replayButtons);
         UiKit.button(replayButtons, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
-            "Import", this::pickReplay);
+            getString(R.string.replay_library_import), this::pickReplay);
         UiKit.button(replayButtons, UiKit.BTN_OUTLINE, R.drawable.ic_gzh_refresh,
-            "Sort", () -> {
+            getString(R.string.replay_library_sort), () -> {
                 newestFirst = !newestFirst;
                 refresh();
             });
@@ -232,10 +232,9 @@ public class ReplayCheckActivity extends Activity {
         resultText.setText(describeLastResult());
         File[] files = replayDirectory().listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".rep"));
         replayFiles = files == null ? new File[0] : files;
-        selectedReplays.removeIf(name -> {
-            for (File replay : replayFiles) if (replay.getName().equals(name)) return false;
-            return true;
-        });
+        Set<String> availableNames = new LinkedHashSet<>();
+        for (File replay : replayFiles) availableNames.add(replay.getName());
+        selectedReplays.retainAll(availableNames);
         Arrays.sort(replayFiles, (a, b) -> newestFirst
             ? Long.compare(b.lastModified(), a.lastModified())
             : a.getName().compareToIgnoreCase(b.getName()));
@@ -299,7 +298,7 @@ public class ReplayCheckActivity extends Activity {
         if (!selectionMode) return;
         com.google.android.material.button.MaterialButton deleteButton = UiKit.button(
             replayButtons, UiKit.BTN_DANGER, R.drawable.ic_gzh_trash,
-            "Delete (" + selectedReplays.size() + ")", this::confirmDeleteSelected);
+            getString(R.string.replay_library_delete_selected, selectedReplays.size()), this::confirmDeleteSelected);
         deleteButton.setTag("replay_delete_selected");
         com.google.android.material.button.MaterialButton cancelButton = UiKit.button(
             replayButtons, UiKit.BTN_OUTLINE, 0, getString(R.string.common_cancel), () -> {
@@ -314,8 +313,8 @@ public class ReplayCheckActivity extends Activity {
         ArrayList<File> targets = new ArrayList<>();
         for (String name : selectedReplays) targets.add(new File(replayDirectory(), name));
         if (targets.isEmpty()) return;
-        new AlertDialog.Builder(this).setTitle("Delete " + targets.size() + " replays?")
-            .setMessage("This permanently deletes the selected replay files.")
+        new AlertDialog.Builder(this).setTitle(getString(R.string.replay_library_delete_many_title, targets.size()))
+            .setMessage(R.string.replay_library_delete_many_message)
             .setNegativeButton(R.string.common_cancel, null)
             .setPositiveButton(R.string.mods_delete_button, (dialog, which) -> {
                 int failed = 0;
@@ -323,11 +322,11 @@ public class ReplayCheckActivity extends Activity {
                 selectionMode = false;
                 selectedReplays.clear();
                 refresh();
-                if (failed > 0) Toast.makeText(this, "Could not delete " + failed + " replay(s).", Toast.LENGTH_LONG).show();
+                if (failed > 0) Toast.makeText(this, getString(R.string.replay_library_delete_failed, failed), Toast.LENGTH_LONG).show();
             }).show();
     }
     private void showReplayActions(File replay) {
-        String[] actions = {"Play replay", getString(R.string.logviewer_button_share), "Rename", getString(R.string.mods_delete_button)};
+        String[] actions = {getString(R.string.replay_library_play), getString(R.string.logviewer_button_share), getString(R.string.replay_library_rename), getString(R.string.mods_delete_button)};
         new AlertDialog.Builder(this).setTitle(replay.getName()).setItems(actions, (d, which) -> {
             if (which == 0) launch(replay);
             else if (which == 1) shareReplay(replay);
@@ -356,12 +355,12 @@ public class ReplayCheckActivity extends Activity {
             }
         } catch (RuntimeException ignored) {}
         if (!name.toLowerCase(Locale.ROOT).endsWith(".rep")) {
-            Toast.makeText(this, "Choose a .rep replay file.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.replay_library_import_bad_type, Toast.LENGTH_LONG).show();
             return;
         }
         File dir = replayDirectory();
         if (!dir.exists() && !dir.mkdirs()) {
-            Toast.makeText(this, "Could not create the Replays folder.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.replay_library_import_folder_failed, Toast.LENGTH_LONG).show();
             return;
         }
         try {
@@ -369,15 +368,15 @@ public class ReplayCheckActivity extends Activity {
             File[] existingFiles = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".rep"));
             if (existingFiles != null) {
                 for (File existing : existingFiles) {
-                    if (existing.length() > 0 && incomingHash.equals(sha256(existing))) {
-                        Toast.makeText(this, "This replay is already in your library: " + existing.getName(),
+                    if (incomingHash.equals(sha256(existing))) {
+                        Toast.makeText(this, getString(R.string.replay_library_duplicate, existing.getName()),
                             Toast.LENGTH_LONG).show();
                         return;
                     }
                 }
             }
         } catch (Exception e) {
-            Toast.makeText(this, "Could not check for duplicate replay: " + e.getMessage(),
+            Toast.makeText(this, getString(R.string.replay_library_duplicate_check_failed, e.getMessage()),
                 Toast.LENGTH_LONG).show();
             return;
         }
@@ -391,10 +390,10 @@ public class ReplayCheckActivity extends Activity {
             int n;
             while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
             refresh();
-            Toast.makeText(this, "Replay imported.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.replay_library_imported, Toast.LENGTH_SHORT).show();
         } catch (IOException | RuntimeException e) {
             dest.delete();
-            Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.replay_library_import_failed, e.getMessage()), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -445,7 +444,7 @@ public class ReplayCheckActivity extends Activity {
             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(share, getString(R.string.logviewer_share_chooser_title)));
         } catch (IOException | RuntimeException e) {
-            Toast.makeText(this, "Could not share replay: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.replay_library_share_failed, e.getMessage()), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -453,7 +452,7 @@ public class ReplayCheckActivity extends Activity {
         EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setText(replay.getName().substring(0, replay.getName().length() - 4));
-        new AlertDialog.Builder(this).setTitle("Rename replay").setView(input)
+        new AlertDialog.Builder(this).setTitle(R.string.replay_library_rename_title).setView(input)
             .setNegativeButton(R.string.common_cancel, null)
             .setPositiveButton(android.R.string.ok, (d, which) -> {
                 String name = new File(input.getText().toString().trim()).getName();
@@ -461,20 +460,20 @@ public class ReplayCheckActivity extends Activity {
                 if (!name.toLowerCase(Locale.ROOT).endsWith(".rep")) name += ".rep";
                 File target = new File(replay.getParentFile(), name);
                 if (target.exists()) {
-                    Toast.makeText(this, "A replay with that name already exists.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, R.string.replay_library_rename_exists, Toast.LENGTH_LONG).show();
                     return;
                 }
-                if (!replay.renameTo(target)) Toast.makeText(this, "Could not rename replay.", Toast.LENGTH_LONG).show();
+                if (!replay.renameTo(target)) Toast.makeText(this, R.string.replay_library_rename_failed, Toast.LENGTH_LONG).show();
                 refresh();
             }).show();
     }
 
     private void confirmDelete(File replay) {
-        new AlertDialog.Builder(this).setTitle(R.string.mods_delete_confirm_title)
-            .setMessage(getString(R.string.mods_delete_confirm, replay.getName()))
+        new AlertDialog.Builder(this).setTitle(R.string.replay_library_delete_title)
+            .setMessage(getString(R.string.replay_library_delete_message, replay.getName()))
             .setNegativeButton(R.string.common_cancel, null)
             .setPositiveButton(R.string.mods_delete_button, (d, which) -> {
-                if (!replay.delete()) Toast.makeText(this, "Could not delete replay.", Toast.LENGTH_LONG).show();
+                if (!replay.delete()) Toast.makeText(this, getString(R.string.replay_library_delete_failed, 1), Toast.LENGTH_LONG).show();
                 refresh();
             }).show();
     }
