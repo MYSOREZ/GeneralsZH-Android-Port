@@ -503,7 +503,10 @@ final class UiKit {
             b.setAllCaps(false);
             b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
             b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setMaxLines(1);
+            // Allow longer translated choices to wrap instead of truncating
+            // their meaning on narrow phones or when the system font is larger.
+            b.setMaxLines(2);
+            b.setLineSpacing(0f, 1.05f);
             b.setEllipsize(android.text.TextUtils.TruncateAt.END);
             b.setCornerRadius(dp(c, 22));
             b.setInsetTop(0);
