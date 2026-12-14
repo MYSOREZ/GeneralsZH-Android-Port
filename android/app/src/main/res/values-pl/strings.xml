@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">Przyciski skrótów na ekranie</string>
     <string name="setup_hotkeys_help">Pokazuj w grze przyciski skrótów oraz przycisk ustawień ⚙.</string>
+    <string name="setup_theme_color_title">Kolor motywu</string>
+    <string name="setup_theme_color_help">Wybierz kolor akcentu używany w całym launcherze.</string>
+    <string name="setup_theme_color_purple">Fioletowy</string>
+    <string name="setup_theme_color_blue">Niebieski</string>
+    <string name="setup_theme_color_cyan">Cyjanowy</string>
+    <string name="setup_theme_color_green">Zielony</string>
+    <string name="setup_theme_color_orange">Pomarańczowy</string>
+    <string name="setup_theme_color_red">Czerwony</string>
+    <string name="setup_theme_color_gold">Złoty</string>
 </resources>
