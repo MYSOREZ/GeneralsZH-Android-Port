@@ -515,7 +515,7 @@ public final class PackManager {
 
     static void scanBig(File filesDir, Pack p) throws IOException {
         List<String> all = new ArrayList<>();
-        walk(filesDir, "", all);
+        walk(filesDir, "", all, 0, new int[]{0});
         Set<String> seen = new HashSet<>();
         for (String f : all) {
             String stored = nameOf(f);
