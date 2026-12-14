@@ -576,4 +576,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Проверить запись</string>
     <string name="replay_library_scope">Управление записями пока поддерживается только в Zero Hour. Выберите Zero Hour на главном экране, чтобы воспроизвести или проверить записи.</string>
+    <string name="hotkey_editor_title">Редактор кнопок быстрого доступа</string>
+    <string name="hotkey_editor_hint">Перетаскивайте кнопки, чтобы перемещать их, затем выберите кнопку для настройки размера и прозрачности.</string>
+    <string name="hotkey_editor_select">Выберите кнопку в предварительном просмотре</string>
+    <string name="hotkey_editor_width">Ширина</string>
+    <string name="hotkey_editor_height">Высота</string>
+    <string name="hotkey_editor_opacity">Прозрачность</string>
+    <string name="hotkey_editor_save">Сохранить макет</string>
+    <string name="hotkey_editor_cancel">Отмена</string>
+    <string name="hotkey_editor_saved">Макет сохранён и будет использован при следующем запуске игры.</string>
+    <string name="hotkey_editor_save_failed">Не удалось сохранить макет</string>
+    <string name="hotkey_editor_load_failed">Не удалось открыть макет кнопок</string>
+    <string name="setup_hotkeys_editor">Редактор кнопок</string>
 </resources>
