@@ -40,7 +40,6 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private int selected = -1;
     private float density;
     private int stageWidth, stageHeight;
-    private boolean loadingControls;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -239,7 +238,6 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         if (selected < 0 || selected >= keys.size()) return;
         JSONObject k = keys.get(selected);
         selectedTitle.setText("الزر المحدد: " + k.optString("key", ""));
-        loadingControls = true;
         for (int i = 1; i < controls.getChildCount(); i++) {
             View child = controls.getChildAt(i);
             if (!(child instanceof LinearLayout)) continue;
@@ -251,8 +249,14 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                     field.equals("alpha") ? .78 : 1) * 100);
             bar.setProgress(Math.max(0, Math.min(bar.getMax(), val - (field.equals("alpha") ? 20 : 45))));
         }
-        loadingControls = false;
-        placeKeys();
+        for (int i = 0; i < stage.getChildCount(); i++) {
+            View child = stage.getChildAt(i);
+            if (child instanceof TextView) {
+                boolean active = i == selected;
+                child.setBackground(background(active ? Color.rgb(35,112,103) : Color.rgb(49,61,76),
+                        dp(10), active ? Color.rgb(95,222,193) : Color.rgb(103,119,139)));
+            }
+        }
     }
 
     private void saveProfile() {
