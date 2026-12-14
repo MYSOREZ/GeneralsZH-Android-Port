@@ -35,12 +35,16 @@
 package com.generalsx.zerohour;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
+import android.view.ViewGroup;
+import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -49,11 +53,15 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.DateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Locale;
+import androidx.core.content.FileProvider;
 
 public class ReplayCheckActivity extends Activity {
 
@@ -63,6 +71,7 @@ public class ReplayCheckActivity extends Activity {
     private static final String PREFS = "replay_check";
     private static final String PREF_CRC_EVERY_FRAME = "crc_every_frame";
     private static final String PREF_TRACE_BY_CHECK = "net_trace_by_check";
+    private static final int REQUEST_IMPORT_REPLAY = 4107;
 
     private static final int MODE_RUN_THROUGH = 0;
     private static final int MODE_WATCH_FROM = 1;
@@ -94,6 +103,9 @@ public class ReplayCheckActivity extends Activity {
     private EditText frameInput;
     private LinearLayout frameRow;
     private LinearLayout replayList;
+    private EditText searchInput;
+    private boolean newestFirst = true;
+    private File[] replayFiles = new File[0];
     private Intent pendingLaunch;
     private com.google.android.material.materialswitch.MaterialSwitch crcEveryFrameSwitch;
 
@@ -158,9 +170,32 @@ public class ReplayCheckActivity extends Activity {
         LinearLayout listCard = UiKit.card(page);
         UiKit.sectionHeader(listCard, R.drawable.ic_gzh_play,
             getString(R.string.replaycheck_pick), false);
+        searchInput = new EditText(this);
+        searchInput.setSingleLine(true);
+        searchInput.setHint(R.string.mods_search_hint);
+        listCard.addView(searchInput, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout replayButtons = new LinearLayout(this);
+        replayButtons.setOrientation(LinearLayout.HORIZONTAL);
+        replayButtons.setGravity(Gravity.CENTER_VERTICAL);
+        listCard.addView(replayButtons);
+        UiKit.button(replayButtons, UiKit.BTN_PRIMARY, R.drawable.ic_gzh_folder,
+            "Import", this::pickReplay);
+        UiKit.button(replayButtons, UiKit.BTN_OUTLINE, R.drawable.ic_gzh_refresh,
+            "Sort", () -> {
+                newestFirst = !newestFirst;
+                refresh();
+            });
         replayList = new LinearLayout(this);
         replayList.setOrientation(LinearLayout.VERTICAL);
         listCard.addView(replayList);
+        searchInput.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                renderReplays();
+            }
+            @Override public void afterTextChanged(android.text.Editable e) {}
+        });
 
         setContentView(root);
         InsetUtil.applySafeInsets(root);
@@ -180,29 +215,132 @@ public class ReplayCheckActivity extends Activity {
         frameRow.setVisibility(mode == MODE_WATCH_FROM ? android.view.View.VISIBLE : android.view.View.GONE);
     }
 
+    private File replayDirectory() {
+        return new File(DataPackInstaller.userDataDir(), "Replays");
+    }
+
     private void refresh() {
         resultText.setText(describeLastResult());
-        replayList.removeAllViews();
+        File[] files = replayDirectory().listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".rep"));
+        replayFiles = files == null ? new File[0] : files;
+        Arrays.sort(replayFiles, (a, b) -> newestFirst
+            ? Long.compare(b.lastModified(), a.lastModified())
+            : a.getName().compareToIgnoreCase(b.getName()));
+        renderReplays();
+    }
 
-        File dir = new File(DataPackInstaller.userDataDir(), "Replays");
-        File[] files = dir.listFiles((d, name) -> name.toLowerCase().endsWith(".rep"));
-        if (files == null || files.length == 0) {
-            UiKit.supporting(replayList, getString(R.string.replaycheck_none, dir.getAbsolutePath()));
+    private void renderReplays() {
+        if (replayList == null) return;
+        replayList.removeAllViews();
+        String query = searchInput == null ? "" : searchInput.getText().toString().trim().toLowerCase(Locale.ROOT);
+        DateFormat fmt = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+        int shown = 0;
+        for (File f : replayFiles) {
+            if (!f.getName().toLowerCase(Locale.ROOT).contains(query)) continue;
+            if (shown++ > 0) UiKit.divider(replayList);
+            String note = fmt.format(new Date(f.lastModified())) + " · " + (f.length() / 1024) + " KB";
+            UiKit.listRow(replayList, R.drawable.ic_gzh_play, f.getName(), note, () -> showReplayActions(f));
+        }
+        if (shown == 0) UiKit.supporting(replayList, getString(R.string.replaycheck_none, replayDirectory().getAbsolutePath()));
+    }
+
+    private void showReplayActions(File replay) {
+        String[] actions = {"Play replay", getString(R.string.logviewer_button_share), "Rename", getString(R.string.mods_delete_button)};
+        new AlertDialog.Builder(this).setTitle(replay.getName()).setItems(actions, (d, which) -> {
+            if (which == 0) launch(replay);
+            else if (which == 1) shareReplay(replay);
+            else if (which == 2) renameReplay(replay);
+            else confirmDelete(replay);
+        }).show();
+    }
+
+    private void pickReplay() {
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        pick.setType("*/*");
+        pick.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(pick, REQUEST_IMPORT_REPLAY);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_IMPORT_REPLAY || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        String name = "replay.rep";
+        try (android.database.Cursor c = getContentResolver().query(uri, new String[] {android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int col = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                if (col >= 0 && c.getString(col) != null) name = new File(c.getString(col)).getName();
+            }
+        } catch (RuntimeException ignored) {}
+        if (!name.toLowerCase(Locale.ROOT).endsWith(".rep")) {
+            Toast.makeText(this, "Choose a .rep replay file.", Toast.LENGTH_LONG).show();
             return;
         }
-        // Newest first: the replay just copied over from the PC is the one wanted.
-        Arrays.sort(files, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
-        DateFormat fmt = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
-        for (int i = 0; i < files.length; i++) {
-            final File f = files[i];
-            if (i > 0) {
-                UiKit.divider(replayList);
-            }
-            String note = fmt.format(new Date(f.lastModified())) + " · " + (f.length() / 1024) + " KB";
-            UiKit.listRow(replayList, R.drawable.ic_gzh_play, f.getName(), note, () -> launch(f));
+        File dir = replayDirectory();
+        if (!dir.exists() && !dir.mkdirs()) {
+            Toast.makeText(this, "Could not create the Replays folder.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        String base = name.substring(0, name.length() - 4);
+        File dest = new File(dir, name);
+        int suffix = 2;
+        while (dest.exists()) dest = new File(dir, base + " (" + suffix++ + ").rep");
+        try (InputStream in = getContentResolver().openInputStream(uri); OutputStream out = new java.io.FileOutputStream(dest)) {
+            if (in == null) throw new IOException("Unable to read selected file");
+            byte[] buffer = new byte[65536];
+            int n;
+            while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+            refresh();
+            Toast.makeText(this, "Replay imported.", Toast.LENGTH_SHORT).show();
+        } catch (IOException | RuntimeException e) {
+            dest.delete();
+            Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
+    private void shareReplay(File replay) {
+        try {
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", replay);
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("application/octet-stream");
+            share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(share, getString(R.string.logviewer_share_chooser_title)));
+        } catch (RuntimeException e) {
+            Toast.makeText(this, "Could not share replay: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void renameReplay(File replay) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(replay.getName().substring(0, replay.getName().length() - 4));
+        new AlertDialog.Builder(this).setTitle("Rename replay").setView(input)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(android.R.string.ok, (d, which) -> {
+                String name = new File(input.getText().toString().trim()).getName();
+                if (name.isEmpty()) return;
+                if (!name.toLowerCase(Locale.ROOT).endsWith(".rep")) name += ".rep";
+                File target = new File(replay.getParentFile(), name);
+                if (target.exists()) {
+                    Toast.makeText(this, "A replay with that name already exists.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (!replay.renameTo(target)) Toast.makeText(this, "Could not rename replay.", Toast.LENGTH_LONG).show();
+                refresh();
+            }).show();
+    }
+
+    private void confirmDelete(File replay) {
+        new AlertDialog.Builder(this).setTitle(R.string.mods_delete_confirm_title)
+            .setMessage(getString(R.string.mods_delete_confirm, replay.getName()))
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.mods_delete_button, (d, which) -> {
+                if (!replay.delete()) Toast.makeText(this, "Could not delete replay.", Toast.LENGTH_LONG).show();
+                refresh();
+            }).show();
+    }
     private String describeLastResult() {
         File f = new File(DataPackInstaller.userDataDir(), RESULT_FILE);
         if (!f.isFile()) {
