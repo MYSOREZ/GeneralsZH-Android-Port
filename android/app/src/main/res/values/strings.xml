@@ -538,4 +538,19 @@
     <string name="setup_langpack_update_done">Translation updated: %1$s</string>
     <string name="setup_switch_subtitles">Show subtitles</string>
     <string name="setup_switch_subtitles_desc">The text of what is said in the missions and the Generals Challenge: radio chatter, the generals\' taunts. The game has these texts but never showed them. Takes effect at the next start of the game. On by default when the game\'s text is in a language you have.</string>
+
+    <!-- Legal notice and contact -->
+    <string name="setup_legal_title">Legal Notice</string>
+    <string name="setup_legal_developer">Developer</string>
+    <string name="setup_legal_original_developer">Original port developer</string>
+    <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour is © 2003 Electronic Arts Inc. Command &amp; Conquer, Generals and Zero Hour are trademarks or registered trademarks of Electronic Arts Inc. All game assets remain the property of their respective rights holders.</string>
+    <string name="setup_legal_p2">This is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by or produced by Electronic Arts, Westwood Studios or any other rights holder. No game assets are included or distributed by this app; you must supply your own legally obtained copy of the game.</string>
+    <string name="setup_legal_p3">The engine source code originates from Electronic Arts\' GPL v3 source release and from the community ports built on it, including TheSuperHackers, Fighter19, fbraz3/GeneralsX and MYSOREZ/GeneralsZH-Android-Port. EZ Generals is a derivative work of MYSOREZ/GeneralsZH-Android-Port. The upstream port and its contributors retain authorship and ownership of their work.</string>
+    <string name="setup_legal_p4">EZ Generals\' original additions are © 2026 Eng Zain and are released under the GNU General Public License version 3, together with Electronic Arts\' additional terms. Nothing in this notice claims exclusive ownership of the base engine, the upstream port, the original game or its assets. You may study, modify and redistribute the GPL-covered source under those licences.</string>
+    <string name="setup_legal_p5">Source code and licence: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (this version) and https://github.com/MYSOREZ/GeneralsZH-Android-Port (upstream).</string>
+    <string name="setup_legal_p6">Third-party components include SDL3, DXVK, OpenAL Soft, FFmpeg, GameNetworkingSockets and their dependencies. Each remains under its own licence and copyright; see the source tree and the corresponding projects for details.</string>
+    <string name="setup_legal_p7">This software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and non-infringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability arising from the use of this software.</string>
+    <string name="setup_contact_title">Contact &amp; Report a Problem</string>
+    <string name="setup_contact_help">For any problem or suggestion, contact me on Telegram and include a screenshot or the log if possible.</string>
+    <string name="setup_contact_telegram">Telegram</string>
 </resources>
