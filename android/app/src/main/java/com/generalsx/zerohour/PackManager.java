@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.logging.Logger;
 
 /**
  * Content library for add-on packs (custom maps, control bar skins).
@@ -41,6 +42,8 @@ import java.util.TreeMap;
  * This class has no Android dependencies other than org.json.
  */
 public final class PackManager {
+
+    private static final Logger LOG = Logger.getLogger(PackManager.class.getName());
 
     public enum Kind { MAPS, CONTROLBAR }
 
@@ -200,7 +203,12 @@ public final class PackManager {
     public synchronized List<Pack> list() {
         List<Pack> out = new ArrayList<>();
         File[] dirs = root.listFiles();
-        if (dirs == null) return out;
+        if (dirs == null) {
+            // A missing library directory is a normal first-run state; an existing
+            // but unreadable path is not an empty library and must be reported.
+            if (!root.exists()) return out;
+            throw new IllegalStateException("Cannot read pack library: " + root.getAbsolutePath());
+        }
         for (File d : dirs) {
             if (!d.isDirectory()) continue;
             if (d.getName().startsWith(".incoming-")) {
@@ -217,8 +225,9 @@ public final class PackManager {
                     save(p);
                 }
                 out.add(p);
-            } catch (Exception ignored) {
-                // an unreadable manifest is left alone rather than guessed at
+            } catch (Exception error) {
+                // Keep healthy packs visible, but leave a diagnostic for damaged entries.
+                LOG.warning("Skipping unreadable pack manifest " + manifest + ": " + error);
             }
         }
         Collections.sort(out, new Comparator<Pack>() {
