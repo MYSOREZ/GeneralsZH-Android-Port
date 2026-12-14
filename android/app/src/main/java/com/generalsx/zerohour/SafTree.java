@@ -27,16 +27,17 @@ final class SafTree {
     private static final int MAX_ENTRIES = 100000;
 
     static void importTree(ContentResolver cr, Uri tree, PackManager.ImportSession session, PackManager.Progress prog) throws IOException {
-        int[] counter = {0};
+        int[] fileCounter = {0};
+        int[] entryCounter = {0};
         Set<String> visitedDirectories = new HashSet<>();
         String rootId = DocumentsContract.getTreeDocumentId(tree);
         visitedDirectories.add(rootId);
-        walk(cr, tree, rootId, "", session, prog, counter, visitedDirectories, 0);
+        walk(cr, tree, rootId, "", session, prog, fileCounter, entryCounter, visitedDirectories, 0);
     }
 
     private static void walk(ContentResolver cr, Uri tree, String docId, String rel,
-                             PackManager.ImportSession session, PackManager.Progress prog, int[] counter,
-                             Set<String> visitedDirectories, int depth) throws IOException {
+                             PackManager.ImportSession session, PackManager.Progress prog, int[] fileCounter,
+                             int[] entryCounter, Set<String> visitedDirectories, int depth) throws IOException {
         if (depth > MAX_DEPTH) throw new IOException("selected folder is nested too deeply");
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId);
         List<String[]> kids = new ArrayList<>();
@@ -46,8 +47,10 @@ final class SafTree {
                 DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null)) {
             if (c == null) throw new IOException("cannot read selected folder");
             while (c.moveToNext()) {
-                if (++counter[0] > MAX_ENTRIES) throw new IOException("selected folder contains too many entries");
-                kids.add(new String[]{c.getString(0), c.getString(1), c.getString(2)});
+                if (++entryCounter[0] > MAX_ENTRIES) throw new IOException("selected folder contains too many entries");
+                String childId = c.getString(0);
+                if (childId == null || childId.isEmpty()) throw new IOException("selected folder contains an invalid document");
+                kids.add(new String[]{childId, c.getString(1), c.getString(2)});
             }
         }
         for (String[] k : kids) {
@@ -58,14 +61,14 @@ final class SafTree {
                 if (!visitedDirectories.add(k[0])) {
                     throw new IOException("selected folder contains a repeated directory reference");
                 }
-                walk(cr, tree, k[0], rel + name + "/", session, prog, counter, visitedDirectories, depth + 1);
+                walk(cr, tree, k[0], rel + name + "/", session, prog, fileCounter, entryCounter, visitedDirectories, depth + 1);
             } else {
                 Uri doc = DocumentsContract.buildDocumentUriUsingTree(tree, k[0]);
                 try (InputStream in = cr.openInputStream(doc)) {
                     if (in == null) throw new IOException("cannot open selected file: " + name);
                     session.addFile(rel + name, in);
                 }
-                prog.onProgress(rel + name, ++counter[0], -1);
+                prog.onProgress(rel + name, ++fileCounter[0], -1);
             }
         }
     }
