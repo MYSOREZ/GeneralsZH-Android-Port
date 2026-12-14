@@ -514,4 +514,27 @@
     <string name="setup_theme_color_orange">Oranye</string>
     <string name="setup_theme_color_red">Merah</string>
     <string name="setup_theme_color_gold">Emas</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Impor</string>
+    <string name="replay_library_sort">Urutkan</string>
+    <string name="replay_library_search_empty">Tidak ada replay yang cocok dengan pencarian.</string>
+    <string name="replay_library_play">Putar replay</string>
+    <string name="replay_library_rename">Ganti nama</string>
+    <string name="replay_library_rename_title">Ganti nama replay</string>
+    <string name="replay_library_rename_exists">Replay dengan nama tersebut sudah ada.</string>
+    <string name="replay_library_rename_failed">Tidak dapat mengganti nama replay.</string>
+    <string name="replay_library_delete_title">Hapus replay?</string>
+    <string name="replay_library_delete_message">Hapus “%1$s” secara permanen?</string>
+    <string name="replay_library_delete_selected">Hapus (%1$d)</string>
+    <string name="replay_library_delete_many_title">Hapus %1$d replay?</string>
+    <string name="replay_library_delete_many_message">Replay yang dipilih akan dihapus secara permanen.</string>
+    <string name="replay_library_delete_failed">Tidak dapat menghapus %1$d replay.</string>
+    <string name="replay_library_import_bad_type">Pilih file replay .rep.</string>
+    <string name="replay_library_import_folder_failed">Tidak dapat membuat folder Replays.</string>
+    <string name="replay_library_duplicate">Replay ini sudah ada di pustaka: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Tidak dapat memeriksa replay duplikat: %1$s</string>
+    <string name="replay_library_imported">Replay berhasil diimpor.</string>
+    <string name="replay_library_import_failed">Impor gagal: %1$s</string>
+    <string name="replay_library_share_failed">Tidak dapat membagikan replay: %1$s</string>
 </resources>
