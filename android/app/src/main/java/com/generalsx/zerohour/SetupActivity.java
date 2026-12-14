@@ -497,39 +497,47 @@ public class SetupActivity extends Activity {
     }
 
     // ------------------------------------------------------------ Home page
-    // Welcome header on the Home page: logo, app name and version.
+    // Compact welcome header: keeps the launcher identity visible without
+    // spending a large part of the small phone screen on a logo.
     private void buildWelcomeCard(LinearLayout page) {
         LinearLayout card = UiKit.card(page);
-        card.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         android.widget.ImageView logo = new android.widget.ImageView(this);
         logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
         LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(
-            UiKit.dp(this, 88), UiKit.dp(this, 88));
-        logoLp.topMargin = UiKit.dp(this, 8);
+            UiKit.dp(this, 56), UiKit.dp(this, 56));
+        logoLp.setMarginEnd(UiKit.dp(this, 14));
         card.addView(logo, logoLp);
+
+        LinearLayout identity = new LinearLayout(this);
+        identity.setOrientation(LinearLayout.VERTICAL);
+        identity.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        card.addView(identity, new LinearLayout.LayoutParams(
+            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView title = new TextView(this);
         title.setText("EZ Generals");
-        title.setTextSize(24);
+        title.setTextSize(21);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(UiKit.color(this, R.color.gzh_primary));
-        title.setGravity(android.view.Gravity.CENTER);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        titleLp.topMargin = UiKit.dp(this, 8);
-        card.addView(title, titleLp);
+        title.setMaxLines(1);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        identity.addView(title);
 
         TextView sub = new TextView(this);
         sub.setText("Generals Zero Hour on Android  •  v" + versionLabel() + "\nby Eng Zain");
-        sub.setTextSize(13);
+        sub.setTextSize(12);
+        sub.setLineSpacing(0f, 1.15f);
         sub.setTextColor(UiKit.color(this, R.color.gzh_on_surface_variant));
-        sub.setGravity(android.view.Gravity.CENTER);
+        sub.setMaxLines(2);
+        sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = UiKit.dp(this, 4);
-        subLp.bottomMargin = UiKit.dp(this, 8);
-        card.addView(sub, subLp);
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        subLp.topMargin = UiKit.dp(this, 3);
+        identity.addView(sub, subLp);
     }
     
     private void buildHomeSection(LinearLayout page) {
