@@ -425,14 +425,17 @@ public final class PackManager {
 
     /* ---------------------------------------------------------------- scanning */
 
-    private static void walk(File base, String rel, List<String> out) {
+    private static void walk(File base, String rel, List<String> out) throws IOException {
         File dir = rel.isEmpty() ? base : new File(base, rel);
         File[] kids = dir.listFiles();
-        if (kids == null) return;
+        if (kids == null) {
+            throw new IOException("cannot enumerate imported content directory: " + dir);
+        }
         Arrays.sort(kids);
         for (File k : kids) {
             String r = rel.isEmpty() ? k.getName() : rel + "/" + k.getName();
-            if (k.isDirectory()) walk(base, r, out); else out.add(r);
+            if (k.isDirectory()) walk(base, r, out); else if (k.isFile()) out.add(r);
+            else throw new IOException("unsupported imported filesystem entry: " + k);
         }
     }
 
@@ -449,7 +452,7 @@ public final class PackManager {
         return dir.isEmpty() || file.startsWith(dir + "/");
     }
 
-    static void scanMaps(File filesDir, Pack p) {
+    static void scanMaps(File filesDir, Pack p) throws IOException {
         List<String> all = new ArrayList<>();
         walk(filesDir, "", all);
         Map<String, List<String>> mapsByDir = new TreeMap<>();
@@ -499,7 +502,7 @@ public final class PackManager {
         }
     }
 
-    static void scanBig(File filesDir, Pack p) {
+    static void scanBig(File filesDir, Pack p) throws IOException {
         List<String> all = new ArrayList<>();
         walk(filesDir, "", all);
         Set<String> seen = new HashSet<>();
