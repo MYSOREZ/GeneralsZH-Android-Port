@@ -65,7 +65,7 @@ final class SafTree {
             // path segments into the relative import path.
             if (name == null || name.isEmpty()
                     || name.equals(".") || name.equals("..")
-                    || name.indexOf('/') >= 0 || name.indexOf('\\\\') >= 0
+                    || name.indexOf('/') >= 0 || name.indexOf('\\') >= 0
                     || name.indexOf(0) >= 0) {
                 throw new IOException("selected folder contains an invalid entry name");
             }
