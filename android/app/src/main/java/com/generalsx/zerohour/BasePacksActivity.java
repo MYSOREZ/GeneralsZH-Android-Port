@@ -348,7 +348,9 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private AlertDialog.Builder dialog() {
-        return new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+        // Resolve the dialog theme from the active launcher theme so Navy,
+        // Day and user-selected accent palettes stay consistent.
+        return new AlertDialog.Builder(this);
     }
 
     /* --------------------------------------------------------------- refresh */
