@@ -247,8 +247,11 @@ public class ReplayCheckActivity extends Activity {
         resultText.setText(describeLastResult());
         if (!SetupActivity.hasStorageAccess(this)) {
             replayFiles = new File[0];
+            selectedReplays.clear();
+            selectionMode = false;
             replayList.removeAllViews();
             UiKit.supporting(replayList, getString(R.string.setup_toast_grant_all_files));
+            updateSelectionActions();
             return;
         }
         File[] files = replayDirectory().listFiles((d, name) -> name.toLowerCase(Locale.ROOT).endsWith(".rep"));
