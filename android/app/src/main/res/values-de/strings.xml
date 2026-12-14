@@ -574,4 +574,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Replay prüfen</string>
     <string name="replay_library_scope">Die Replay-Verwaltung unterstützt derzeit nur Zero Hour. Wähle auf der Startseite Zero Hour, um diese Aufzeichnungen abzuspielen oder zu prüfen.</string>
+    <string name="hotkey_editor_title">Editor für Schnellzugriffstasten</string>
+    <string name="hotkey_editor_hint">Ziehe Tasten zum Verschieben und wähle eine Taste, um Größe und Deckkraft anzupassen.</string>
+    <string name="hotkey_editor_select">Wähle eine Taste in der Vorschau</string>
+    <string name="hotkey_editor_width">Breite</string>
+    <string name="hotkey_editor_height">Höhe</string>
+    <string name="hotkey_editor_opacity">Deckkraft</string>
+    <string name="hotkey_editor_save">Layout speichern</string>
+    <string name="hotkey_editor_cancel">Abbrechen</string>
+    <string name="hotkey_editor_saved">Layout gespeichert. Es wird beim nächsten Spielstart verwendet.</string>
+    <string name="hotkey_editor_save_failed">Layout konnte nicht gespeichert werden</string>
+    <string name="hotkey_editor_load_failed">Tastenlayout konnte nicht geöffnet werden</string>
+    <string name="setup_hotkeys_editor">Tasteneditor</string>
 </resources>
