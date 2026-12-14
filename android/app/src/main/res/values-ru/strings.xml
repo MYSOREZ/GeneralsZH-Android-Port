@@ -537,4 +537,7 @@
     <string name="setup_contact_title">Связаться и сообщить о проблеме</string>
     <string name="setup_contact_help">Если у вас возникла проблема или есть предложение, свяжитесь со мной в Telegram и, по возможности, приложите снимок экрана или журнал.</string>
     <string name="setup_contact_telegram">Telegram</string>
+
+    <string name="setup_hotkeys_title">Экранные кнопки быстрого доступа</string>
+    <string name="setup_hotkeys_help">Показывать в игре кнопки быстрого доступа и кнопку настроек ⚙.</string>
 </resources>
