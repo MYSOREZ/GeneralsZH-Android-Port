@@ -236,7 +236,10 @@ public abstract class BasePacksActivity extends Activity {
         TextView over = text(getString(R.string.app_name).toUpperCase(), 12, MUTED, false);
         over.setLetterSpacing(0.12f);
         root.addView(over);
-        root.addView(text(getString(L.title), 30, TEXT, true), lp(-1, -2, 4));
+        TextView title = text(getString(L.title), 30, TEXT, true);
+        title.setMaxLines(2);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        root.addView(title, lp(-1, -2, 4));
 
         // add card
         LinearLayout add = card();
@@ -304,7 +307,7 @@ public abstract class BasePacksActivity extends Activity {
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView name = text(p.name, 17, TEXT, true);
-        name.setSingleLine(true);
+        name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
