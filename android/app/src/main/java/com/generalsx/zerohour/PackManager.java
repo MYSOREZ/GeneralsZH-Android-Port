@@ -739,7 +739,13 @@ public final class PackManager {
 
     public synchronized void delete(String packId) throws IOException {
         Pack p = find(packId);
-        if (p == null) return;
+        if (p == null) {
+            File dir = packDir(packId);
+            if (dir.exists()) {
+                throw new IOException("cannot safely delete pack with a missing or invalid manifest: " + dir);
+            }
+            return;
+        }
         if (!"idle".equals(p.state)) {
             deactivateLocked(p, NO_PROGRESS);
         }
