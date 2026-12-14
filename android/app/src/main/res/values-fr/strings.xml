@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">Orange</string>
     <string name="setup_theme_color_red">Rouge</string>
     <string name="setup_theme_color_gold">Doré</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Importer</string>
+    <string name="replay_library_sort">Trier</string>
+    <string name="replay_library_search_empty">Aucun replay ne correspond à la recherche.</string>
+    <string name="replay_library_play">Lire le replay</string>
+    <string name="replay_library_rename">Renommer</string>
+    <string name="replay_library_rename_title">Renommer le replay</string>
+    <string name="replay_library_rename_exists">Un replay portant ce nom existe déjà.</string>
+    <string name="replay_library_rename_failed">Impossible de renommer le replay.</string>
+    <string name="replay_library_delete_title">Supprimer le replay ?</string>
+    <string name="replay_library_delete_message">Supprimer définitivement « %1$s » ?</string>
+    <string name="replay_library_delete_selected">Supprimer (%1$d)</string>
+    <string name="replay_library_delete_many_title">Supprimer %1$d replays ?</string>
+    <string name="replay_library_delete_many_message">Les replays sélectionnés seront définitivement supprimés.</string>
+    <string name="replay_library_delete_failed">Impossible de supprimer %1$d replay(s).</string>
+    <string name="replay_library_import_bad_type">Choisissez un fichier replay .rep.</string>
+    <string name="replay_library_import_folder_failed">Impossible de créer le dossier Replays.</string>
+    <string name="replay_library_duplicate">Ce replay est déjà dans votre bibliothèque : %1$s</string>
+    <string name="replay_library_duplicate_check_failed">Impossible de vérifier les doublons : %1$s</string>
+    <string name="replay_library_imported">Replay importé.</string>
+    <string name="replay_library_import_failed">Échec de l’importation : %1$s</string>
+    <string name="replay_library_share_failed">Impossible de partager le replay : %1$s</string>
 </resources>
