@@ -1169,6 +1169,14 @@ public class SetupActivity extends Activity {
         hotkeys.setChecked(prefs.getBoolean("enabled", true));
         hotkeys.setOnCheckedChangeListener((button, checked) ->
             prefs.edit().putBoolean("enabled", checked).apply());
+
+        MaterialButton editor = new MaterialButton(this);
+        editor.setText(R.string.setup_hotkeys_editor);
+        editor.setIconResource(R.drawable.ic_gzh_sliders);
+        editor.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+        editor.setOnClickListener(v ->
+            startActivity(new Intent(this, org.generals.hotkeys.HotkeyLayoutEditorActivity.class)));
+        content.addView(editor, new LinearLayout.LayoutParams(-1, -2));
     }
 
     private void buildControlSchemeSection(LinearLayout root) {
