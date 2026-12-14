@@ -24,6 +24,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -36,6 +37,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -94,6 +97,8 @@ public abstract class BasePacksActivity extends Activity {
     private final AtomicBoolean cancelFlag = new AtomicBoolean();
     private boolean working;
     private boolean planning;
+    private boolean selectionMode;
+    private final Set<String> selectedPackIds = new LinkedHashSet<>();
 
     private LinearLayout liveBox;
     private LinearLayout listBox;
@@ -312,6 +317,20 @@ public abstract class BasePacksActivity extends Activity {
 
         // list
         listBox.removeAllViews();
+        if (selectionMode) {
+            LinearLayout selectionBar = new LinearLayout(this);
+            selectionBar.setOrientation(LinearLayout.HORIZONTAL);
+            selectionBar.setGravity(Gravity.CENTER_VERTICAL);
+            TextView count = text(String.valueOf(selectedPackIds.size()), 14, ACCENT, true);
+            selectionBar.addView(count, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            selectionBar.addView(link(getString(R.string.lib_remove), DANGER, v -> confirmRemoveSelected()));
+            selectionBar.addView(link(getString(R.string.lib_cancel), MUTED, v -> {
+                selectionMode = false;
+                selectedPackIds.clear();
+                refresh();
+            }));
+            listBox.addView(selectionBar, lp(-1, -2, 4));
+        }
         if (packs.isEmpty()) {
             listBox.addView(text(getString(L.empty), 14, MUTED, false), lp(-1, -2, 4));
             return;
@@ -328,7 +347,26 @@ public abstract class BasePacksActivity extends Activity {
         TextView name = text(p.name, 17, TEXT, true);
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
+        name.setOnLongClickListener(v -> {
+            if (working || planning) return true;
+            selectionMode = true;
+            selectedPackIds.add(p.id);
+            refresh();
+            return true;
+        });
         top.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (selectionMode) {
+            CheckBox selected = new CheckBox(this);
+            selected.setButtonTintList(new ColorStateList(
+                    new int[][]{{android.R.attr.state_checked}, {}}, new int[]{ACCENT, MUTED}));
+            selected.setChecked(selectedPackIds.contains(p.id));
+            selected.setContentDescription(p.name);
+            selected.setOnCheckedChangeListener((button, checked) -> {
+                if (checked) selectedPackIds.add(p.id); else selectedPackIds.remove(p.id);
+                refresh();
+            });
+            top.addView(selected);
+        }
 
         final Switch sw = new Switch(this);
         sw.setChecked(p.isActive());
@@ -363,7 +401,7 @@ public abstract class BasePacksActivity extends Activity {
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.addView(link(getString(R.string.lib_details), ACCENT, v -> showDetails(p)));
         actions.addView(link(getString(R.string.lib_remove), DANGER, v -> confirmRemove(p)));
-        row.addView(actions, lp(-1, -2, 6));
+        if (!selectionMode) row.addView(actions, lp(-1, -2, 6));
         return row;
     }
 
@@ -567,6 +605,32 @@ public abstract class BasePacksActivity extends Activity {
                 .setPositiveButton(R.string.lib_remove, (d, w) ->
                         runBusy(getString(R.string.lib_busy_remove, p.name), prog -> {
                             pm.delete(p.id);
+                            return null;
+                        }))
+                .show();
+    }
+
+    private void confirmRemoveSelected() {
+        if (working || planning || selectedPackIds.isEmpty()) return;
+        final Set<String> ids = new LinkedHashSet<>(selectedPackIds);
+        dialog()
+                .setTitle(R.string.lib_remove_title)
+                .setMessage(R.string.lib_remove_msg)
+                .setNegativeButton(R.string.lib_cancel, null)
+                .setPositiveButton(R.string.lib_remove, (d, w) -> runBusy(
+                        String.valueOf(ids.size()), prog -> {
+                            IOException failures = null;
+                            for (String id : ids) {
+                                try {
+                                    pm.delete(id);
+                                } catch (IOException e) {
+                                    if (failures == null) failures = new IOException("Some selected packs could not be removed");
+                                    failures.addSuppressed(e);
+                                }
+                            }
+                            if (failures != null) throw failures;
+                            selectedPackIds.clear();
+                            selectionMode = false;
                             return null;
                         }))
                 .show();
