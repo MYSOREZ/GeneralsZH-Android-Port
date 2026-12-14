@@ -46,7 +46,9 @@
     <string name="maps_none_found">Nie znaleziono map. Mapa to plik .map, zwykle umieszczony we własnym folderze.</string>
     <plurals name="maps_count">
         <item quantity="one">%d mapa</item>
-        <item quantity="other">%d map</item>
+        <item quantity="few">%d mapy</item>
+        <item quantity="many">%d map</item>
+        <item quantity="other">%d mapy</item>
     </plurals>
 
     <!-- Control bar styles -->
@@ -58,6 +60,8 @@
     <string name="cb_none_found">Nie znaleziono archiwów .big.</string>
     <plurals name="cb_count">
         <item quantity="one">%d archiwum</item>
-        <item quantity="other">%d archiwów</item>
+        <item quantity="few">%d archiwa</item>
+        <item quantity="many">%d archiwów</item>
+        <item quantity="other">%d archiwum</item>
     </plurals>
 </resources>
