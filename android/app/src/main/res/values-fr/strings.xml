@@ -537,4 +537,13 @@
     <string name="setup_contact_telegram">Telegram</string>
     <string name="setup_hotkeys_title">Boutons de raccourci à l’écran</string>
     <string name="setup_hotkeys_help">Afficher les boutons de raccourci et le bouton des paramètres ⚙ dans le jeu.</string>
+    <string name="setup_theme_color_title">Couleur du thème</string>
+    <string name="setup_theme_color_help">Choisissez la couleur d’accentuation du lanceur.</string>
+    <string name="setup_theme_color_purple">Violet</string>
+    <string name="setup_theme_color_blue">Bleu</string>
+    <string name="setup_theme_color_cyan">Cyan</string>
+    <string name="setup_theme_color_green">Vert</string>
+    <string name="setup_theme_color_orange">Orange</string>
+    <string name="setup_theme_color_red">Rouge</string>
+    <string name="setup_theme_color_gold">Doré</string>
 </resources>
