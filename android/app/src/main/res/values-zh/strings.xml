@@ -546,4 +546,27 @@
     <string name="setup_theme_color_orange">橙色</string>
     <string name="setup_theme_color_red">红色</string>
     <string name="setup_theme_color_gold">金色</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">导入</string>
+    <string name="replay_library_sort">排序</string>
+    <string name="replay_library_search_empty">没有符合搜索条件的录像。</string>
+    <string name="replay_library_play">播放录像</string>
+    <string name="replay_library_rename">重命名</string>
+    <string name="replay_library_rename_title">重命名录像</string>
+    <string name="replay_library_rename_exists">已存在同名录像。</string>
+    <string name="replay_library_rename_failed">无法重命名录像。</string>
+    <string name="replay_library_delete_title">删除录像？</string>
+    <string name="replay_library_delete_message">确定永久删除“%1$s”吗？</string>
+    <string name="replay_library_delete_selected">删除（%1$d）</string>
+    <string name="replay_library_delete_many_title">删除 %1$d 个录像？</string>
+    <string name="replay_library_delete_many_message">这将永久删除所选录像文件。</string>
+    <string name="replay_library_delete_failed">无法删除 %1$d 个录像。</string>
+    <string name="replay_library_import_bad_type">请选择 .rep 录像文件。</string>
+    <string name="replay_library_import_folder_failed">无法创建 Replays 文件夹。</string>
+    <string name="replay_library_duplicate">录像已存在于资料库中：%1$s</string>
+    <string name="replay_library_duplicate_check_failed">无法检查重复录像：%1$s</string>
+    <string name="replay_library_imported">录像已导入。</string>
+    <string name="replay_library_import_failed">导入失败：%1$s</string>
+    <string name="replay_library_share_failed">无法分享录像：%1$s</string>
 </resources>
