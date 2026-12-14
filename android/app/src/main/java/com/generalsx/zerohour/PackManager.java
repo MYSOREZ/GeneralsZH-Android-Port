@@ -850,7 +850,7 @@ public final class PackManager {
     }
 
     private static boolean safeStoredPath(String path, boolean allowEmpty) {
-        if (path == null || path.indexOf('\\0') >= 0 || path.indexOf('\\\\') >= 0
+        if (path == null || path.indexOf(0) >= 0 || path.indexOf((char) 92) >= 0
                 || path.startsWith("/") || path.matches("^[A-Za-z]:.*")) return false;
         if (path.isEmpty()) return allowEmpty;
         String[] parts = path.split("/", -1);
