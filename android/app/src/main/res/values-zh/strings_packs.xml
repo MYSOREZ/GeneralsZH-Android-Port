@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="lib_add_title">添加内容</string>
+    <string name="lib_from_folder">选择文件夹</string>
+    <string name="lib_from_zip">选择 ZIP</string>
+    <string name="lib_library_title">资料库</string>
+    <string name="lib_details">详情</string>
+    <string name="lib_remove">移除</string>
+    <string name="lib_close">关闭</string>
+    <string name="lib_cancel">取消</string>
+    <string name="lib_working">处理中…</string>
+    <string name="lib_importing">正在添加“%1$s”</string>
+    <string name="lib_busy_on">正在启用“%1$s”</string>
+    <string name="lib_busy_off">正在停用“%1$s”</string>
+    <string name="lib_busy_remove">正在移除“%1$s”</string>
+    <string name="lib_added">已添加“%1$s”</string>
+    <string name="lib_cancelled">已取消</string>
+    <string name="lib_error">发生错误：%1$s</string>
+    <string name="lib_no_game_dir">尚未设置游戏文件夹。请先在设置中选择。</string>
+    <string name="lib_need_storage">需要授予所有文件访问权限。请在设置中授权后重试。</string>
+    <string name="lib_meta">%1$s · %2$s · %3$s</string>
+    <string name="lib_live_badge">已启用</string>
+    <string name="lib_nothing_installable">此资源包中的所有项目都与现有内容冲突，没有可安装的内容。</string>
+    <string name="lib_conflict_title">部分项目已存在</string>
+    <string name="lib_conflict_pack">%1$s — 正被“%2$s”使用</string>
+    <string name="lib_conflict_existing">%1$s — 已存在于游戏文件夹中</string>
+    <string name="lib_conflict_more">…以及另外 %1$d 项</string>
+    <string name="lib_conflict_hint_replace">替换时会暂存现有项目，并在停用此资源包时恢复。</string>
+    <string name="lib_btn_replace">替换（%1$d）</string>
+    <string name="lib_btn_rest">安装其余项目（%1$d）</string>
+    <string name="lib_switch_off_note">还将停用：%1$s</string>
+    <string name="lib_remove_title">移除“%1$s”？</string>
+    <string name="lib_remove_msg">如果资源包已启用，将先停用它：移除它添加的文件，并恢复它替换的文件。随后删除已保存的副本。</string>
+    <string name="lib_limit_title">空间不足</string>
+    <string name="lib_limit_msg">此操作需要 %1$d 个位置（共 %2$d 个）。请先停用或移除其他资源包。</string>
+    <string name="lib_warn_duplicate">已跳过重复项：%1$s</string>
+    <string name="lib_details_empty">没有可显示的内容。</string>
+    <!-- Maps -->
+    <string name="maps_title">地图库</string>
+    <string name="maps_add_hint">选择包含一个或多个地图的文件夹，或选择 ZIP 文件。内容会先经过检查并保存；只有启用资源包后才会添加到游戏，停用时只会移除该资源包添加的内容。</string>
+    <string name="maps_live_title">当前游戏中的地图</string>
+    <string name="maps_slots">已使用 %1$d / %2$d 个地图槽位</string>
+    <string name="maps_empty">尚无地图资源包。请在上方添加文件夹或 ZIP。</string>
+    <string name="maps_none_found">未找到地图。地图是 .map 文件，通常位于单独的文件夹中。</string>
+    <plurals name="maps_count"><item quantity="one">%d 张地图</item><item quantity="other">%d 张地图</item></plurals>
+    <!-- Control bar -->
+    <string name="cb_title">控制栏皮肤</string>
+    <string name="cb_add_hint">选择包含控制栏 .big 压缩档的文件夹或 ZIP。一次只能启用一种皮肤：切换到其他皮肤会停用当前皮肤，并恢复它替换的游戏文件。</string>
+    <string name="cb_live_title">当前皮肤</string>
+    <string name="cb_live_none">无 — 游戏正在使用自带的控制栏</string>
+    <string name="cb_empty">尚无皮肤。请在上方添加文件夹或 ZIP。</string>
+    <string name="cb_none_found">未找到 .big 压缩档。</string>
+    <plurals name="cb_count"><item quantity="one">%d 个压缩档</item><item quantity="other">%d 个压缩档</item></plurals>
+</resources>
