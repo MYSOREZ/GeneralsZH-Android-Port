@@ -558,8 +558,13 @@ public abstract class BasePacksActivity extends Activity {
         details.show();
         int screenHeight = getResources().getDisplayMetrics().heightPixels;
         int maxHeight = Math.max(dp(180), (int) (screenHeight * 0.62f));
-        sv.getLayoutParams().height = Math.min(sv.getChildAt(0).getMeasuredHeight(), maxHeight);
-        sv.requestLayout();
+        sv.post(() -> {
+            if (details.isShowing() && body.getHeight() > maxHeight) {
+                ViewGroup.LayoutParams params = sv.getLayoutParams();
+                params.height = maxHeight;
+                sv.setLayoutParams(params);
+            }
+        });
     }
 
     /* ----------------------------------------------------------- busy + work */
