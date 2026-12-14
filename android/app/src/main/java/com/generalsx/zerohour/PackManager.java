@@ -732,8 +732,31 @@ public final class PackManager {
     public synchronized void delete(String packId) throws IOException {
         Pack p = find(packId);
         if (p == null) return;
-        if (!"idle".equals(p.state)) deactivateLocked(p, NO_PROGRESS);
-        deleteRecursive(packDir(packId));
+        if (!"idle".equals(p.state)) {
+            deactivateLocked(p, NO_PROGRESS);
+        }
+
+        // An idle manifest should never own recovery backups. If any remain,
+        // preserve them rather than silently deleting the only possible copy
+        // of original game data.
+        File backups = backupDir(packId);
+        if (backups.exists()) {
+            if (!backups.isDirectory()) {
+                throw new IOException("backup path is not a directory: " + backups);
+            }
+            File[] remaining = backups.listFiles();
+            if (remaining == null) {
+                throw new IOException("cannot inspect pack backups: " + backups);
+            }
+            if (remaining.length != 0) {
+                throw new IOException("refusing to delete pack with unreconciled backups: " + backups);
+            }
+            deleteTreeChecked(backups);
+        }
+
+        // Checked deletion ensures a failed filesystem operation is reported
+        // instead of leaving a partially deleted pack that looks successful.
+        deleteTreeChecked(packDir(packId));
     }
 
     /* ----------------------------------------------------------- file helpers */
