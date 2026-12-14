@@ -279,7 +279,9 @@ public class HotkeyOverlay {
         String name;
         float x, y;              // centre, as a fraction of the screen
         Shape shape = Shape.SQUARE;
-        float size = 1f;         // multiplier of 48dp
+        float size = 1f;         // base multiplier of 48dp
+        float widthScale = 1f;
+        float heightScale = 1f;
         float alpha = 0.78f;
         Type type = Type.CLICK;
         String label = "";       // optional text shown instead of the key name
@@ -295,7 +297,8 @@ public class HotkeyOverlay {
         boolean isKeyType() { return type == Type.CLICK || type == Type.TOGGLE || type == Type.GROUP; }
 
         void copyFrom(Key o) {
-            name = o.name; x = o.x; y = o.y; shape = o.shape; size = o.size; alpha = o.alpha;
+            name = o.name; x = o.x; y = o.y; shape = o.shape; size = o.size;
+            widthScale = o.widthScale; heightScale = o.heightScale; alpha = o.alpha;
             type = o.type; label = o.label; icon = o.icon; color = o.color; panel = o.panel;
             target = o.target; macro = o.macro; delay = o.delay;
         }
@@ -495,6 +498,17 @@ public class HotkeyOverlay {
                 canvas.drawText(m, tx, ty + tag.getTextSize() * 0.35f, tag);
             }
             // panel membership badge, top left, only while editing
+            if (editMode && selected) {
+                // Large visual target with a generous invisible touch target in drag().
+                float hx = w - 10f * density, hy = h - 10f * density;
+                tag.setStyle(Paint.Style.FILL);
+                tag.setColor(0xFF07131B);
+                canvas.drawCircle(hx, hy, 10f * density, tag);
+                tag.setColor(ACCENT);
+                canvas.drawCircle(hx, hy, 6.5f * density, tag);
+                tag.setColor(Color.WHITE);
+                canvas.drawCircle(hx, hy, 2f * density, tag);
+            }
             if (editMode && key.panel != 0) {
                 tag.setColor(ACCENT);
                 float r = Math.min(w, h) * 0.12f;
@@ -546,7 +560,8 @@ public class HotkeyOverlay {
     private TextView status;
     private View toolEdit, toolDelete, toolDup, toolUndo;
     private String dragSnapshot;
-    private boolean dragMoved, dimmed;
+    private boolean dragMoved, dimmed, resizing;
+    private float resizeStartRawX, resizeStartRawY, resizeStartWidth, resizeStartHeight;
 
     // settings
     private boolean snap, haptic = true, fGroups = true, fMacro = true, fPanels = true, autohide;
@@ -706,9 +721,10 @@ public class HotkeyOverlay {
     }
 
     private int[] sizeOf(Key k) {
-        int h = dp(48 * k.size);
+        int base = dp(48 * k.size);
         float f = k.shape == Shape.RECT ? 1.6f : k.shape == Shape.PILL ? 2f : 1f;
-        int w = Math.round(h * f);
+        int w = Math.max(dp(24), Math.round(base * f * k.widthScale));
+        int h = Math.max(dp(24), Math.round(base * k.heightScale));
         return new int[]{w, h};
     }
 
@@ -903,10 +919,25 @@ public class HotkeyOverlay {
         return true;
     }
 
+    private boolean isResizeHandle(KeyView v, float x, float y) {
+        float hx = v.getWidth() - dp(10);
+        float hy = v.getHeight() - dp(10);
+        float radius = dp(25); // forgiving touch target around the small visible handle
+        float dx = x - hx, dy = y - hy;
+        return dx * dx + dy * dy <= radius * radius;
+    }
+
     private boolean drag(Key k, KeyView v, MotionEvent e) {
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 selected = k;
+                resizing = isResizeHandle(v, e.getX(), e.getY());
+                if (resizing) {
+                    resizeStartRawX = e.getRawX();
+                    resizeStartRawY = e.getRawY();
+                    resizeStartWidth = k.widthScale;
+                    resizeStartHeight = k.heightScale;
+                }
                 dragSnapshot = save();
                 dragMoved = false;
                 for (KeyView o : keyViews) {
@@ -920,6 +951,21 @@ public class HotkeyOverlay {
                     dragMoved = true;
                     if (dragSnapshot != null) pushUndo(dragSnapshot);
                     refreshSelectionUi();
+                }
+                if (resizing) {
+                    float dx = e.getRawX() - resizeStartRawX;
+                    float dy = e.getRawY() - resizeStartRawY;
+                    float base = dp(48 * k.size);
+                    float shapeWidth = base * (k.shape == Shape.RECT ? 1.6f : k.shape == Shape.PILL ? 2f : 1f);
+                    k.widthScale = clamp(resizeStartWidth + dx / Math.max(dp(24), shapeWidth), 0.45f, 2.8f);
+                    k.heightScale = clamp(resizeStartHeight + dy / Math.max(dp(24), base), 0.45f, 2.8f);
+                    int[] wh = sizeOf(k);
+                    ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    lp.width = wh[0]; lp.height = wh[1];
+                    v.setLayoutParams(lp);
+                    place(k, v);
+                    v.invalidate();
+                    return true;
                 }
                 int[] origin = new int[2];
                 content.getLocationOnScreen(origin);
@@ -935,6 +981,7 @@ public class HotkeyOverlay {
                 return true;
             }
             case MotionEvent.ACTION_UP:
+                resizing = false;
                 content.post(this::rebuild); // refresh the slider labels
                 return true;
             default:
@@ -1145,8 +1192,8 @@ public class HotkeyOverlay {
     private void refreshSelectionUi() {
         if (status != null) {
             String who = selected != null
-                    ? "المختار: " + (selected.label.isEmpty() ? selected.name : selected.label) + " — اسحبه لتحريكه"
-                    : "المس زراً لتحديده · اضغط مطولاً على ⚙ لنقله";
+                    ? "المختار: " + (selected.label.isEmpty() ? selected.name : selected.label) + " — اسحب الزر للتحريك أو الدائرة أسفل اليمين لتغيير العرض والارتفاع"
+                    : "المس زراً لتحديده · اسحب الدائرة أسفل يمينه لتغيير أبعاده";
             status.setText("الملف: " + active + "  |  " + who);
         }
         float a = selected != null ? 1f : 0.4f;
@@ -1165,17 +1212,21 @@ public class HotkeyOverlay {
 
     private void addSliders() {
         List<Key> t = targets();
-        float size = t.isEmpty() ? 1f : t.get(0).size;
+        float width = t.isEmpty() ? 1f : t.get(0).widthScale;
+        float height = t.isEmpty() ? 1f : t.get(0).heightScale;
         float alpha = t.isEmpty() ? 0.78f : t.get(0).alpha;
         String who = selected == null ? " (كل الأزرار)" : " (الزر المحدد)";
 
         LinearLayout row = new LinearLayout(activity);
         row.setBackground(box(PANEL_BG, dp(18), LINE));
         row.setPadding(dp(12), dp(10), dp(12), dp(4));
-        slider(row, "الحجم" + who, Math.round(size * 100) - 50, 150, 50, p -> {
-            for (Key k : targets()) k.size = (p + 50) / 100f;
+        slider(row, "العرض" + who, Math.round(width * 100) - 45, 235, 45, p -> {
+            for (Key k : targets()) k.widthScale = (p + 45) / 100f;
         });
-        slider(row, "الوضوح" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
+        slider(row, "الارتفاع" + who, Math.round(height * 100) - 45, 235, 45, p -> {
+            for (Key k : targets()) k.heightScale = (p + 45) / 100f;
+        });
+        slider(row, "السطوع" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
             for (Key k : targets()) k.alpha = (p + 20) / 100f;
         });
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
@@ -1205,16 +1256,22 @@ public class HotkeyOverlay {
     private void slider(LinearLayout row, String label, int value, int max, int offset, IntSetter setter) {
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(10), 0, dp(10), dp(6));
+        box.setPadding(dp(10), dp(7), dp(10), dp(5));
+        box.setBackground(HotkeyOverlay.this.box(SURFACE, dp(14), OUTLINE));
         TextView title = new TextView(activity);
         title.setText(label + ": " + (value + offset) + "%");
-        title.setTextSize(12);
-        title.setTextColor(0xFFC9D3D8);
+        title.setTextSize(11);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setTextColor(TXT);
         SeekBar bar = new SeekBar(activity);
+        bar.setMinimumHeight(dp(42));
+        bar.setPadding(dp(2), dp(5), dp(2), dp(5));
         bar.setMax(max);
         bar.setProgress(value);
-        bar.setProgressTintList(ColorStateList.valueOf(TEAL));
-        bar.setThumbTintList(ColorStateList.valueOf(TEAL));
+        bar.setProgressTintList(ColorStateList.valueOf(PRIMARY));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(OUTLINE));
+        bar.setThumbTintList(ColorStateList.valueOf(0xFFE8F7F3));
+        bar.setSplitTrack(false);
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int p, boolean user) {
                 if (user) {
@@ -2429,7 +2486,8 @@ public class HotkeyOverlay {
             JSONArray list = new JSONArray();
             for (Key k : keys)
                 list.put(new JSONObject().put("key", k.name).put("x", k.x).put("y", k.y)
-                        .put("shape", k.shape.name()).put("size", k.size).put("alpha", k.alpha)
+                        .put("shape", k.shape.name()).put("size", k.size)
+                        .put("widthScale", k.widthScale).put("heightScale", k.heightScale).put("alpha", k.alpha)
                         .put("type", k.type.name()).put("label", k.label).put("icon", k.icon)
                         .put("color", k.color).put("panel", k.panel).put("target", k.target)
                         .put("macro", k.macro).put("delay", k.delay));
@@ -2452,6 +2510,8 @@ public class HotkeyOverlay {
                 Key k = new Key(o.getString("key"),
                         clamp((float) o.getDouble("x")), clamp((float) o.getDouble("y")));
                 k.size = clamp((float) o.optDouble("size", defSize), 0.5f, 2f);
+                k.widthScale = clamp((float) o.optDouble("widthScale", 1.0), 0.45f, 2.8f);
+                k.heightScale = clamp((float) o.optDouble("heightScale", 1.0), 0.45f, 2.8f);
                 k.alpha = clamp((float) o.optDouble("alpha", defAlpha), 0.2f, 1f);
                 try {
                     k.shape = Shape.valueOf(o.optString("shape", "SQUARE"));
