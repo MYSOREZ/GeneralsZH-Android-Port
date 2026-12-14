@@ -386,12 +386,12 @@ public abstract class BasePacksActivity extends Activity {
     /* ---------------------------------------------------------------- import */
 
     private void pickFolder() {
-        if (working || pm == null) return;
+        if (working || planning || pm == null) return;
         startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQ_FOLDER);
     }
 
     private void pickZip() {
-        if (working || pm == null) return;
+        if (working || planning || pm == null) return;
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
@@ -451,13 +451,27 @@ public abstract class BasePacksActivity extends Activity {
         if (working || planning) return;
         planning = true;
         io.execute(() -> {
-            PackManager.Pack fresh = pm.find(p.id);
-            final PackManager.Plan plan = fresh == null ? null : pm.plan(fresh);
+            PackManager.Plan plan = null;
+            Throwable error = null;
+            try {
+                PackManager.Pack fresh = pm.find(p.id);
+                plan = fresh == null ? null : pm.plan(fresh);
+            } catch (Throwable t) {
+                error = t;
+            }
+            final PackManager.Plan result = plan;
+            final Throwable failure = error;
             ui.post(() -> {
                 planning = false;
                 if (!isUiActive()) return;
-                if (plan == null) { refresh(); return; }
-                showPlan(p, plan);
+                if (failure != null) {
+                    reportError(failure);
+                    refresh();
+                } else if (result == null) {
+                    refresh();
+                } else {
+                    showPlan(p, result);
+                }
             });
         });
     }
@@ -522,6 +536,7 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private void onSwitchOff(final PackManager.Pack p) {
+        if (working || planning) return;
         runBusy(getString(R.string.lib_busy_off, p.name), prog -> {
             pm.deactivate(p.id);
             return null;
@@ -529,7 +544,7 @@ public abstract class BasePacksActivity extends Activity {
     }
 
     private void confirmRemove(final PackManager.Pack p) {
-        if (working) return;
+        if (working || planning) return;
         dialog()
                 .setTitle(getString(R.string.lib_remove_title, p.name))
                 .setMessage(R.string.lib_remove_msg)
@@ -602,7 +617,7 @@ public abstract class BasePacksActivity extends Activity {
     };
 
     private void runBusy(String title, final Work work) {
-        if (working) return;
+        if (working || planning) return;
         working = true;
         cancelFlag.set(false);
         showBusy(title);
