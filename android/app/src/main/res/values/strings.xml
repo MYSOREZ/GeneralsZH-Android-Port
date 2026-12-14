@@ -580,4 +580,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Run replay check</string>
     <string name="replay_library_scope">Replay management currently supports Zero Hour only. Select Zero Hour on Home to play or check these recordings.</string>
+    <string name="hotkey_editor_title">Edit shortcut buttons</string>
+    <string name="hotkey_editor_hint">Drag buttons to move them, then select one to adjust its size and opacity.</string>
+    <string name="hotkey_editor_select">Select a button in the preview</string>
+    <string name="hotkey_editor_width">Width</string>
+    <string name="hotkey_editor_height">Height</string>
+    <string name="hotkey_editor_opacity">Opacity</string>
+    <string name="hotkey_editor_save">Save layout</string>
+    <string name="hotkey_editor_cancel">Cancel</string>
+    <string name="hotkey_editor_saved">Layout saved. It will be used the next time the game starts.</string>
+    <string name="hotkey_editor_save_failed">Could not save the layout</string>
+    <string name="hotkey_editor_load_failed">Could not open the button layout</string>
+    <string name="setup_hotkeys_editor">Edit shortcut buttons</string>
 </resources>
