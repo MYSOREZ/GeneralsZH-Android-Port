@@ -576,4 +576,8 @@
     <string name="replay_library_imported">Replay imported.</string>
     <string name="replay_library_import_failed">Import failed: %1$s</string>
     <string name="replay_library_share_failed">Could not share replay: %1$s</string>
+
+    <!-- Replay library scope and playback mode -->
+    <string name="replay_library_check">Run replay check</string>
+    <string name="replay_library_scope">Replay management currently supports Zero Hour only. Select Zero Hour on Home to play or check these recordings.</string>
 </resources>
