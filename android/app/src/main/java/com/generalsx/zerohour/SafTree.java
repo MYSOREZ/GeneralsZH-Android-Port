@@ -60,7 +60,15 @@ final class SafTree {
         for (String[] k : kids) {
             if (prog.cancelled()) throw new PackManager.CancelledException();
             String name = k[1];
-            if (name == null || name.isEmpty()) continue;
+            // A document provider controls display names. Treat each returned
+            // name as one path component; never let a provider smuggle extra
+            // path segments into the relative import path.
+            if (name == null || name.isEmpty()
+                    || name.equals(".") || name.equals("..")
+                    || name.indexOf('/') >= 0 || name.indexOf('\\\\') >= 0
+                    || name.indexOf(0) >= 0) {
+                throw new IOException("selected folder contains an invalid entry name");
+            }
             if (DocumentsContract.Document.MIME_TYPE_DIR.equals(k[2])) {
                 if (!visitedDirectories.add(k[0])) {
                     throw new IOException("selected folder contains a repeated directory reference");
