@@ -547,4 +547,27 @@
     <string name="setup_theme_color_orange">Naranja</string>
     <string name="setup_theme_color_red">Rojo</string>
     <string name="setup_theme_color_gold">Dorado</string>
+
+    <!-- Replay library management -->
+    <string name="replay_library_import">Importar</string>
+    <string name="replay_library_sort">Ordenar</string>
+    <string name="replay_library_search_empty">No hay repeticiones que coincidan con la búsqueda.</string>
+    <string name="replay_library_play">Reproducir repetición</string>
+    <string name="replay_library_rename">Renombrar</string>
+    <string name="replay_library_rename_title">Renombrar repetición</string>
+    <string name="replay_library_rename_exists">Ya existe una repetición con ese nombre.</string>
+    <string name="replay_library_rename_failed">No se pudo renombrar la repetición.</string>
+    <string name="replay_library_delete_title">¿Eliminar repetición?</string>
+    <string name="replay_library_delete_message">¿Eliminar «%1$s» permanentemente?</string>
+    <string name="replay_library_delete_selected">Eliminar (%1$d)</string>
+    <string name="replay_library_delete_many_title">¿Eliminar %1$d repeticiones?</string>
+    <string name="replay_library_delete_many_message">Esto eliminará permanentemente las repeticiones seleccionadas.</string>
+    <string name="replay_library_delete_failed">No se pudieron eliminar %1$d repetición(es).</string>
+    <string name="replay_library_import_bad_type">Elige un archivo de repetición .rep.</string>
+    <string name="replay_library_import_folder_failed">No se pudo crear la carpeta Replays.</string>
+    <string name="replay_library_duplicate">Esta repetición ya está en tu biblioteca: %1$s</string>
+    <string name="replay_library_duplicate_check_failed">No se pudieron comprobar los duplicados: %1$s</string>
+    <string name="replay_library_imported">Repetición importada.</string>
+    <string name="replay_library_import_failed">Error al importar: %1$s</string>
+    <string name="replay_library_share_failed">No se pudo compartir la repetición: %1$s</string>
 </resources>
