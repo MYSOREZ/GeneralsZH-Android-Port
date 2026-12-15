@@ -682,4 +682,43 @@
     <string name="hotkey_ui_enabled">Включено</string>
     <string name="hotkey_ui_disabled">Отключено</string>
     <string name="hotkey_ui_default_profile">По умолчанию</string>
+    <string-array name="hotkey_type_hints">
+        <item>Остаётся нажатой, пока палец касается кнопки</item>
+        <item>Нажмите один раз, чтобы зафиксировать; ещё раз — отпустить</item>
+        <item>Нажмите, чтобы вызвать группу; удерживайте, чтобы сохранить её (CTRL + клавиша)</item>
+        <item>Отправляет клавиши по порядку. WAIT300 = пауза 300 мс</item>
+        <item>Нажмите, чтобы показать или скрыть кнопки выбранной панели</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Нажатие</item>
+        <item>Переключатель</item>
+        <item>Группа</item>
+        <item>Макрос</item>
+        <item>Панель</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Всегда</item>
+        <item>Панель 1</item>
+        <item>Панель 2</item>
+        <item>Панель 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Панель 1</item>
+        <item>Панель 2</item>
+        <item>Панель 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 мс (очень быстро)</item>
+        <item>60 мс</item>
+        <item>100 мс</item>
+        <item>200 мс</item>
+        <item>400 мс (медленно)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Классическая</item>
+        <item>Тёмная</item>
+        <item>Стекло</item>
+        <item>Военная</item>
+        <item>Неон</item>
+    </string-array>
 </resources>
