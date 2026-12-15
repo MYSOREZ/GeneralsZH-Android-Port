@@ -1747,14 +1747,14 @@ public class HotkeyOverlay {
         final TextView state = new TextView(activity);
         state.setTextSize(11);
         state.setTypeface(null, Typeface.BOLD);
-        state.setText(value ? "مفعّل" : "معطّل");
+        state.setText(activity.getString(value ? R.string.hotkey_ui_enabled : R.string.hotkey_ui_disabled));
         state.setTextColor(value ? PRIMARY : DIM);
         state.setPadding(dp(10), 0, dp(10), 0);
         row.addView(state);
 
         final ToggleView tg = new ToggleView(activity, density, value);
         tg.listener = on -> {
-            state.setText(on ? "مفعّل" : "معطّل");
+            state.setText(activity.getString(on ? R.string.hotkey_ui_enabled : R.string.hotkey_ui_disabled));
             state.setTextColor(on ? PRIMARY : DIM);
             setter.set(on);
         };
@@ -1975,7 +1975,9 @@ public class HotkeyOverlay {
             row.setBackground(box(isActive ? 0xFF23424A : SURFACE, dp(12), isActive ? TEAL : OUTLINE));
 
             TextView t = new TextView(activity);
-            t.setText((isActive ? "✓  " : "") + name);
+            String displayName = DEFAULT_PROFILE.equals(name)
+                    ? activity.getString(R.string.hotkey_ui_default_profile) : name;
+            t.setText((isActive ? "✓  " : "") + displayName);
             t.setTextColor(Color.WHITE);
             t.setTextSize(16);
             t.setSingleLine();
