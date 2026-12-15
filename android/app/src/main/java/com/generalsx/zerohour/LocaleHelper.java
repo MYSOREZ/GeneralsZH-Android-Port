@@ -43,7 +43,7 @@ import android.os.Build;
 
 import java.util.Locale;
 
-final class LocaleHelper {
+public final class LocaleHelper {
 
     static final String PREFS_NAME = "generalszh_setup";
     static final String PREF_LANGUAGE_TAG = "language_tag";
@@ -71,7 +71,7 @@ final class LocaleHelper {
 
     // Call from every Activity's attachBaseContext(Context) that has
     // localized resources: super.attachBaseContext(LocaleHelper.wrap(base)).
-    static Context wrap(Context base) {
+    public static Context wrap(Context base) {
         String tag = getSavedLanguageTag(base);
         if (tag == null || tag.isEmpty()) {
             return base;  // "System Default" -- leave the base context alone.
