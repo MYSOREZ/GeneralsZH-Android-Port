@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">Anuluj</string>
     <string name="hotkey_ui_save">Zapisz</string>
     <string name="hotkey_ui_close">Zamknij</string>
+    <string name="hotkey_ui_width">Szerokość</string>
+    <string name="hotkey_ui_height">Wysokość</string>
+    <string name="hotkey_ui_opacity">Nieprzezroczystość</string>
+    <string name="hotkey_ui_all_buttons"> (wszystkie przyciski)</string>
+    <string name="hotkey_ui_selected_button"> (wybrany przycisk)</string>
 </resources>
