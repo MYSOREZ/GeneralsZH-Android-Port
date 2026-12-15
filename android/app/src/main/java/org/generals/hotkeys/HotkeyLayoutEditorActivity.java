@@ -5,8 +5,11 @@ import android.app.AlertDialog;
 import android.text.InputType;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.PathShape;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -262,23 +265,34 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         return new int[]{w, h};
     }
 
-    private GradientDrawable keyBackground(JSONObject key, boolean active) {
+    private android.graphics.drawable.Drawable keyBackground(JSONObject key, boolean active) {
         int custom = key.optInt("color", 0);
-        int base = custom == 0 ? surfaceHigh : blend(custom, surface, .42f);
-        if (active) base = blend(base, accent, .34f);
+        int fill = custom == 0 ? surfaceHigh : blend(custom, surface, .42f);
+        if (active) fill = blend(fill, accent, .34f);
         String shape = key.optString("shape", "SQUARE");
-        GradientDrawable drawable = new GradientDrawable();
-        if ("CIRCLE".equals(shape)) drawable.setShape(GradientDrawable.OVAL);
-        else drawable.setShape(GradientDrawable.RECTANGLE);
-        float radius = "PILL".equals(shape) ? dp(1000)
-                : "SQUIRCLE".equals(shape) ? dp(17) : "RECT".equals(shape) ? dp(6) : dp(11);
-        drawable.setCornerRadius(radius);
-        drawable.setColor(base);
-        drawable.setStroke(dp(active ? 2 : 1), active ? accent
-                : custom == 0 ? outline : blend(custom, foreground, .18f));
+        Path path = new Path();
+        switch (shape) {
+            case "CIRCLE": path.addCircle(50, 50, 49, Path.Direction.CW); break;
+            case "HEX": path.moveTo(25, 2); path.lineTo(75, 2); path.lineTo(98, 50); path.lineTo(75, 98); path.lineTo(25, 98); path.lineTo(2, 50); path.close(); break;
+            case "RECT": path.addRoundRect(2, 2, 98, 98, 7, 7, Path.Direction.CW); break;
+            case "SQUIRCLE": path.addRoundRect(2, 2, 98, 98, 34, 34, Path.Direction.CW); break;
+            case "DIAMOND": path.moveTo(50, 2); path.lineTo(98, 50); path.lineTo(50, 98); path.lineTo(2, 50); path.close(); break;
+            case "OCTAGON": path.moveTo(29, 2); path.lineTo(71, 2); path.lineTo(98, 29); path.lineTo(98, 71); path.lineTo(71, 98); path.lineTo(29, 98); path.lineTo(2, 71); path.lineTo(2, 29); path.close(); break;
+            case "PILL": path.addRoundRect(2, 2, 98, 98, 49, 49, Path.Direction.CW); break;
+            case "SHIELD": path.moveTo(2, 15); path.lineTo(50, 2); path.lineTo(98, 15); path.lineTo(98, 55); path.quadTo(98, 84, 50, 98); path.quadTo(2, 84, 2, 55); path.close(); break;
+            case "CUT": path.moveTo(25, 2); path.lineTo(98, 2); path.lineTo(98, 75); path.lineTo(75, 98); path.lineTo(2, 98); path.lineTo(2, 25); path.close(); break;
+            default: path.addRoundRect(2, 2, 98, 98, 10, 10, Path.Direction.CW);
+        }
+        ShapeDrawable drawable = new ShapeDrawable(new PathShape(path, 100, 100));
+        drawable.getPaint().setColor(fill);
+        drawable.getPaint().setStyle(android.graphics.Paint.Style.FILL_AND_STROKE);
+        drawable.getPaint().setStrokeWidth(dp(active ? 2 : 1));
+        drawable.getPaint().setStrokeJoin(android.graphics.Paint.Join.ROUND);
+        drawable.getPaint().setStrokeCap(android.graphics.Paint.Cap.ROUND);
+        drawable.getPaint().setColorFilter(null);
+        drawable.setIntrinsicWidth(dp(48)); drawable.setIntrinsicHeight(dp(48));
         return drawable;
     }
-
     private void placeKeys() {
         if (stage == null || stageWidth <= 0 || stageHeight <= 0) return;
         stage.removeAllViews();
