@@ -1934,7 +1934,7 @@ public class HotkeyOverlay {
         EditText ed = editField(initial, "");
         card.addView(ed, topGap(12));
         TextView okB = primaryBtn("موافق");
-        TextView cancel = textBtn("إلغاء");
+        TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         okB.setOnClickListener(v -> {
             String s = ed.getText().toString().trim();
             if (s.isEmpty()) return;
@@ -1958,7 +1958,7 @@ public class HotkeyOverlay {
         t.setTextSize(16);
         card.addView(t);
         TextView okB = primaryBtn("نعم");
-        TextView cancel = textBtn("إلغاء");
+        TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         okB.setOnClickListener(v -> { d.dismiss(); ok.run(); });
         cancel.setOnClickListener(v -> d.dismiss());
         card.addView(buttonRow(okB, cancel), topGap(16));
@@ -1975,7 +1975,7 @@ public class HotkeyOverlay {
             b.setOnClickListener(v -> { d.dismiss(); actions[idx].run(); });
             card.addView(b, topGap(10));
         }
-        TextView cancel = textBtn("إلغاء");
+        TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         cancel.setOnClickListener(v -> d.dismiss());
         card.addView(buttonRow(cancel), topGap(10));
         showCard(d, scrollWrap(card), 420, 0);
@@ -2068,7 +2068,7 @@ public class HotkeyOverlay {
                 toast("تم إنشاء الملف: " + nn);
             });
         });
-        TextView close = textBtn("إغلاق");
+        TextView close = textBtn(activity.getString(R.string.hotkey_ui_close));
         close.setOnClickListener(v -> d.dismiss());
         card.addView(add, topGap(14));
         card.addView(buttonRow(close), topGap(6));
@@ -2335,7 +2335,7 @@ public class HotkeyOverlay {
 
         // ---- buttons
         TextView apply = primaryBtn("طبّق");
-        TextView cancel = textBtn("إلغاء");
+        TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         cancel.setOnClickListener(v -> dialog.dismiss());
         apply.setOnClickListener(v -> {
             Type t = avail.get(typeSeg.index);
