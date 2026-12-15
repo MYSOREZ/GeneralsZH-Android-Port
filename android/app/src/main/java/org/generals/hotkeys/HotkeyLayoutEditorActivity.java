@@ -250,9 +250,17 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         controls.addView(actions);
         cancel.setOnClickListener(v -> finish());
         save.setOnClickListener(v -> saveProfile());
-        root.addView(controls, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        FrameLayout.LayoutParams controlsParams =
+                new FrameLayout.LayoutParams(-1, -2, Gravity.TOP);
+        controlsParams.topMargin = dp(118);
+        root.addView(controls, controlsParams);
 
         setContentView(root);
+        header.post(() -> {
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) controls.getLayoutParams();
+            params.topMargin = header.getBottom() + dp(6);
+            controls.setLayoutParams(params);
+        });
         stage.post(this::placeKeys);
     }
 
