@@ -586,4 +586,19 @@
     <string name="hotkey_editor_save_failed">No se pudo guardar el diseño</string>
     <string name="hotkey_editor_load_failed">No se pudo abrir el diseño de botones</string>
     <string name="setup_hotkeys_editor">Editor de botones</string>
+    <string name="hotkey_ui_add">Añadir</string>
+    <string name="hotkey_ui_edit">Editar</string>
+    <string name="hotkey_ui_select">Selecciona un botón primero</string>
+    <string name="hotkey_ui_duplicate">Duplicar</string>
+    <string name="hotkey_ui_delete">Eliminar</string>
+    <string name="hotkey_ui_undo">Deshacer</string>
+    <string name="hotkey_ui_undo_empty">Nada que deshacer</string>
+    <string name="hotkey_ui_profiles">Perfiles</string>
+    <string name="hotkey_ui_export">Exportar</string>
+    <string name="hotkey_ui_import">Importar</string>
+    <string name="hotkey_ui_defaults">Predeterminados</string>
+    <string name="hotkey_ui_settings">Opciones</string>
+    <string name="hotkey_ui_cancel">Cancelar</string>
+    <string name="hotkey_ui_save">Guardar</string>
+    <string name="hotkey_ui_close">Cerrar</string>
 </resources>
