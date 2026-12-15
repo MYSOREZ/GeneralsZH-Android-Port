@@ -683,6 +683,27 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             public void onStartTrackingTouch(SeekBar bar) { pushUndo(); }
             public void onStopTrackingTouch(SeekBar bar) {}
         });
+
+        // Keep the slider responsive to a continuous finger drag, including
+        // touches that begin anywhere along the track. The native SeekBar still
+        // handles its normal thumb, keyboard and accessibility interactions.
+        seek.setOnTouchListener((view, event) -> {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_MOVE
+                    || action == MotionEvent.ACTION_UP) {
+                view.getParent().requestDisallowInterceptTouchEvent(true);
+                float usableWidth = view.getWidth() - view.getPaddingLeft() - view.getPaddingRight();
+                if (usableWidth > 0) {
+                    float fraction = (event.getX() - view.getPaddingLeft()) / usableWidth;
+                    fraction = Math.max(0f, Math.min(1f, fraction));
+                    int progress = Math.round(fraction * seek.getMax());
+                    seek.setProgress(progress);
+                }
+            } else if (action == MotionEvent.ACTION_CANCEL && view.getParent() != null) {
+                view.getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return false;
+        });
         seek.setTag(field);
     }
 
