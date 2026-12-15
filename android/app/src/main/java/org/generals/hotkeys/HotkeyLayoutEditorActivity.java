@@ -540,10 +540,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private boolean moveTouch(View item, JSONObject key, int index, MotionEvent event) {
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                pushUndo();
                 selected = index;
                 refreshSelection();
-                item.setTag(new float[]{event.getRawX(), event.getRawY(), item.getX(), item.getY()});
+                item.setTag(new float[]{event.getRawX(), event.getRawY(), item.getX(), item.getY(), 0f});
                 return true;
             case MotionEvent.ACTION_MOVE: {
                 float[] start = (float[]) item.getTag();
@@ -551,6 +550,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 float dx = event.getRawX() - start[0];
                 float dy = event.getRawY() - start[1];
                 if (Math.abs(dx) + Math.abs(dy) > touchSlop) {
+                    if (start.length > 4 && start[4] == 0f) {
+                        pushUndo();
+                        start[4] = 1f;
+                    }
                     float x = clamp(start[2] + dx, 0, Math.max(0, stageWidth - item.getWidth()));
                     float y = clamp(start[3] + dy, 0, Math.max(0, stageHeight - item.getHeight()));
                     if (prefs.getBoolean("snap", false)) {
@@ -580,13 +583,13 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private boolean resizeTouch(View handle, FrameLayout item, JSONObject key, MotionEvent event) {
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                pushUndo();
                 float[] start = new float[]{
                         event.getRawX(), event.getRawY(),
                         (float) key.optDouble("widthScale", 1),
                         (float) key.optDouble("heightScale", 1),
                         item.getX() + item.getWidth() / 2f,
-                        item.getY() + item.getHeight() / 2f
+                        item.getY() + item.getHeight() / 2f,
+                        0f
                 };
                 handle.setTag(start);
                 return true;
@@ -598,6 +601,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 float shapeWidth = base * ("RECT".equals(shape) ? 1.6f : "PILL".equals(shape) ? 2f : 1f);
                 float dx = event.getRawX() - s[0];
                 float dy = event.getRawY() - s[1];
+                if (Math.abs(dx) + Math.abs(dy) > touchSlop && s[6] == 0f) {
+                    pushUndo();
+                    s[6] = 1f;
+                }
                 float width = clamp(s[2] + dx / Math.max(dp(24), shapeWidth), .45f, 2.8f);
                 float height = clamp(s[3] + dy / Math.max(dp(24), base), .45f, 2.8f);
                 try {
