@@ -72,6 +72,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         super.onCreate(state);
         setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         ThemeHelper.applyBars(this);
+        applyGameViewportUi();
         setTitle(R.string.hotkey_editor_title);
         density = getResources().getDisplayMetrics().density;
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
@@ -88,6 +89,21 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             return;
         }
         buildScreen();
+    }
+
+    private void applyGameViewportUi() {
+        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        getWindow().getDecorView().setSystemUiVisibility(flags);
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) applyGameViewportUi();
     }
 
     private int dp(float value) { return Math.round(value * density); }
