@@ -41,9 +41,15 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private int accent, surface, surfaceHigh, outline, foreground, muted;
     private int touchSlop;
 
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(com.generalsx.zerohour.LocaleHelper.wrap(newBase));
+    }
+
     @Override public void onCreate(Bundle state) {
         ThemeHelper.apply(this);
         super.onCreate(state);
+        ThemeHelper.applyBars(this);
         density = getResources().getDisplayMetrics().density;
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         accent = themeColor(com.google.android.material.R.attr.colorPrimary, Color.rgb(105, 95, 210));
