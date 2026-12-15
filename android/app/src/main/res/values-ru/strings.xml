@@ -603,4 +603,9 @@
     <string name="hotkey_ui_cancel">Отмена</string>
     <string name="hotkey_ui_save">Сохранить</string>
     <string name="hotkey_ui_close">Закрыть</string>
+    <string name="hotkey_ui_width">Ширина</string>
+    <string name="hotkey_ui_height">Высота</string>
+    <string name="hotkey_ui_opacity">Непрозрачность</string>
+    <string name="hotkey_ui_all_buttons"> (все кнопки)</string>
+    <string name="hotkey_ui_selected_button"> (выбранная кнопка)</string>
 </resources>
