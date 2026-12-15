@@ -722,4 +722,7 @@
         <item>Military</item>
         <item>Neon</item>
     </string-array>
+    <string name="hotkey_ui_enabled">Enabled</string>
+    <string name="hotkey_ui_disabled">Disabled</string>
+    <string name="hotkey_ui_default_profile">Default</string>
 </resources>
