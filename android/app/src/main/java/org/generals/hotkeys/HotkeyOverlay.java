@@ -1283,7 +1283,7 @@ public class HotkeyOverlay {
         collapse.setTextColor(0xFFE8F7F3);
         collapse.setTextSize(18);
         collapse.setGravity(Gravity.CENTER);
-        collapse.setBackground(box(0x332FBF9F, dp(9), 0));
+        collapse.setBackground(box(0xFF302B22, dp(9), 0x665D513C));
         heading.addView(collapse, new LinearLayout.LayoutParams(dp(32), dp(25)));
         panel.addView(heading);
 
@@ -1353,11 +1353,11 @@ public class HotkeyOverlay {
         valueBadge.setText((value + offset) + "%");
         valueBadge.setTextSize(11);
         valueBadge.setTypeface(null, Typeface.BOLD);
-        valueBadge.setTextColor(0xFFE8F7F3);
+        valueBadge.setTextColor(0xFFE8D8B8);
         valueBadge.setGravity(Gravity.CENTER);
         valueBadge.setMinWidth(dp(48));
         valueBadge.setPadding(dp(8), 0, dp(8), 0);
-        valueBadge.setBackground(HotkeyOverlay.this.box(0x332FBF9F, dp(9), 0x665FBFAE));
+        valueBadge.setBackground(HotkeyOverlay.this.box(0xFF302B22, dp(9), 0x665D513C));
         valueBadge.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         heading.addView(valueBadge, new LinearLayout.LayoutParams(-2, dp(26)));
 
@@ -1366,9 +1366,9 @@ public class HotkeyOverlay {
         bar.setPadding(dp(5), dp(8), dp(5), dp(8));
         bar.setMax(max);
         bar.setProgress(value);
-        bar.setProgressTintList(ColorStateList.valueOf(PRIMARY));
-        bar.setProgressBackgroundTintList(ColorStateList.valueOf(OUTLINE));
-        bar.setThumbTintList(ColorStateList.valueOf(0xFFE8F7F3));
+        bar.setProgressTintList(ColorStateList.valueOf(0xFFB89A68));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(0xFF39414A));
+        bar.setThumbTintList(ColorStateList.valueOf(0xFFE8D8B8));
         bar.setSplitTrack(false);
         bar.setContentDescription(label + ": " + (value + offset) + "%");
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -1388,43 +1388,12 @@ public class HotkeyOverlay {
             public void onStopTrackingTouch(SeekBar s) {}
         });
 
-        // Let a finger grab the track itself, not only the small thumb. This is
-        // especially important on touch screens where the thumb is easy to miss.
-        // Mapping the whole track also avoids the extra tap some device themes
-        // otherwise require before a SeekBar starts moving.
-        bar.setOnTouchListener((view, event) -> {
-            int action = event.getActionMasked();
-            if (action == MotionEvent.ACTION_DOWN) {
-                pushUndo(save());
-                refreshSelectionUi();
-                bar.setPressed(true);
-            } else if (action != MotionEvent.ACTION_MOVE
-                    && action != MotionEvent.ACTION_UP
-                    && action != MotionEvent.ACTION_CANCEL) {
-                return false;
-            }
-
-            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_MOVE
-                    || action == MotionEvent.ACTION_UP) {
-                float trackStart = bar.getPaddingLeft();
-                float trackWidth = bar.getWidth() - bar.getPaddingLeft() - bar.getPaddingRight();
-                float fraction = trackWidth > 0
-                        ? (event.getX() - trackStart) / trackWidth : 0f;
-                fraction = Math.max(0f, Math.min(1f, fraction));
-                int progress = Math.round(fraction * bar.getMax());
-                bar.setProgress(progress);
-                setter.set(progress);
-                applyLive();
-                String current = (progress + offset) + "%";
-                valueBadge.setText(current);
-                bar.setContentDescription(label + ": " + current);
-            }
-
-            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                bar.setPressed(false);
-            }
-            return true;
-        });
+        // GeneralsX @bugfix author 15/12/2026 Let Android's SeekBar own the complete
+        // gesture. The previous manual OnTouchListener used event.getX() as an
+        // LTR-only progress mapping and consumed every event, bypassing native
+        // pointer tracking, RTL handling, thumb offset and cancellation logic.
+        // This caused jumps, reversed movement in RTL and interrupted drags.
+        // SeekBar already supports tapping the track and continuous dragging.
         card.addView(heading);
         card.addView(bar);
         LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(dp(148), -2);
