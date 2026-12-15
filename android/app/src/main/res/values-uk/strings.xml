@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">Скасувати</string>
     <string name="hotkey_ui_save">Зберегти</string>
     <string name="hotkey_ui_close">Закрити</string>
+    <string name="hotkey_ui_width">Ширина</string>
+    <string name="hotkey_ui_height">Висота</string>
+    <string name="hotkey_ui_opacity">Непрозорість</string>
+    <string name="hotkey_ui_all_buttons"> (усі кнопки)</string>
+    <string name="hotkey_ui_selected_button"> (вибрана кнопка)</string>
 </resources>
