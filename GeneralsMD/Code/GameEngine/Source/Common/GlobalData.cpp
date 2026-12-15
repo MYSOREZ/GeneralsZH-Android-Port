@@ -1444,6 +1444,8 @@ void GlobalData::parseGameDataDefinition( INI* ini )
 
 	// override INI values with user preferences
 	OptionPreferences optionPref;
+	// Android launcher graphics option: ShellMapOn is stored in the player's Options.ini.
+	TheWritableGlobalData->m_shellMapOn = optionPref.getBool("ShellMapOn", TheWritableGlobalData->m_shellMapOn);
 	TheWritableGlobalData->m_useAlternateMouse = optionPref.getAlternateMouseModeEnabled();
 	TheWritableGlobalData->m_useRightMouseScrollWithAlternateMouse = optionPref.getRightMouseScrollWithAlternateMouseEnabled();
 	TheWritableGlobalData->m_clientRetaliationModeEnabled = optionPref.getRetaliationModeEnabled();
