@@ -497,6 +497,98 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         }
     }
 
+    private void pushUndo() {
+        try {
+            JSONArray snapshot = new JSONArray();
+            for (JSONObject key : keys) snapshot.put(new JSONObject(key.toString()));
+            undo.push(snapshot.toString());
+            while (undo.size() > 30) undo.removeLast();
+        } catch (Exception ignored) {}
+    }
+
+    private void undoEdit() {
+        if (undo.isEmpty()) { Toast.makeText(this, "لا توجد تعديلات للتراجع", Toast.LENGTH_SHORT).show(); return; }
+        try {
+            JSONArray snapshot = new JSONArray(undo.pop());
+            keys.clear();
+            for (int i = 0; i < snapshot.length(); i++) keys.add(snapshot.getJSONObject(i));
+            selected = -1; placeKeys(); selectedTitle.setText(getString(R.string.hotkey_editor_select));
+        } catch (Exception ignored) {}
+    }
+
+    private void duplicateSelected() {
+        if (!hasSelection()) return;
+        pushUndo();
+        try {
+            JSONObject copy = new JSONObject(keys.get(selected).toString());
+            copy.put("x", clamp((float) copy.optDouble("x", .5) + .06f, 0, 1));
+            copy.put("y", clamp((float) copy.optDouble("y", .5) + .06f, 0, 1));
+            keys.add(copy); selected = keys.size() - 1; placeKeys(); refreshSelection();
+        } catch (Exception ignored) {}
+    }
+
+    private void chooseType() {
+        if (!hasSelection()) return;
+        String[] types = {"CLICK", "TOGGLE", "GROUP", "MACRO", "PANEL"};
+        new AlertDialog.Builder(this).setTitle("نوع الزر").setItems(types, (d, which) -> {
+            pushUndo();
+            try {
+                JSONObject key = keys.get(selected); key.put("type", types[which]);
+                if (which == 3) { key.put("key", "M"); if (key.optString("macro").isEmpty()) key.put("macro", "Q, W, E"); }
+                else if (which == 4) { key.put("target", Math.max(1, key.optInt("target", 1))); key.put("key", "P" + key.optInt("target", 1)); }
+                else if ("M".equals(key.optString("key")) || key.optString("key").matches("P[1-3]")) key.put("key", "A");
+                placeKeys(); refreshSelection();
+            } catch (Exception ignored) {}
+        }).show();
+    }
+
+    private void editLabel() {
+        if (!hasSelection()) return;
+        EditText input = new EditText(this); input.setSingleLine(true); input.setText(keys.get(selected).optString("label", ""));
+        new AlertDialog.Builder(this).setTitle("اسم الزر").setView(input).setNegativeButton("إلغاء", null)
+                .setPositiveButton("حفظ", (d, w) -> { pushUndo(); try { keys.get(selected).put("label", input.getText().toString().trim()); placeKeys(); } catch (Exception ignored) {} }).show();
+    }
+
+    private void editAdvanced() {
+        if (!hasSelection()) return;
+        JSONObject key = keys.get(selected);
+        if ("MACRO".equals(key.optString("type", "CLICK"))) {
+            EditText input = new EditText(this); input.setText(key.optString("macro", "")); input.setHint("Q, W, CTRL+1, WAIT200, E");
+            new AlertDialog.Builder(this).setTitle("تسلسل الماكرو").setView(input).setNegativeButton("إلغاء", null)
+                    .setPositiveButton("حفظ", (d, w) -> { pushUndo(); try { key.put("macro", input.getText().toString().trim()); } catch (Exception ignored) {} }).show();
+        } else {
+            String[] options = {"ظاهر دائماً", "المجموعة 1", "المجموعة 2", "المجموعة 3"};
+            new AlertDialog.Builder(this).setTitle("مجموعة ظهور الزر").setItems(options, (d, which) -> { pushUndo(); try { key.put("panel", which); } catch (Exception ignored) {} }).show();
+        }
+    }
+
+    private void profilesDialog() {
+        JSONObject profiles;
+        try { profiles = new JSONObject(prefs.getString("profiles", "{}")); } catch (Exception e) { profiles = new JSONObject(); }
+        final JSONObject stored = profiles;
+        String[] names = new String[stored.length() + 1]; names[0] = "＋ ملف شخصي جديد";
+        java.util.Iterator<String> it = stored.keys(); int i = 1; while (it.hasNext()) names[i++] = it.next();
+        new AlertDialog.Builder(this).setTitle("ملفات تخطيط الأزرار").setItems(names, (d, which) -> {
+            if (which == 0) {
+                EditText input = new EditText(this); input.setHint("اسم الملف");
+                new AlertDialog.Builder(this).setTitle("ملف جديد").setView(input).setNegativeButton("إلغاء", null)
+                        .setPositiveButton("إنشاء", (x, y) -> { String name = input.getText().toString().trim(); if (name.isEmpty()) return; activeProfile = name; saveProfile(); }).show();
+            } else {
+                try {
+                    stored.put(activeProfile, serializeKeys());
+                    JSONArray array = new JSONObject(stored.getString(names[which])).getJSONArray("keys");
+                    keys.clear(); for (int n = 0; n < array.length(); n++) keys.add(array.getJSONObject(n));
+                    activeProfile = names[which]; selected = -1; placeKeys();
+                    prefs.edit().putString("profiles", stored.toString()).putString("active", activeProfile).apply();
+                } catch (Exception ignored) {}
+            }
+        }).show();
+    }
+
+    private String serializeKeys() throws JSONException {
+        JSONArray array = new JSONArray(); for (JSONObject key : keys) array.put(key);
+        return new JSONObject().put("keys", array).toString();
+    }
     private void addKey() {
         EditText input = new EditText(this);
         input.setSingleLine(true);
