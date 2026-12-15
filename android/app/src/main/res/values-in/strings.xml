@@ -647,4 +647,43 @@
     <string name="hotkey_ui_enabled">Aktif</string>
     <string name="hotkey_ui_disabled">Nonaktif</string>
     <string name="hotkey_ui_default_profile">Bawaan</string>
+    <string-array name="hotkey_type_hints">
+        <item>Tetap ditekan selama jari Anda menyentuh tombol</item>
+        <item>Satu ketukan mengunci; ketukan berikutnya melepas</item>
+        <item>Ketuk untuk memanggil grup; tekan lama untuk menyimpannya (CTRL + tombol)</item>
+        <item>Mengirim tombol secara berurutan. WAIT300 = tunggu 300 ms</item>
+        <item>Ketuk untuk menampilkan atau menyembunyikan tombol panel yang dipilih</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Tekan</item>
+        <item>Alihkan</item>
+        <item>Grup</item>
+        <item>Makro</item>
+        <item>Panel</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Selalu</item>
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (sangat cepat)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (lambat)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Klasik</item>
+        <item>Gelap</item>
+        <item>Kaca</item>
+        <item>Militer</item>
+        <item>Neon</item>
+    </string-array>
 </resources>
