@@ -62,9 +62,18 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             String active = prefs.getString("active", DEFAULT_PROFILE);
             String json = profiles.optString(active, "");
             if (json.isEmpty()) json = prefs.getString("layout", "");
-            if (json.isEmpty()) return false;
-            JSONArray array = new JSONObject(json).getJSONArray("keys");
             keys.clear();
+            if (json.isEmpty()) {
+                // Match HotkeyOverlay.reset() so the launcher can edit a fresh install
+                // before the game has ever been opened.
+                String[] defaults = {"E", "Q", "W", "R", "A", "S", "D", "F", "SPACE", "ESC"};
+                for (int i = 0; i < defaults.length; i++) {
+                    keys.add(new JSONObject().put("key", defaults[i])
+                            .put("x", 0.12 + i * 0.084).put("y", 0.68));
+                }
+                return true;
+            }
+            JSONArray array = new JSONObject(json).getJSONArray("keys");
             for (int i = 0; i < array.length(); i++) keys.add(new JSONObject(array.getJSONObject(i).toString()));
             return !keys.isEmpty();
         } catch (Exception e) { return false; }
