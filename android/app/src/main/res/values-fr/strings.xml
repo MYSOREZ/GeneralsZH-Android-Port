@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">Opacité</string>
     <string name="hotkey_ui_all_buttons"> (tous les boutons)</string>
     <string name="hotkey_ui_selected_button"> (bouton sélectionné)</string>
+    <string name="hotkey_ui_profile_label">Profil : %1$s</string>
+    <string name="hotkey_ui_selected_hint">Sélectionné : %1$s — faites glisser pour déplacer et utilisez la poignée en bas à droite pour redimensionner</string>
+    <string name="hotkey_ui_select_hint">Touchez un bouton pour le sélectionner · faites glisser la poignée en bas à droite pour le redimensionner</string>
 </resources>
