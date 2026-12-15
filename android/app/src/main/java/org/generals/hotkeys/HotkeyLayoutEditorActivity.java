@@ -378,6 +378,11 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 if (Math.abs(dx) + Math.abs(dy) > touchSlop) {
                     float x = clamp(start[2] + dx, 0, Math.max(0, stageWidth - item.getWidth()));
                     float y = clamp(start[3] + dy, 0, Math.max(0, stageHeight - item.getHeight()));
+                    if (prefs.getBoolean("snap", false)) {
+                        float grid = dp(24);
+                        x = clamp(Math.round((stageLeft + x + item.getWidth() / 2f) / grid) * grid - stageLeft - item.getWidth() / 2f, 0, Math.max(0, stageWidth - item.getWidth()));
+                        y = clamp(Math.round((stageTop + y + item.getHeight() / 2f) / grid) * grid - stageTop - item.getHeight() / 2f, 0, Math.max(0, stageHeight - item.getHeight()));
+                    }
                     item.setX(x);
                     item.setY(y);
                     try {
@@ -388,7 +393,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 return true;
             }
             case MotionEvent.ACTION_UP:
-                item.performHapticFeedback(android.view.HapticFeedbackConstants.TEXT_HANDLE_MOVE);
+                if (prefs.getBoolean("haptic", true)) item.performHapticFeedback(android.view.HapticFeedbackConstants.TEXT_HANDLE_MOVE);
                 return true;
             case MotionEvent.ACTION_CANCEL:
                 return true;
