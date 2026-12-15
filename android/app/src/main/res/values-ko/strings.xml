@@ -718,4 +718,6 @@
         <item>밀리터리</item>
         <item>네온</item>
     </string-array>
+    <string name="setup_disable_shell_map">메뉴 애니메이션 배경 끄기</string>
+    <string name="setup_disable_shell_map_desc">움직이는 3D 맵 대신 정적인 메뉴 배경을 사용해 GPU 부하를 줄입니다.</string>
 </resources>
