@@ -664,7 +664,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                         }).show();
             } else {
                 try {
-                    stored.put(activeProfile, serializeKeys());
+                    String layout = serializeKeys();
+                    stored.put(activeProfile, layout);
                     JSONArray array = new JSONObject(stored.getString(names[which])).getJSONArray("keys");
                     keys.clear(); for (int n = 0; n < array.length(); n++) keys.add(array.getJSONObject(n));
                     activeProfile = names[which]; selected = -1; placeKeys();
@@ -754,7 +755,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
             profiles.put(activeProfile, layout);
             prefs.edit().putString("profiles", profiles.toString())
-                    .putString("active", activeProfile).apply();
+                    .putString("active", activeProfile).putString("layout", layout).apply();
             Toast.makeText(this, getString(R.string.hotkey_editor_saved), Toast.LENGTH_LONG).show();
             finish();
         } catch (Exception e) {
