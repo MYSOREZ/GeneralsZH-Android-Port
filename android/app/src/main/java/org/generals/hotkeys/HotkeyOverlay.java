@@ -1199,28 +1199,57 @@ public class HotkeyOverlay {
         float alpha = t.isEmpty() ? 0.78f : t.get(0).alpha;
         String who = selected == null ? activity.getString(R.string.hotkey_ui_all_buttons) : activity.getString(R.string.hotkey_ui_selected_button);
 
+        // Compact floating adjustment dock: one slim horizontal strip instead of
+        // three permanently stacked controls covering the lower part of the game.
         LinearLayout panel = new LinearLayout(activity);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setBackground(box(PANEL_BG, dp(18), LINE));
-        panel.setPadding(dp(8), dp(8), dp(8), dp(6));
+        panel.setBackground(box(0xF0182029, dp(16), 0x883B4A58));
+        panel.setPadding(dp(8), dp(5), dp(8), dp(5));
 
-        LinearLayout dimensions = new LinearLayout(activity);
-        slider(dimensions, activity.getString(R.string.hotkey_ui_width) + who, Math.round(width * 100) - 45, 235, 45, p -> {
+        LinearLayout heading = new LinearLayout(activity);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        TextView caption = new TextView(activity);
+        caption.setText(selected == null
+                ? activity.getString(R.string.hotkey_ui_all_buttons)
+                : activity.getString(R.string.hotkey_ui_selected_button));
+        caption.setTextColor(TXT);
+        caption.setTextSize(10);
+        caption.setTypeface(null, Typeface.BOLD);
+        heading.addView(caption, new LinearLayout.LayoutParams(0, dp(20), 1f));
+        TextView collapse = new TextView(activity);
+        collapse.setText("⌄");
+        collapse.setTextColor(0xFFE8F7F3);
+        collapse.setTextSize(18);
+        collapse.setGravity(Gravity.CENTER);
+        collapse.setBackground(box(0x332FBF9F, dp(9), 0));
+        heading.addView(collapse, new LinearLayout.LayoutParams(dp(32), dp(25)));
+        panel.addView(heading);
+
+        HorizontalScrollView scroll = new HorizontalScrollView(activity);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout controls = new LinearLayout(activity);
+        controls.setOrientation(LinearLayout.HORIZONTAL);
+        slider(controls, activity.getString(R.string.hotkey_ui_width), Math.round(width * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.widthScale = (p + 45) / 100f;
         });
-        slider(dimensions, activity.getString(R.string.hotkey_ui_height) + who, Math.round(height * 100) - 45, 235, 45, p -> {
+        slider(controls, activity.getString(R.string.hotkey_ui_height), Math.round(height * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.heightScale = (p + 45) / 100f;
         });
-        panel.addView(dimensions, new LinearLayout.LayoutParams(-1, -2));
-
-        LinearLayout opacity = new LinearLayout(activity);
-        slider(opacity, activity.getString(R.string.hotkey_ui_opacity) + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
+        slider(controls, activity.getString(R.string.hotkey_ui_opacity), Math.round(alpha * 100) - 20, 80, 20, p -> {
             for (Key k : targets()) k.alpha = (p + 20) / 100f;
         });
-        panel.addView(opacity, new LinearLayout.LayoutParams(-1, -2));
+        scroll.addView(controls, new HorizontalScrollView.LayoutParams(-2, -2));
+        panel.addView(scroll);
+        scroll.setVisibility(View.GONE);
+        collapse.setText("⌃");
+        heading.setOnClickListener(v -> {
+            boolean expand = scroll.getVisibility() != View.VISIBLE;
+            scroll.setVisibility(expand ? View.VISIBLE : View.GONE);
+            collapse.setText(expand ? "⌄" : "⌃");
+        });
 
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
-        lp.setMargins(dp(8), 0, dp(8), dp(6));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.setMargins(dp(8), 0, dp(8), dp(8));
         add(panel, lp);
     }
 
@@ -1298,7 +1327,7 @@ public class HotkeyOverlay {
         });
         card.addView(heading);
         card.addView(bar);
-        LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(0, -2, 1);
+        LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(dp(148), -2);
         sliderLp.setMargins(dp(3), dp(2), dp(3), dp(2));
         row.addView(card, sliderLp);
     }
