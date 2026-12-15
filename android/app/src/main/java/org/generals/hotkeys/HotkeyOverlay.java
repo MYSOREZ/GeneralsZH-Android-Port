@@ -685,7 +685,7 @@ public class HotkeyOverlay {
     private void activate(String name) {
         if (!profiles.containsKey(name)) return;
         // Switching profiles while editing must not silently discard the current layout.
-        if (editing) {
+        if (editing && !name.equals(active)) {
             profiles.put(active, save());
             saveProfiles();
         }
