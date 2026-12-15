@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">Otkazati</string>
     <string name="hotkey_ui_save">Sohraniti</string>
     <string name="hotkey_ui_close">Zavreti</string>
+    <string name="hotkey_ui_width">Širina</string>
+    <string name="hotkey_ui_height">Vysina</string>
+    <string name="hotkey_ui_opacity">Neprozračnost</string>
+    <string name="hotkey_ui_all_buttons"> (vse knopke)</string>
+    <string name="hotkey_ui_selected_button"> (izbrana knopka)</string>
 </resources>
