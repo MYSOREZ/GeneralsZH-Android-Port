@@ -16,6 +16,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.generalsx.zerohour.R;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
