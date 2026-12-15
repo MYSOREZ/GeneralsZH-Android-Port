@@ -612,4 +612,7 @@
     <string name="hotkey_ui_opacity">Opacity</string>
     <string name="hotkey_ui_all_buttons"> (all buttons)</string>
     <string name="hotkey_ui_selected_button"> (selected button)</string>
+    <string name="hotkey_ui_profile_label">Profile: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Selected: %1$s — drag to move; use the lower-right handle to resize</string>
+    <string name="hotkey_ui_select_hint">Tap a button to select it · drag the lower-right handle to resize</string>
 </resources>
