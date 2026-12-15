@@ -139,33 +139,11 @@ public class HotkeyOverlay {
         return l.toArray(new String[0]);
     }
 
-    private static final String[] TYPE_NAMES = {
-            "زر عادي (Click)", "زر بيفضل متداس (Toggle)", "مجموعة تحكم (Group)",
-            "ماكرو (سلسلة أزرار)", "زر لوحة (إظهار/إخفاء أزرار)"};
-    private static final String[] TYPE_HINTS = {
-            "يبقى مضغوطاً ما دام إصبعك عليه",
-            "ضغطة تثبّته مضغوطاً، وضغطة ثانية تفلته",
-            "ضغطة = اختيار المجموعة، وضغطة مطولة = حفظها (CTRL + المفتاح)",
-            "يرسل المفاتيح بالترتيب. WAIT300 = انتظار 300 ms",
-            "ضغطة تُظهر أو تُخفي الأزرار التابعة للوحة المختارة"};
-    private static final String[] SHAPE_NAMES = {"دائرة", "مربع", "مستطيل", "سداسي", "مربع ناعم", "معيّن",
-            "ثماني", "كبسولة", "درع", "تكتيكي"};
-    private static final String[] COLOR_NAMES = {
-            "افتراضي (حسب الثيم)", "أزرق", "أحمر", "أخضر", "ذهبي", "بنفسجي", "برتقالي", "وردي"};
     private static final int[] COLOR_VALUES = {
             0, 0xFF4FC3F7, 0xFFEF5350, 0xFF66BB6A, 0xFFFFCA28, 0xFFAB47BC, 0xFFFFA726, 0xFFF06292};
     private static final String[] ICON_SYMBOLS = {
             "", "⚔", "🛡", "🏠", "🔧", "💣", "✈", "🚩", "🎯", "✚", "⚡", "★", "▶", "⏹", "🔁", "👁", "⛏", "🚁"};
-    private static final String[] ICON_NAMES = {
-            "بدون أيقونة", "⚔  هجوم", "🛡  دفاع", "🏠  بناء", "🔧  إصلاح", "💣  قصف", "✈  طيران",
-            "🚩  نقطة تجمع", "🎯  هدف", "✚  علاج", "⚡  طاقة", "★  مميز", "▶  تشغيل", "⏹  إيقاف",
-            "🔁  تكرار", "👁  مراقبة", "⛏  تعدين", "🚁  مروحية"};
-    private static final String[] PANEL_NAMES = {"دائماً ظاهر", "لوحة 1", "لوحة 2", "لوحة 3"};
-    private static final String[] TARGET_NAMES = {"لوحة 1", "لوحة 2", "لوحة 3"};
-    private static final String[] DELAY_NAMES = {"30 ms (سريع جداً)", "60 ms", "100 ms", "200 ms", "400 ms (بطيء)"};
     private static final int[] DELAYS = {30, 60, 100, 200, 400};
-    private static final String[] TYPE_SHORT = {"عادي", "تثبيت", "مجموعة", "ماكرو", "لوحة"};
-    private static final String[] PANEL_SHORT = {"دائماً", "لوحة 1", "لوحة 2", "لوحة 3"};
     private static final String[] DELAY_SHORT = {"30", "60", "100", "200", "400"};
 
     private static class Theme {
@@ -175,7 +153,6 @@ public class HotkeyOverlay {
         }
     }
 
-    private static final String[] THEME_NAMES = {"كلاسيكي", "داكن", "شفاف (Glass)", "عسكري", "نيون"};
     private static final Theme[] THEMES = {
             new Theme(0xCC17222A, 0xFF2C4A55, 0xFF6FB3BD, 0xFFFFFFFF),
             new Theme(0xDD0B0B0D, 0xFF2A2A30, 0xFF555B63, 0xFFEDEDED),
@@ -1683,7 +1660,7 @@ public class HotkeyOverlay {
         l.setPadding(dp(6), dp(6), dp(6), dp(4));
         l.addView(new ThemeSwatch(activity, density, THEMES[i]), new LinearLayout.LayoutParams(-1, 0, 1));
         TextView t = new TextView(activity);
-        t.setText(THEME_NAMES[i]);
+        t.setText(activity.getResources().getStringArray(R.array.hotkey_theme_names)[i]);
         t.setTextSize(11);
         t.setSingleLine();
         t.setTextColor(TXT);
@@ -2193,8 +2170,9 @@ public class HotkeyOverlay {
         if (fGroups || w.type == Type.GROUP) avail.add(Type.GROUP);
         if (fMacro || w.type == Type.MACRO) avail.add(Type.MACRO);
         if (fPanels || w.type == Type.PANEL) avail.add(Type.PANEL);
+        String[] typeLabels = activity.getResources().getStringArray(R.array.hotkey_type_short);
         String[] typeNames = new String[avail.size()];
-        for (int i = 0; i < typeNames.length; i++) typeNames[i] = TYPE_SHORT[avail.get(i).ordinal()];
+        for (int i = 0; i < typeNames.length; i++) typeNames[i] = typeLabels[avail.get(i).ordinal()];
 
         // split an existing name such as CTRL+SHIFT+Q into modifiers + main key
         final boolean[] mods = new boolean[MODIFIERS.length];
@@ -2233,8 +2211,8 @@ public class HotkeyOverlay {
         final PickRow colorRow = new PickRow(COLOR_VALUES.length, colorIdx, 46, 46, this::colorCell, cb);
         final PickRow iconRow = new PickRow(ICON_SYMBOLS.length, Math.max(0, indexOf(ICON_SYMBOLS, w.icon)), 46, 46,
                 this::iconCell, cb);
-        final Segmented panelSeg = new Segmented(PANEL_SHORT, w.panel, cb);
-        final Segmented targetSeg = new Segmented(TARGET_NAMES, w.target - 1, cb);
+        final Segmented panelSeg = new Segmented(activity.getResources().getStringArray(R.array.hotkey_panel_short), w.panel, cb);
+        final Segmented targetSeg = new Segmented(activity.getResources().getStringArray(R.array.hotkey_target_names), w.target - 1, cb);
         final Segmented delaySeg = new Segmented(DELAY_SHORT, delayIdx, cb);
 
         final EditText macroEdit = editField(w.macro, "Q, W, CTRL+1, WAIT200, E");
@@ -2300,7 +2278,7 @@ public class HotkeyOverlay {
         form.addView(macroBox, topGap(12));
         form.addView(delayBox, topGap(12));
         form.addView(targetBox, topGap(12));
-        form.addView(sectionTitle("المظهر"));
+        form.addView(sectionTitle(activity.getString(R.string.hotkey_ui_appearance)));
         form.addView(block(activity.getString(R.string.hotkey_ui_shape), shapeRow.view));
         form.addView(block(activity.getString(R.string.hotkey_ui_color), colorRow.view), topGap(10));
         form.addView(block(activity.getString(R.string.hotkey_ui_icon), iconRow.view), topGap(10));
@@ -2315,7 +2293,7 @@ public class HotkeyOverlay {
             macroBox.setVisibility(t == Type.MACRO ? View.VISIBLE : View.GONE);
             delayBox.setVisibility(t == Type.MACRO ? View.VISIBLE : View.GONE);
             targetBox.setVisibility(t == Type.PANEL ? View.VISIBLE : View.GONE);
-            hint.setText(TYPE_HINTS[t.ordinal()]);
+            hint.setText(activity.getResources().getStringArray(R.array.hotkey_type_hints)[t.ordinal()]);
 
             pk.type = t;
             pk.name = keyType ? compose(mods, keyItems.get(keyDd.index))
