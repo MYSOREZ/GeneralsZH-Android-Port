@@ -719,4 +719,6 @@
         <item>Militar</item>
         <item>Neón</item>
     </string-array>
+    <string name="setup_disable_shell_map">Desactivar el fondo animado del menú</string>
+    <string name="setup_disable_shell_map_desc">Usar un fondo estático en lugar del mapa 3D animado para reducir la carga de la GPU.</string>
 </resources>
