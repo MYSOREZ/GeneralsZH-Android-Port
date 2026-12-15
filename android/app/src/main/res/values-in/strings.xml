@@ -573,4 +573,7 @@
     <string name="hotkey_ui_opacity">Opasitas</string>
     <string name="hotkey_ui_all_buttons"> (semua tombol)</string>
     <string name="hotkey_ui_selected_button"> (tombol terpilih)</string>
+    <string name="hotkey_ui_profile_label">Profil: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Dipilih: %1$s — seret untuk memindahkan, gunakan pegangan kanan bawah untuk mengubah ukuran</string>
+    <string name="hotkey_ui_select_hint">Ketuk tombol untuk memilih · seret pegangan kanan bawah untuk mengubah ukuran</string>
 </resources>
