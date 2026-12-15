@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">불투명도</string>
     <string name="hotkey_ui_all_buttons"> (모든 버튼)</string>
     <string name="hotkey_ui_selected_button"> (선택한 버튼)</string>
+    <string name="hotkey_ui_profile_label">프로필: %1$s</string>
+    <string name="hotkey_ui_selected_hint">선택됨: %1$s — 드래그하여 이동하고 오른쪽 아래 핸들로 크기를 조절하세요</string>
+    <string name="hotkey_ui_select_hint">버튼을 눌러 선택 · 오른쪽 아래 핸들을 드래그하여 크기 조절</string>
 </resources>
