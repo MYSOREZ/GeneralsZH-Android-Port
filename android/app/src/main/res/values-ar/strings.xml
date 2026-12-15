@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">إلغاء</string>
     <string name="hotkey_ui_save">حفظ</string>
     <string name="hotkey_ui_close">إغلاق</string>
+    <string name="hotkey_ui_width">العرض</string>
+    <string name="hotkey_ui_height">الارتفاع</string>
+    <string name="hotkey_ui_opacity">الشفافية</string>
+    <string name="hotkey_ui_all_buttons"> (كل الأزرار)</string>
+    <string name="hotkey_ui_selected_button"> (الزر المحدد)</string>
 </resources>
