@@ -606,4 +606,7 @@
     <string name="hotkey_ui_opacity">Deckkraft</string>
     <string name="hotkey_ui_all_buttons"> (alle Schaltflächen)</string>
     <string name="hotkey_ui_selected_button"> (ausgewählte Schaltfläche)</string>
+    <string name="hotkey_ui_profile_label">Profil: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Ausgewählt: %1$s — ziehen zum Verschieben, Griff unten rechts zum Ändern der Größe</string>
+    <string name="hotkey_ui_select_hint">Tippe auf eine Schaltfläche · ziehe den Griff unten rechts zum Ändern der Größe</string>
 </resources>
