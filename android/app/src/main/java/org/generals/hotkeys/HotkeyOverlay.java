@@ -2545,14 +2545,20 @@ public class HotkeyOverlay {
         try {
             JSONObject root = new JSONObject(text);
             JSONArray list = root.getJSONArray("keys");
+            // Keep the runtime parser aligned with the launcher's import limits.
+            if (list.length() == 0 || list.length() > 100) return false;
             // Layouts saved by the old version had one global size / opacity.
             float defSize = (float) root.optDouble("scale", 1.0);
             float defAlpha = (float) root.optDouble("opacity", 0.78);
             List<Key> read = new ArrayList<>();
             for (int i = 0; i < list.length(); i++) {
                 JSONObject o = list.getJSONObject(i);
-                Key k = new Key(o.getString("key"),
-                        clamp((float) o.getDouble("x")), clamp((float) o.getDouble("y")));
+                String name = o.getString("key").trim().toUpperCase(Locale.ROOT);
+                float x = (float) o.getDouble("x");
+                float y = (float) o.getDouble("y");
+                if (name.isEmpty() || !Float.isFinite(x) || !Float.isFinite(y)
+                        || x < 0f || x > 1f || y < 0f || y > 1f) return false;
+                Key k = new Key(name, x, y);
                 k.size = clamp((float) o.optDouble("size", defSize), 0.5f, 2f);
                 k.widthScale = clamp((float) o.optDouble("widthScale", 1.0), 0.45f, 2.8f);
                 k.heightScale = clamp((float) o.optDouble("heightScale", 1.0), 0.45f, 2.8f);
