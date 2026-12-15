@@ -760,36 +760,156 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
     private void profilesDialog() {
         JSONObject profiles;
-        try { profiles = new JSONObject(prefs.getString("profiles", "{}")); } catch (Exception e) { profiles = new JSONObject(); }
-        final JSONObject stored = profiles;
-        String[] names = new String[stored.length() + 1]; names[0] = "＋ ملف شخصي جديد";
-        java.util.Iterator<String> it = stored.keys(); int i = 1; while (it.hasNext()) names[i++] = it.next();
-        new AlertDialog.Builder(this).setTitle("ملفات تخطيط الأزرار").setItems(names, (d, which) -> {
-            if (which == 0) {
-                EditText input = new EditText(this); input.setHint("اسم الملف");
-                new AlertDialog.Builder(this).setTitle("ملف جديد").setView(input).setNegativeButton("إلغاء", null)
-                        .setPositiveButton("إنشاء", (x, y) -> {
-                            String name = input.getText().toString().trim();
-                            if (name.isEmpty()) return;
-                            try {
-                                JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
-                                all.put(name, serializeKeys());
-                                activeProfile = name;
-                                prefs.edit().putString("profiles", all.toString()).putString("active", name).apply();
-                                selectedTitle.setText(getString(R.string.hotkey_editor_select));
-                            } catch (Exception ignored) {}
-                        }).show();
-            } else {
-                try {
-                    String layout = serializeKeys();
-                    stored.put(activeProfile, layout);
-                    JSONArray array = new JSONObject(stored.getString(names[which])).getJSONArray("keys");
-                    keys.clear(); for (int n = 0; n < array.length(); n++) keys.add(array.getJSONObject(n));
-                    activeProfile = names[which]; selected = -1; placeKeys();
-                    prefs.edit().putString("profiles", stored.toString()).putString("active", activeProfile).putString("layout", layout).apply();
-                } catch (Exception ignored) {}
-            }
+        try { profiles = new JSONObject(prefs.getString("profiles", "{}")); }
+        catch (Exception e) { profiles = new JSONObject(); }
+        String[] names = new String[profiles.length() + 1];
+        names[0] = "＋ ملف شخصي جديد";
+        java.util.Iterator<String> iterator = profiles.keys();
+        int index = 1;
+        while (iterator.hasNext()) names[index++] = iterator.next();
+        new AlertDialog.Builder(this).setTitle("ملفات تخطيط الأزرار")
+                .setItems(names, (dialog, which) -> {
+                    if (which == 0) createProfile();
+                    else profileActions(names[which]);
+                }).setNegativeButton("إغلاق", null).show();
+    }
+
+    private void createProfile() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("اسم الملف");
+        new AlertDialog.Builder(this).setTitle("إنشاء ملف تخطيط")
+                .setView(input).setNegativeButton("إلغاء", null)
+                .setPositiveButton("إنشاء", (d, w) -> {
+                    String name = input.getText().toString().trim();
+                    if (name.isEmpty()) return;
+                    try {
+                        JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+                        String base = name;
+                        int suffix = 2;
+                        while (all.has(name)) name = base + " " + suffix++;
+                        String current = serializeKeys();
+                        all.put(activeProfile, current);
+                        all.put(name, current);
+                        activeProfile = name;
+                        prefs.edit().putString("profiles", all.toString())
+                                .putString("active", name).putString("layout", current).apply();
+                        selectedTitle.setText("الملف: " + name);
+                        Toast.makeText(this, "تم إنشاء الملف", Toast.LENGTH_SHORT).show();
+                    } catch (Exception ignored) {}
+                }).show();
+    }
+
+    private void profileActions(String name) {
+        String[] actions = {"تفعيل الملف", "إعادة تسمية", "نسخ الملف", "حذف الملف"};
+        new AlertDialog.Builder(this).setTitle(name).setItems(actions, (d, which) -> {
+            if (which == 0) switchProfile(name);
+            else if (which == 1) renameProfile(name);
+            else if (which == 2) duplicateProfile(name);
+            else deleteProfile(name);
         }).show();
+    }
+
+    private void persistCurrentProfile(JSONObject all) throws Exception {
+        String current = serializeKeys();
+        all.put(activeProfile, current);
+        prefs.edit().putString("profiles", all.toString())
+                .putString("active", activeProfile).putString("layout", current).apply();
+    }
+
+    private void switchProfile(String name) {
+        try {
+            JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+            persistCurrentProfile(all);
+            String target = all.optString(name, "");
+            JSONArray array = new JSONObject(target).getJSONArray("keys");
+            List<JSONObject> loaded = new ArrayList<>();
+            for (int i = 0; i < array.length(); i++)
+                loaded.add(new JSONObject(array.getJSONObject(i).toString()));
+            keys.clear();
+            keys.addAll(loaded);
+            activeProfile = name;
+            prefs.edit().putString("profiles", all.toString()).putString("active", name)
+                    .putString("layout", target).apply();
+            selected = -1;
+            undo.clear();
+            placeKeys();
+            selectedTitle.setText("الملف: " + name);
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر فتح الملف", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void renameProfile(String oldName) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(oldName);
+        new AlertDialog.Builder(this).setTitle("إعادة تسمية الملف").setView(input)
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    String newName = input.getText().toString().trim();
+                    if (newName.isEmpty() || newName.equals(oldName)) return;
+                    try {
+                        JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+                        if (all.has(newName)) {
+                            Toast.makeText(this, "يوجد ملف بهذا الاسم", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        if (oldName.equals(activeProfile)) all.put(oldName, serializeKeys());
+                        Object data = all.get(oldName);
+                        all.remove(oldName);
+                        all.put(newName, data);
+                        if (oldName.equals(activeProfile)) activeProfile = newName;
+                        prefs.edit().putString("profiles", all.toString())
+                                .putString("active", activeProfile).apply();
+                        selectedTitle.setText("الملف: " + activeProfile);
+                    } catch (Exception ignored) {}
+                }).show();
+    }
+
+    private void duplicateProfile(String sourceName) {
+        try {
+            JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+            if (sourceName.equals(activeProfile)) all.put(sourceName, serializeKeys());
+            String newName = sourceName + " - نسخة";
+            int suffix = 2;
+            while (all.has(newName)) newName = sourceName + " - نسخة " + suffix++;
+            all.put(newName, all.get(sourceName));
+            prefs.edit().putString("profiles", all.toString()).apply();
+            Toast.makeText(this, "تم نسخ الملف: " + newName, Toast.LENGTH_SHORT).show();
+        } catch (Exception ignored) {}
+    }
+
+    private void deleteProfile(String name) {
+        new AlertDialog.Builder(this).setTitle("حذف الملف")
+                .setMessage("هل تريد حذف ملف " + name + "؟")
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("حذف", (d, w) -> {
+                    try {
+                        JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+                        if (all.length() <= 1) {
+                            Toast.makeText(this, "لا يمكن حذف آخر ملف", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        all.remove(name);
+                        if (name.equals(activeProfile)) {
+                            String next = all.keys().next();
+                            activeProfile = next;
+                            JSONObject layout = new JSONObject(all.getString(next));
+                            JSONArray array = layout.getJSONArray("keys");
+                            keys.clear();
+                            for (int i = 0; i < array.length(); i++)
+                                keys.add(new JSONObject(array.getJSONObject(i).toString()));
+                            prefs.edit().putString("layout", all.getString(next))
+                                    .putString("active", next).apply();
+                            selected = -1;
+                            placeKeys();
+                            selectedTitle.setText("الملف: " + next);
+                        }
+                        prefs.edit().putString("profiles", all.toString())
+                                .putString("active", activeProfile).apply();
+                    } catch (Exception ignored) {}
+                }).show();
     }
 
     private String serializeKeys() throws JSONException {
