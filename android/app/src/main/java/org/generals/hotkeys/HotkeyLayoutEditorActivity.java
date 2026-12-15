@@ -50,6 +50,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ThemeHelper.apply(this);
         super.onCreate(state);
         ThemeHelper.applyBars(this);
+        setTitle(R.string.hotkey_editor_title);
         density = getResources().getDisplayMetrics().density;
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         accent = themeColor(com.google.android.material.R.attr.colorPrimary, Color.rgb(105, 95, 210));
