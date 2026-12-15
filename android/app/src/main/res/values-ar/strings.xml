@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">الشفافية</string>
     <string name="hotkey_ui_all_buttons"> (كل الأزرار)</string>
     <string name="hotkey_ui_selected_button"> (الزر المحدد)</string>
+    <string name="hotkey_ui_profile_label">الملف: %1$s</string>
+    <string name="hotkey_ui_selected_hint">المحدد: %1$s — اسحب للتحريك واستخدم المقبض أسفل اليمين لتغيير الحجم</string>
+    <string name="hotkey_ui_select_hint">المس زراً لتحديده · اسحب المقبض أسفل اليمين لتغيير حجمه</string>
 </resources>
