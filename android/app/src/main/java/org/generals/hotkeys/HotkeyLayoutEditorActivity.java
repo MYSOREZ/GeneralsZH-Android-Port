@@ -27,6 +27,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.List;
 
 /** Launcher editor for the exact profile JSON consumed by HotkeyOverlay. */
@@ -34,6 +35,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private static final String PREFS = "hotkeys";
     private static final String DEFAULT_PROFILE = "الافتراضي";
     private final List<JSONObject> keys = new ArrayList<>();
+    private final ArrayDeque<String> undo = new ArrayDeque<>();
     private SharedPreferences prefs;
     private FrameLayout stage;
     private LinearLayout controls;
@@ -168,6 +170,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         tools.addView(action("الشكل", false), spacedTool());
         tools.addView(action("اللون", false), spacedTool());
         tools.addView(action("الأيقونة", false), spacedTool());
+        tools.addView(action("النوع", false), spacedTool());
+        tools.addView(action("الاسم", false), spacedTool());
+        tools.addView(action("إعدادات", false), spacedTool());
+        tools.addView(action("تكرار", false), spacedTool());
+        tools.addView(action("تراجع", false), spacedTool());
+        tools.addView(action("الملفات", false), spacedTool());
         toolsScroll.addView(tools);
         controls.addView(toolsScroll);
         ((TextView) tools.getChildAt(0)).setOnClickListener(v -> addKey());
@@ -175,6 +183,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(2)).setOnClickListener(v -> chooseShape());
         ((TextView) tools.getChildAt(3)).setOnClickListener(v -> chooseColor());
         ((TextView) tools.getChildAt(4)).setOnClickListener(v -> editIcon());
+        ((TextView) tools.getChildAt(5)).setOnClickListener(v -> chooseType());
+        ((TextView) tools.getChildAt(6)).setOnClickListener(v -> editLabel());
+        ((TextView) tools.getChildAt(7)).setOnClickListener(v -> editAdvanced());
+        ((TextView) tools.getChildAt(8)).setOnClickListener(v -> duplicateSelected());
+        ((TextView) tools.getChildAt(9)).setOnClickListener(v -> undoEdit());
+        ((TextView) tools.getChildAt(10)).setOnClickListener(v -> profilesDialog());
 
         HorizontalScrollView sliderScroll = new HorizontalScrollView(this);
         sliderScroll.setHorizontalScrollBarEnabled(false);
