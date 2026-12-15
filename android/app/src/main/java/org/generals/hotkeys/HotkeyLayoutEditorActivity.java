@@ -51,6 +51,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private final ArrayDeque<String> undo = new ArrayDeque<>();
     private SharedPreferences prefs;
     private FrameLayout stage;
+    private View referenceBackdrop;
     private LinearLayout controls;
     private TextView selectedTitle;
     private int selected = -1;
@@ -150,8 +151,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         // 2460x1080 screenshot's proportions and anchor regions.
         stage = new FrameLayout(this);
         stage.setClipChildren(false);
-        stage.addView(new GameReferenceBackdrop(this),
-                new FrameLayout.LayoutParams(-1, -1));
+        referenceBackdrop = new GameReferenceBackdrop(this);
+        stage.addView(referenceBackdrop, new FrameLayout.LayoutParams(-1, -1));
         root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
 
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
@@ -406,7 +407,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
     private void placeKeys() {
         if (stage == null || stageWidth <= 0 || stageHeight <= 0) return;
-        stage.removeAllViews();
+        for (int child = stage.getChildCount() - 1; child >= 0; child--) {
+            if (stage.getChildAt(child) != referenceBackdrop) stage.removeViewAt(child);
+        }
         for (int i = 0; i < keys.size(); i++) {
             final int index = i;
             JSONObject key = keys.get(i);
