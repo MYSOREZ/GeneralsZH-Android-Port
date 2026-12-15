@@ -1,8 +1,8 @@
 package org.generals.hotkeys;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
@@ -17,19 +18,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.generalsx.zerohour.R;
+import com.generalsx.zerohour.ThemeHelper;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
-/**
- * Launcher-side editor for the exact profile JSON consumed by HotkeyOverlay.
- * It deliberately edits the existing "hotkeys" preferences instead of keeping
- * a second layout store, so the next game launch sees the same layout.
- */
+/** Launcher editor for the exact profile JSON consumed by HotkeyOverlay. */
 public final class HotkeyLayoutEditorActivity extends Activity {
     private static final String PREFS = "hotkeys";
     private static final String DEFAULT_PROFILE = "الافتراضي";
@@ -41,10 +38,20 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private int selected = -1;
     private float density;
     private int stageWidth, stageHeight;
+    private int accent, surface, surfaceHigh, outline, foreground, muted;
+    private int touchSlop;
 
     @Override public void onCreate(Bundle state) {
+        ThemeHelper.apply(this);
         super.onCreate(state);
         density = getResources().getDisplayMetrics().density;
+        touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
+        accent = themeColor(com.google.android.material.R.attr.colorPrimary, Color.rgb(105, 95, 210));
+        surface = themeColor(com.google.android.material.R.attr.colorSurface, Color.rgb(25, 30, 39));
+        surfaceHigh = themeColor(com.google.android.material.R.attr.colorSurfaceContainer, blend(surface, accent, .10f));
+        outline = themeColor(com.google.android.material.R.attr.colorOutline, Color.rgb(75, 88, 105));
+        foreground = themeColor(com.google.android.material.R.attr.colorOnSurface, Color.rgb(235, 239, 245));
+        muted = themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant, Color.rgb(165, 175, 188));
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (!loadActiveProfile()) {
             Toast.makeText(this, getString(R.string.hotkey_editor_load_failed), Toast.LENGTH_LONG).show();
@@ -56,6 +63,19 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private int dp(float value) { return Math.round(value * density); }
 
+    private int themeColor(int attr, int fallback) {
+        android.util.TypedValue value = new android.util.TypedValue();
+        return getTheme().resolveAttribute(attr, value, true) && value.data != 0
+                ? value.data : fallback;
+    }
+
+    private int blend(int a, int b, float amount) {
+        return Color.rgb(
+                Math.round(Color.red(a) * (1 - amount) + Color.red(b) * amount),
+                Math.round(Color.green(a) * (1 - amount) + Color.green(b) * amount),
+                Math.round(Color.blue(a) * (1 - amount) + Color.blue(b) * amount));
+    }
+
     private boolean loadActiveProfile() {
         try {
             JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
@@ -64,8 +84,6 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             if (json.isEmpty()) json = prefs.getString("layout", "");
             keys.clear();
             if (json.isEmpty()) {
-                // Match HotkeyOverlay.reset() so the launcher can edit a fresh install
-                // before the game has ever been opened.
                 String[] defaults = {"E", "Q", "W", "R", "A", "S", "D", "F", "SPACE", "ESC"};
                 for (int i = 0; i < defaults.length; i++) {
                     keys.add(new JSONObject().put("key", defaults[i])
@@ -74,35 +92,42 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 return true;
             }
             JSONArray array = new JSONObject(json).getJSONArray("keys");
-            for (int i = 0; i < array.length(); i++) keys.add(new JSONObject(array.getJSONObject(i).toString()));
+            for (int i = 0; i < array.length(); i++) {
+                keys.add(new JSONObject(array.getJSONObject(i).toString()));
+            }
             return !keys.isEmpty();
-        } catch (Exception e) { return false; }
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private void buildScreen() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(16), dp(12), dp(16), dp(12));
-        root.setBackgroundColor(Color.rgb(18, 22, 29));
+        root.setBackgroundColor(surface);
 
         TextView heading = text(getString(R.string.hotkey_editor_title), 20, true);
         root.addView(heading);
         TextView hint = text(getString(R.string.hotkey_editor_hint), 13, false);
+        hint.setTextColor(muted);
         hint.setPadding(0, dp(5), 0, dp(10));
         root.addView(hint);
 
         stage = new FrameLayout(this);
-        stage.setBackground(background(Color.rgb(27, 33, 43), dp(16), Color.rgb(65, 78, 94)));
+        stage.setBackground(background(blend(surface, foreground, .035f), dp(16), outline));
+        stage.setClipChildren(false);
         root.addView(stage, new LinearLayout.LayoutParams(-1, 0, 1));
-        stage.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob) -> {
-            stageWidth = r-l; stageHeight = b-t;
+        stage.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            stageWidth = r - l;
+            stageHeight = b - t;
             placeKeys();
         });
 
         controls = new LinearLayout(this);
         controls.setOrientation(LinearLayout.VERTICAL);
-        controls.setPadding(dp(10), dp(8), dp(10), dp(6));
-        controls.setBackground(background(Color.rgb(30, 37, 48), dp(14), Color.rgb(65, 78, 94)));
+        controls.setPadding(dp(12), dp(8), dp(12), dp(8));
+        controls.setBackground(background(surfaceHigh, dp(14), outline));
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
         cp.topMargin = dp(10);
         root.addView(controls, cp);
@@ -114,7 +139,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         addSlider(getString(R.string.hotkey_editor_opacity), "alpha", 20, 100, 78);
 
         LinearLayout actions = new LinearLayout(this);
-        actions.setGravity(Gravity.END);
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         TextView cancel = action(getString(R.string.hotkey_editor_cancel), false);
         TextView save = action(getString(R.string.hotkey_editor_save), true);
         actions.addView(cancel);
@@ -130,14 +155,18 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private TextView text(String value, int size, boolean bold) {
         TextView v = new TextView(this);
-        v.setText(value); v.setTextSize(size); v.setTextColor(Color.rgb(235,239,245));
+        v.setText(value);
+        v.setTextSize(size);
+        v.setTextColor(foreground);
         if (bold) v.setTypeface(null, Typeface.BOLD);
         return v;
     }
 
     private GradientDrawable background(int color, int radius, int stroke) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(color); d.setCornerRadius(radius); d.setStroke(dp(1), stroke);
+        d.setColor(color);
+        d.setCornerRadius(radius);
+        d.setStroke(dp(1), stroke);
         return d;
     }
 
@@ -145,12 +174,21 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         TextView v = text(label, 14, true);
         v.setGravity(Gravity.CENTER);
         v.setPadding(dp(18), 0, dp(18), 0);
-        v.setBackground(background(primary ? Color.rgb(29,126,112) : Color.rgb(48,57,70),
-                dp(12), primary ? Color.rgb(52,177,153) : Color.rgb(75,88,105)));
+        v.setBackground(background(primary ? accent : blend(surfaceHigh, foreground, .05f),
+                dp(12), primary ? blend(accent, foreground, .25f) : outline));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -1);
-        lp.leftMargin = dp(8);
+        lp.setMarginStart(dp(8));
         v.setLayoutParams(lp);
         return v;
+    }
+
+    private int[] keySize(JSONObject key) {
+        float base = 48f * (float) key.optDouble("size", 1);
+        String shape = key.optString("shape", "SQUARE");
+        float shapeWidth = "RECT".equals(shape) ? 1.6f : "PILL".equals(shape) ? 2f : 1f;
+        int w = Math.max(dp(24), dp(base * shapeWidth * (float) key.optDouble("widthScale", 1)));
+        int h = Math.max(dp(24), dp(base * (float) key.optDouble("heightScale", 1)));
+        return new int[]{w, h};
     }
 
     private void placeKeys() {
@@ -158,57 +196,126 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         stage.removeAllViews();
         for (int i = 0; i < keys.size(); i++) {
             final int index = i;
-            JSONObject k = keys.get(i);
-            float size = (float) k.optDouble("size", 1);
-            float ws = (float) k.optDouble("widthScale", 1);
-            float hs = (float) k.optDouble("heightScale", 1);
-            int w = Math.max(dp(28), Math.round(dp(48) * size * ws));
-            int h = Math.max(dp(28), Math.round(dp(48) * size * hs));
-            TextView button = text(k.optString("label", "").isEmpty()
-                    ? k.optString("key", "?") : k.optString("label"), 12, true);
+            JSONObject key = keys.get(i);
+            int[] size = keySize(key);
+            FrameLayout item = new FrameLayout(this);
+            FrameLayout.LayoutParams itemLp = new FrameLayout.LayoutParams(size[0], size[1]);
+            stage.addView(item, itemLp);
+
+            TextView button = text(key.optString("label", "").isEmpty()
+                    ? key.optString("key", "?") : key.optString("label"), 12, true);
             button.setGravity(Gravity.CENTER);
             button.setSingleLine(true);
-            button.setBackground(background(i == selected ? Color.rgb(35,112,103)
-                    : Color.rgb(49,61,76), dp(10), i == selected
-                    ? Color.rgb(95,222,193) : Color.rgb(103,119,139)));
-            button.setAlpha((float) k.optDouble("alpha", .78));
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, h);
-            lp.gravity = Gravity.TOP | Gravity.LEFT;
-            stage.addView(button, lp);
-            float x = (float) k.optDouble("x", .5);
-            float y = (float) k.optDouble("y", .5);
-            button.setX(x * stageWidth - w / 2f);
-            button.setY(y * stageHeight - h / 2f);
-            button.setOnTouchListener(new View.OnTouchListener() {
-                float downX, downY, startX, startY;
-                boolean moved;
-                public boolean onTouch(View view, MotionEvent event) {
-                    switch (event.getActionMasked()) {
-                        case MotionEvent.ACTION_DOWN:
-                            selected = index;
-                            downX = event.getRawX(); downY = event.getRawY();
-                            startX = view.getX(); startY = view.getY();
-                            refreshSelection();
-                            return true;
-                        case MotionEvent.ACTION_MOVE:
-                            float nx = startX + event.getRawX() - downX;
-                            float ny = startY + event.getRawY() - downY;
-                            moved |= Math.abs(nx-startX) + Math.abs(ny-startY) > dp(3);
-                            view.setX(clamp(nx, 0, Math.max(0, stageWidth-view.getWidth())));
-                            view.setY(clamp(ny, 0, Math.max(0, stageHeight-view.getHeight())));
-                            try {
-                                k.put("x", (view.getX()+view.getWidth()/2f)/stageWidth);
-                                k.put("y", (view.getY()+view.getHeight()/2f)/stageHeight);
-                            } catch (JSONException ignored) {}
-                            return true;
-                        case MotionEvent.ACTION_UP:
-                        case MotionEvent.ACTION_CANCEL:
-                            if (moved) view.performHapticFeedback(android.view.HapticFeedbackConstants.TEXT_HANDLE_MOVE);
-                            return true;
-                    }
-                    return true;
+            button.setBackground(background(i == selected ? blend(accent, surface, .35f)
+                    : blend(surfaceHigh, foreground, .07f), dp(10),
+                    i == selected ? accent : outline));
+            button.setAlpha((float) key.optDouble("alpha", .78));
+            item.addView(button, new FrameLayout.LayoutParams(-1, -1));
+
+            if (i == selected) {
+                View handle = new View(this);
+                GradientDrawable dot = new GradientDrawable();
+                dot.setShape(GradientDrawable.OVAL);
+                dot.setColor(accent);
+                dot.setStroke(dp(2), Color.WHITE);
+                handle.setBackground(dot);
+                handle.setElevation(dp(3));
+                FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(22), dp(22),
+                        Gravity.BOTTOM | Gravity.RIGHT);
+                item.addView(handle, hp);
+                handle.setContentDescription(getString(R.string.hotkey_editor_hint));
+                handle.setOnTouchListener((view, event) -> resizeTouch(view, item, key, event));
+            }
+
+            float x = (float) key.optDouble("x", .5);
+            float y = (float) key.optDouble("y", .5);
+            item.setX(clamp(x * stageWidth - size[0] / 2f, 0, Math.max(0, stageWidth - size[0])));
+            item.setY(clamp(y * stageHeight - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
+            item.setOnTouchListener((view, event) -> moveTouch(view, key, index, event));
+        }
+    }
+
+    private boolean moveTouch(View item, JSONObject key, int index, MotionEvent event) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                selected = index;
+                refreshSelection();
+                item.setTag(new float[]{event.getRawX(), event.getRawY(), item.getX(), item.getY()});
+                return true;
+            case MotionEvent.ACTION_MOVE: {
+                float[] start = (float[]) item.getTag();
+                if (start == null) return true;
+                float dx = event.getRawX() - start[0];
+                float dy = event.getRawY() - start[1];
+                if (Math.abs(dx) + Math.abs(dy) > touchSlop) {
+                    float x = clamp(start[2] + dx, 0, Math.max(0, stageWidth - item.getWidth()));
+                    float y = clamp(start[3] + dy, 0, Math.max(0, stageHeight - item.getHeight()));
+                    item.setX(x);
+                    item.setY(y);
+                    try {
+                        key.put("x", (x + item.getWidth() / 2f) / stageWidth);
+                        key.put("y", (y + item.getHeight() / 2f) / stageHeight);
+                    } catch (JSONException ignored) {}
                 }
-            });
+                return true;
+            }
+            case MotionEvent.ACTION_UP:
+                item.performHapticFeedback(android.view.HapticFeedbackConstants.TEXT_HANDLE_MOVE);
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                return true;
+            default:
+                return true;
+        }
+    }
+
+    private boolean resizeTouch(View handle, FrameLayout item, JSONObject key, MotionEvent event) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                float[] start = new float[]{
+                        event.getRawX(), event.getRawY(),
+                        (float) key.optDouble("widthScale", 1),
+                        (float) key.optDouble("heightScale", 1),
+                        item.getX() + item.getWidth() / 2f,
+                        item.getY() + item.getHeight() / 2f
+                };
+                handle.setTag(start);
+                return true;
+            case MotionEvent.ACTION_MOVE: {
+                float[] s = (float[]) handle.getTag();
+                if (s == null) return true;
+                float base = dp(48 * (float) key.optDouble("size", 1));
+                String shape = key.optString("shape", "SQUARE");
+                float shapeWidth = base * ("RECT".equals(shape) ? 1.6f : "PILL".equals(shape) ? 2f : 1f);
+                float dx = event.getRawX() - s[0];
+                float dy = event.getRawY() - s[1];
+                float width = clamp(s[2] + dx / Math.max(dp(24), shapeWidth), .45f, 2.8f);
+                float height = clamp(s[3] + dy / Math.max(dp(24), base), .45f, 2.8f);
+                try {
+                    key.put("widthScale", width);
+                    key.put("heightScale", height);
+                } catch (JSONException ignored) {}
+                int[] size = keySize(key);
+                FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) item.getLayoutParams();
+                lp.width = size[0];
+                lp.height = size[1];
+                item.setLayoutParams(lp);
+                item.setX(clamp(s[4] - size[0] / 2f, 0, Math.max(0, stageWidth - size[0])));
+                item.setY(clamp(s[5] - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
+                try {
+                    key.put("x", (item.getX() + size[0] / 2f) / stageWidth);
+                    key.put("y", (item.getY() + size[1] / 2f) / stageHeight);
+                } catch (JSONException ignored) {}
+                return true;
+            }
+            case MotionEvent.ACTION_UP:
+                item.performHapticFeedback(android.view.HapticFeedbackConstants.TEXT_HANDLE_MOVE);
+                refreshSelection();
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                return true;
+            default:
+                return true;
         }
     }
 
@@ -217,20 +324,24 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private void addSlider(String label, String field, int min, int max, int fallback) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, dp(5), 0, dp(2));
+        row.setPadding(0, dp(4), 0, dp(2));
         TextView value = text(label + ": --", 12, true);
         row.addView(value);
         SeekBar seek = new SeekBar(this);
-        seek.setMax(max-min);
-        seek.setProgress(fallback-min);
-        seek.setMinimumHeight(dp(42));
+        seek.setMax(max - min);
+        seek.setProgress(fallback - min);
+        seek.setMinimumHeight(dp(44));
+        seek.setPadding(dp(4), dp(5), dp(4), dp(5));
+        seek.setProgressTintList(android.content.res.ColorStateList.valueOf(accent));
+        seek.setThumbTintList(android.content.res.ColorStateList.valueOf(blend(accent, Color.WHITE, .28f)));
+        seek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(outline));
         row.addView(seek);
         controls.addView(row);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 if (selected < 0 || selected >= keys.size()) return;
                 int actual = progress + min;
-                value.setText(label + ": " + actual + (field.equals("alpha") ? "%" : "%"));
+                value.setText(label + ": " + actual + "%");
                 if (fromUser) {
                     try {
                         keys.get(selected).put(field, actual / 100.0);
@@ -246,8 +357,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private void refreshSelection() {
         if (selected < 0 || selected >= keys.size()) return;
-        JSONObject k = keys.get(selected);
-        selectedTitle.setText("الزر المحدد: " + k.optString("key", ""));
+        JSONObject key = keys.get(selected);
+        selectedTitle.setText(getString(R.string.hotkey_editor_select) + ": "
+                + key.optString("label", key.optString("key", "")));
         for (int i = 1; i < controls.getChildCount(); i++) {
             View child = controls.getChildAt(i);
             if (!(child instanceof LinearLayout)) continue;
@@ -255,18 +367,11 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             if (row.getChildCount() < 2 || !(row.getChildAt(1) instanceof SeekBar)) continue;
             SeekBar bar = (SeekBar) row.getChildAt(1);
             String field = (String) bar.getTag();
-            int val = (int) Math.round(k.optDouble(field,
-                    field.equals("alpha") ? .78 : 1) * 100);
-            bar.setProgress(Math.max(0, Math.min(bar.getMax(), val - (field.equals("alpha") ? 20 : 45))));
+            int min = field.equals("alpha") ? 20 : 45;
+            int val = (int) Math.round(key.optDouble(field, field.equals("alpha") ? .78 : 1) * 100);
+            bar.setProgress(Math.max(0, Math.min(bar.getMax(), val - min)));
         }
-        for (int i = 0; i < stage.getChildCount(); i++) {
-            View child = stage.getChildAt(i);
-            if (child instanceof TextView) {
-                boolean active = i == selected;
-                child.setBackground(background(active ? Color.rgb(35,112,103) : Color.rgb(49,61,76),
-                        dp(10), active ? Color.rgb(95,222,193) : Color.rgb(103,119,139)));
-            }
-        }
+        placeKeys();
     }
 
     private void saveProfile() {
