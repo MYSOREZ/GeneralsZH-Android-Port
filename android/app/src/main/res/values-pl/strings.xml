@@ -676,4 +676,7 @@
     <string name="hotkey_ui_read_failed">Could not read the file</string>
     <string name="hotkey_ui_invalid_layout">File or clipboard does not contain a valid layout</string>
     <string name="hotkey_ui_imported">Imported into profile: %1$s</string>
+    <string name="hotkey_ui_enabled">Włączone</string>
+    <string name="hotkey_ui_disabled">Wyłączone</string>
+    <string name="hotkey_ui_default_profile">Domyślny</string>
 </resources>
