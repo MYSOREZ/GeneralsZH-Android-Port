@@ -676,4 +676,43 @@
     <string name="hotkey_ui_read_failed">تعذّرت قراءة الملف</string>
     <string name="hotkey_ui_invalid_layout">الملف أو الحافظة لا يحتويان على تخطيط صالح</string>
     <string name="hotkey_ui_imported">تم الاستيراد في الملف: %1$s</string>
+    <string-array name="hotkey_type_hints">
+        <item>يبقى مضغوطاً ما دام إصبعك عليه</item>
+        <item>ضغطة تثبّته مضغوطاً، وضغطة ثانية تفلته</item>
+        <item>ضغطة لاستدعاء المجموعة، وضغطة مطولة لحفظها (CTRL + المفتاح)</item>
+        <item>يرسل المفاتيح بالترتيب. WAIT300 = انتظار 300 ms</item>
+        <item>ضغطة لإظهار أو إخفاء أزرار اللوحة المختارة</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>عادي</item>
+        <item>تثبيت</item>
+        <item>مجموعة</item>
+        <item>ماكرو</item>
+        <item>لوحة</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>دائماً</item>
+        <item>لوحة 1</item>
+        <item>لوحة 2</item>
+        <item>لوحة 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>لوحة 1</item>
+        <item>لوحة 2</item>
+        <item>لوحة 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (سريع جداً)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (بطيء)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>كلاسيكي</item>
+        <item>داكن</item>
+        <item>شفاف</item>
+        <item>عسكري</item>
+        <item>نيون</item>
+    </string-array>
 </resources>
