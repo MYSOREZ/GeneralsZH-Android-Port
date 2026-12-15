@@ -190,7 +190,7 @@ int palette = palette(activity);
     activity.getTheme().applyStyle(accentStyle, true);
 }
 
-    static void applyBars(Activity activity) {
+    public static void applyBars(Activity activity) {
         Window window = activity.getWindow();
         WindowInsetsControllerCompat controller =
             WindowCompat.getInsetsController(window, window.getDecorView());
