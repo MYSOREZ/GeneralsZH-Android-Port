@@ -299,61 +299,105 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
         @Override protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
-            float sx = getWidth() / 2460f, sy = getHeight() / 1080f;
+            // Reference image is 1820x800; scale it proportionally to 2460x1080
+            // so HUD anchors remain at the same relative screen positions.
             canvas.save();
-            canvas.scale(sx, sy);
+            canvas.scale(getWidth() / 2460f, getHeight() / 1080f);
             p.setShader(new android.graphics.LinearGradient(0, 0, 0, 1080,
-                    0xFF202633, 0xFF090D14, android.graphics.Shader.TileMode.CLAMP));
+                    0xFF111827, 0xFF080B11, android.graphics.Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, 2460, 1080, p);
             p.setShader(null);
 
-            // Dim tactical terrain and broad road lanes.
-            p.setColor(0xFF252B35);
-            canvas.drawRect(0, 0, 2460, 760, p);
-            p.setColor(0xFF303541);
-            p.setStrokeWidth(3);
-            canvas.drawLine(420, 0, 880, 610, p);
-            canvas.drawLine(1280, 0, 1600, 620, p);
-            canvas.drawLine(0, 610, 2460, 610, p);
-            p.setColor(0xFF343A45);
-            p.setStrokeWidth(18);
-            canvas.drawLine(600, 500, 1400, 500, p);
-            canvas.drawLine(1400, 500, 1900, 120, p);
-            canvas.drawLine(1400, 500, 1880, 720, p);
-
-            // Subtle structures to make the background read like a live map.
-            for (int i = 0; i < 7; i++) {
-                float x = 850 + i * 95;
-                panel(canvas, x, 280 + (i % 2) * 28, x + 72, 350 + (i % 2) * 28, 0xCC303946);
+            // A subdued battlefield silhouette: the reference screenshot is
+            // intentionally darkened to keep movable hotkeys legible.
+            p.setColor(0xFF171D25);
+            canvas.drawRect(0, 0, 2460, 820, p);
+            p.setColor(0xFF202833);
+            p.setStrokeWidth(5);
+            canvas.drawLine(0, 260, 1100, 260, p);
+            canvas.drawLine(500, 0, 820, 560, p);
+            canvas.drawLine(1480, 0, 1700, 620, p);
+            canvas.drawLine(900, 0, 1230, 620, p);
+            p.setColor(0xFF2A303B);
+            p.setStrokeWidth(26);
+            canvas.drawLine(500, 610, 1180, 400, p);
+            canvas.drawLine(1180, 400, 1800, 650, p);
+            for (int i = 0; i < 8; i++) {
+                float x = 930 + (i % 4) * 92;
+                float y = 260 + (i / 4) * 150;
+                panel(canvas, x, y, x + 72, y + 58, 0xCC303946);
             }
 
-            // Screenshot-matched HUD anchors: minimap, bottom command strip,
-            // right-side command panel, top-left status and top-right timer.
-            panel(canvas, 8, 742, 430, 1072, 0xF0080D13);
-            panel(canvas, 760, 890, 1695, 1070, 0xF0080D13);
-            panel(canvas, 2085, 860, 2450, 1070, 0xF0080D13);
-            panel(canvas, 2320, 685, 2450, 845, 0xCC0A111A);
+            // Exact HUD proportions traced from the supplied 1820x800 image.
+            // Minimap: x=0..315, y=548..800.
+            panel(canvas, 0, 740, 426, 1080, 0xF0060A10);
             p.setColor(0xFF465365);
+            p.setStrokeWidth(3);
+            canvas.drawRect(48, 754, 414, 1068, p);
+            p.setColor(0xFF3B4639);
+            canvas.drawRect(52, 760, 408, 1064, p);
+            p.setColor(0xFF6B704C);
             p.setStrokeWidth(2);
-            canvas.drawRect(50, 765, 390, 1055, p);
-            p.setColor(0xFF58634C);
-            canvas.drawRect(55, 770, 385, 1050, p);
-            p.setColor(0xFFB7A84A);
+            canvas.drawLine(65, 1035, 170, 820, p);
+            canvas.drawLine(170, 820, 370, 785, p);
+            p.setColor(0xFFB5A53F);
             p.setStyle(Paint.Style.STROKE);
             Path viewCone = new Path();
-            viewCone.moveTo(255, 785); viewCone.lineTo(370, 785);
-            viewCone.lineTo(350, 870); viewCone.lineTo(285, 870); viewCone.close();
+            viewCone.moveTo(258, 760); viewCone.lineTo(392, 760);
+            viewCone.lineTo(366, 890); viewCone.lineTo(286, 890); viewCone.close();
             canvas.drawPath(viewCone, p);
             p.setStyle(Paint.Style.FILL);
-            p.setColor(0xFF7FA5D7);
-            canvas.drawRect(780, 902, 1680, 908, p);
-            canvas.drawRect(2110, 880, 2428, 885, p);
-            p.setColor(0xFF9EACBD);
-            p.setTextSize(34);
-            canvas.drawText("MINIMAP", 72, 735, p);
-            canvas.drawText("COMMAND / HOTKEY AREA", 820, 875, p);
-            canvas.drawText("RIGHT HUD", 2140, 845, p);
-            canvas.drawText("TOP STATUS", 80, 55, p);
+
+            // Small plus control above the minimap.
+            panel(canvas, 8, 682, 98, 735, 0xDD26323F);
+            p.setColor(0xFFE0E7EF);
+            p.setTextSize(42);
+            canvas.drawText("+", 43, 723, p);
+
+            // Main command strip at the bottom centre.
+            panel(canvas, 762, 870, 1698, 1080, 0xF0060A10);
+            p.setColor(0xFF26313E);
+            canvas.drawRect(780, 892, 1680, 1080, p);
+            p.setColor(0xFF5C91D4);
+            p.setStrokeWidth(5);
+            canvas.drawLine(775, 875, 1688, 875, p);
+            p.setColor(0xFF59D64D);
+            canvas.drawRect(778, 884, 1028, 892, p);
+            panel(canvas, 1138, 850, 1328, 888, 0xFF05090E);
+            p.setColor(0xFFE5EAF0);
+            p.setTextSize(28);
+            canvas.drawText("$ 5500", 1182, 878, p);
+            // The small command buttons at the upper-left of this strip.
+            panel(canvas, 778, 918, 846, 963, 0xFF657381);
+            panel(canvas, 778, 966, 846, 1010, 0xFF657381);
+            panel(canvas, 778, 1040, 846, 1076, 0xFF657381);
+
+            // Right command panel and the vertical selection/command meter.
+            panel(canvas, 2088, 873, 2460, 1080, 0xF0060A10);
+            p.setColor(0xFF315D9C);
+            p.setStrokeWidth(5);
+            canvas.drawLine(2095, 878, 2448, 878, p);
+            panel(canvas, 2340, 694, 2460, 774, 0xDD0A111A);
+            p.setColor(0xFF83B6E9);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(5);
+            canvas.drawRect(2395, 886, 2438, 1068, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFF4F83C1);
+            canvas.drawRect(2404, 906, 2429, 1048, p);
+            // Status stars over the right panel.
+            p.setColor(0xFF6D9BD1);
+            p.setTextSize(38);
+            canvas.drawText("★★★", 2342, 884, p);
+
+            // Top status and timer anchors.
+            p.setColor(0xFFBBC5D1);
+            p.setTextSize(22);
+            canvas.drawText("73  |  GAME STATUS", 105, 46, p);
+            canvas.drawText("00:00:43", 2310, 46, p);
+            p.setColor(0xFF9EAABD);
+            p.setTextSize(20);
+            canvas.drawText("0% BUILD", 1190, 194, p);
             canvas.restore();
         }
     }
