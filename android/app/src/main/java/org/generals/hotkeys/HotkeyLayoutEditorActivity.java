@@ -1,6 +1,8 @@
 package org.generals.hotkeys;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.text.InputType;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -11,6 +13,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
+import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -49,6 +53,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         ThemeHelper.apply(this);
         super.onCreate(state);
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         ThemeHelper.applyBars(this);
         setTitle(R.string.hotkey_editor_title);
         density = getResources().getDisplayMetrics().density;
@@ -153,9 +158,33 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
         selectedTitle = text(getString(R.string.hotkey_editor_select), 14, true);
         controls.addView(selectedTitle);
+        HorizontalScrollView toolsScroll = new HorizontalScrollView(this);
+        toolsScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout tools = new LinearLayout(this);
+        tools.setGravity(Gravity.CENTER_VERTICAL);
+        tools.setOrientation(LinearLayout.HORIZONTAL);
+        tools.addView(action("＋ إضافة", true), new LinearLayout.LayoutParams(-2, dp(40)));
+        tools.addView(action("حذف", false), spacedTool());
+        tools.addView(action("الشكل", false), spacedTool());
+        tools.addView(action("اللون", false), spacedTool());
+        tools.addView(action("الأيقونة", false), spacedTool());
+        toolsScroll.addView(tools);
+        controls.addView(toolsScroll);
+        ((TextView) tools.getChildAt(0)).setOnClickListener(v -> addKey());
+        ((TextView) tools.getChildAt(1)).setOnClickListener(v -> deleteSelected());
+        ((TextView) tools.getChildAt(2)).setOnClickListener(v -> chooseShape());
+        ((TextView) tools.getChildAt(3)).setOnClickListener(v -> chooseColor());
+        ((TextView) tools.getChildAt(4)).setOnClickListener(v -> editIcon());
+
+        LinearLayout sliders = new LinearLayout(this);
+        sliders.setOrientation(LinearLayout.HORIZONTAL);
+        controls.addView(sliders);
+        LinearLayout previousControls = controls;
+        controls = sliders;
         addSlider(getString(R.string.hotkey_editor_width), "widthScale", 45, 280, 100);
         addSlider(getString(R.string.hotkey_editor_height), "heightScale", 45, 280, 100);
         addSlider(getString(R.string.hotkey_editor_opacity), "alpha", 20, 100, 78);
+        controls = previousControls;
 
         LinearLayout actions = new LinearLayout(this);
         actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
@@ -170,6 +199,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         save.setOnClickListener(v -> saveProfile());
         setContentView(root);
         placeKeys();
+    }
+
+    private LinearLayout.LayoutParams spacedTool() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(40));
+        lp.setMarginStart(dp(7));
+        return lp;
     }
 
     private TextView text(String value, int size, boolean bold) {
@@ -441,6 +476,74 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             if (active && item.getChildCount() == 1) addResizeHandle(item, keys.get(i));
             else if (!active && item.getChildCount() > 1) item.removeViewAt(1);
         }
+    }
+
+    private void addKey() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("مثال: CTRL+S");
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+        new AlertDialog.Builder(this).setTitle("إضافة زر").setView(input)
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("إضافة", (d, w) -> {
+                    String name = input.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
+                    if (name.isEmpty()) return;
+                    try {
+                        keys.add(new JSONObject().put("key", name).put("x", .5).put("y", .5)
+                                .put("size", 1).put("alpha", .78).put("shape", "SQUARE"));
+                        selected = keys.size() - 1;
+                        placeKeys();
+                        refreshSelection();
+                    } catch (JSONException ignored) {}
+                }).show();
+    }
+
+    private void deleteSelected() {
+        if (!hasSelection()) return;
+        keys.remove(selected);
+        selected = keys.isEmpty() ? -1 : Math.min(selected, keys.size() - 1);
+        placeKeys();
+        if (selected >= 0) refreshSelection();
+        else selectedTitle.setText("لم يتم تحديد زر");
+    }
+
+    private void chooseShape() {
+        if (!hasSelection()) return;
+        String[] shapes = {"SQUARE", "CIRCLE", "RECT", "HEX", "SQUIRCLE", "DIAMOND", "OCTAGON", "PILL", "SHIELD", "CUT"};
+        new AlertDialog.Builder(this).setTitle("شكل الزر").setItems(shapes, (d, which) -> {
+            try { keys.get(selected).put("shape", shapes[which]); placeKeys(); refreshSelection(); }
+            catch (JSONException ignored) {}
+        }).show();
+    }
+
+    private void chooseColor() {
+        if (!hasSelection()) return;
+        String[] names = {"افتراضي", "أزرق", "أحمر", "أخضر", "أصفر", "بنفسجي", "برتقالي", "وردي"};
+        int[] colors = {0, 0xFF4FC3F7, 0xFFEF5350, 0xFF66BB6A, 0xFFFFCA28, 0xFFAB47BC, 0xFFFFA726, 0xFFF06292};
+        new AlertDialog.Builder(this).setTitle("لون الزر").setItems(names, (d, which) -> {
+            try { keys.get(selected).put("color", colors[which]); placeKeys(); refreshSelection(); }
+            catch (JSONException ignored) {}
+        }).show();
+    }
+
+    private void editIcon() {
+        if (!hasSelection()) return;
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint("⚔  ★  ✈");
+        input.setText(keys.get(selected).optString("icon", ""));
+        new AlertDialog.Builder(this).setTitle("أيقونة الزر").setView(input)
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    try { keys.get(selected).put("icon", input.getText().toString()); placeKeys(); }
+                    catch (JSONException ignored) {}
+                }).show();
+    }
+
+    private boolean hasSelection() {
+        if (selected >= 0 && selected < keys.size()) return true;
+        Toast.makeText(this, "حدد زراً أولاً", Toast.LENGTH_SHORT).show();
+        return false;
     }
 
     private void saveProfile() {
