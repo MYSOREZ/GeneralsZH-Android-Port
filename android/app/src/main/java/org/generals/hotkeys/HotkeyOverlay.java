@@ -1164,7 +1164,7 @@ public class HotkeyOverlay {
             selected = null;
             undo.clear();
             rebuild();
-            toast(activity.getString(R.string.hotkey_ui_save) + ": " + active);
+            toast(activity.getString(R.string.hotkey_ui_save) + ": " + profileDisplayName(active));
         });
 
         HorizontalScrollView scroll = new HorizontalScrollView(activity);
@@ -1226,13 +1226,19 @@ public class HotkeyOverlay {
         refreshSelectionUi();
     }
 
+    private String profileDisplayName(String name) {
+        return DEFAULT_PROFILE.equals(name)
+                ? activity.getString(R.string.hotkey_ui_default_profile) : name;
+    }
+
     private void refreshSelectionUi() {
         if (status != null) {
             String who = selected != null
                     ? activity.getString(R.string.hotkey_ui_selected_hint,
                             selected.label.isEmpty() ? selected.name : selected.label)
                     : activity.getString(R.string.hotkey_ui_select_hint);
-            status.setText(activity.getString(R.string.hotkey_ui_profile_label, active) + "  |  " + who);
+            status.setText(activity.getString(R.string.hotkey_ui_profile_label,
+                    profileDisplayName(active)) + "  |  " + who);
         }
         float a = selected != null ? 1f : 0.4f;
         if (toolEdit != null) toolEdit.setAlpha(a);
@@ -2158,7 +2164,7 @@ public class HotkeyOverlay {
             del.setOnClickListener(v -> {
                 if (profiles.size() <= 1) { toast(activity.getString(R.string.hotkey_ui_need_one_profile)); return; }
                 d.dismiss();
-                confirmDialog(activity.getString(R.string.hotkey_ui_confirm_delete_profile, name), () -> {
+                confirmDialog(activity.getString(R.string.hotkey_ui_confirm_delete_profile, profileDisplayName(name)), () -> {
                     profiles.remove(name);
                     if (name.equals(active)) {
                         active = profiles.keySet().iterator().next();
@@ -2546,7 +2552,7 @@ public class HotkeyOverlay {
     }
 
     private void exportDialog() {
-        choiceDialog(activity.getString(R.string.hotkey_ui_export_title, active),
+        choiceDialog(activity.getString(R.string.hotkey_ui_export_title, profileDisplayName(active)),
                 new String[]{activity.getString(R.string.hotkey_ui_export_file), activity.getString(R.string.hotkey_ui_export_share), activity.getString(R.string.hotkey_ui_export_clipboard)},
                 new Runnable[]{this::exportFile, this::exportShare, () -> {
                     clipboard().setPrimaryClip(ClipData.newPlainText("hotkeys", bundle()));
