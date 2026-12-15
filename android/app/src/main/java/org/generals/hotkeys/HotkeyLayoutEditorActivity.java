@@ -36,6 +36,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private LinearLayout controls;
     private TextView selectedTitle;
     private int selected = -1;
+    private String activeProfile = DEFAULT_PROFILE;
     private float density;
     private int stageWidth, stageHeight;
     private int accent, surface, surfaceHigh, outline, foreground, muted;
@@ -80,8 +81,18 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         try {
             JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
             String active = prefs.getString("active", DEFAULT_PROFILE);
-            String json = profiles.optString(active, "");
-            if (json.isEmpty()) json = prefs.getString("layout", "");
+            String json;
+            if (profiles.length() == 0) {
+                json = prefs.getString("layout", "");
+                active = DEFAULT_PROFILE;
+            } else {
+                if (!profiles.has(active)) {
+                    java.util.Iterator<String> names = profiles.keys();
+                    active = names.hasNext() ? names.next() : DEFAULT_PROFILE;
+                }
+                json = profiles.optString(active, "");
+            }
+            activeProfile = active;
             keys.clear();
             if (json.isEmpty()) {
                 String[] defaults = {"E", "Q", "W", "R", "A", "S", "D", "F", "SPACE", "ESC"};
@@ -393,10 +404,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             for (JSONObject key : keys) array.put(key);
             String layout = new JSONObject().put("keys", array).toString();
             JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
-            String active = prefs.getString("active", DEFAULT_PROFILE);
-            profiles.put(active, layout);
+            profiles.put(activeProfile, layout);
             prefs.edit().putString("profiles", profiles.toString())
-                    .putString("active", active).apply();
+                    .putString("active", activeProfile).apply();
             Toast.makeText(this, getString(R.string.hotkey_editor_saved), Toast.LENGTH_LONG).show();
             finish();
         } catch (Exception e) {
