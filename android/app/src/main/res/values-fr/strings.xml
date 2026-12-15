@@ -617,7 +617,7 @@
     <string name="hotkey_ui_copy">Copy</string>
     <string name="hotkey_ui_copy_suffix"> (copy)</string>
     <string name="hotkey_ui_need_one_profile">At least one profile must remain.</string>
-    <string name="hotkey_ui_confirm_delete_profile">Delete profile "%1$s"?</string>
+    <string name="hotkey_ui_confirm_delete_profile">Delete profile &quot;%1$s&quot;?</string>
     <string name="hotkey_ui_new_profile">＋ New profile (copy current)</string>
     <string name="hotkey_ui_new_profile_title">New profile name</string>
     <string name="hotkey_ui_created_profile">Profile created: %1$s</string>
@@ -660,7 +660,7 @@
     <string name="hotkey_ui_edit_button">Edit button</string>
     <string name="hotkey_ui_add_desc">Create a button and preview it instantly</string>
     <string name="hotkey_ui_edit_desc">Change its properties and preview them instantly</string>
-    <string name="hotkey_ui_export_title">Export profile "%1$s"</string>
+    <string name="hotkey_ui_export_title">Export profile &quot;%1$s&quot;</string>
     <string name="hotkey_ui_export_file">Save as file (Downloads folder)</string>
     <string name="hotkey_ui_export_share">Share (WhatsApp, Telegram…)</string>
     <string name="hotkey_ui_export_clipboard">Copy to clipboard</string>
