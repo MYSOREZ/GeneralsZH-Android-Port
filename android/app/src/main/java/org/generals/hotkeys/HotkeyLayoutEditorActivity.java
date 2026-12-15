@@ -181,6 +181,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         tools.addView(action("تكرار", false), spacedTool());
         tools.addView(action("تراجع", false), spacedTool());
         tools.addView(action("الملفات", false), spacedTool());
+        tools.addView(action("خيارات", false), spacedTool());
         toolsScroll.addView(tools);
         controls.addView(toolsScroll);
         ((TextView) tools.getChildAt(0)).setOnClickListener(v -> addKey());
@@ -195,6 +196,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(9)).setOnClickListener(v -> duplicateSelected());
         ((TextView) tools.getChildAt(10)).setOnClickListener(v -> undoEdit());
         ((TextView) tools.getChildAt(11)).setOnClickListener(v -> profilesDialog());
+        ((TextView) tools.getChildAt(12)).setOnClickListener(v -> settingsDialog());
 
         HorizontalScrollView sliderScroll = new HorizontalScrollView(this);
         sliderScroll.setHorizontalScrollBarEnabled(false);
@@ -626,6 +628,19 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         }
     }
 
+    private void settingsDialog() {
+        String[] labels = {"المحاذاة للشبكة", "الاهتزاز", "تفعيل مجموعات التحكم", "تفعيل الماكرو", "تفعيل اللوحات", "الإخفاء التلقائي"};
+        String[] fields = {"snap", "haptic", "f_groups", "f_macro", "f_panels", "autohide"};
+        boolean[] checked = new boolean[fields.length];
+        for (int i = 0; i < fields.length; i++) checked[i] = prefs.getBoolean(fields[i], i == 1 || i == 2 || i == 3 || i == 4);
+        new AlertDialog.Builder(this).setTitle("خيارات محرر الأزرار")
+                .setMultiChoiceItems(labels, checked, (dialog, which, value) -> checked[which] = value)
+                .setPositiveButton("حفظ", (dialog, which) -> {
+                    SharedPreferences.Editor edit = prefs.edit();
+                    for (int i = 0; i < fields.length; i++) edit.putBoolean(fields[i], checked[i]);
+                    edit.apply();
+                }).setNegativeButton("إلغاء", null).show();
+    }
     private void profilesDialog() {
         JSONObject profiles;
         try { profiles = new JSONObject(prefs.getString("profiles", "{}")); } catch (Exception e) { profiles = new JSONObject(); }
