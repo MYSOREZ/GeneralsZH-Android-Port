@@ -679,4 +679,43 @@
     <string name="hotkey_ui_enabled">فعال</string>
     <string name="hotkey_ui_disabled">غیرفعال</string>
     <string name="hotkey_ui_default_profile">پیش‌فرض</string>
+    <string-array name="hotkey_type_hints">
+        <item>تا وقتی انگشتتان روی دکمه است، فشرده می‌ماند</item>
+        <item>با یک لمس قفل و با لمس بعدی آزاد می‌شود</item>
+        <item>برای فراخوانی گروه لمس کنید؛ برای ذخیره نگه دارید (CTRL + کلید)</item>
+        <item>کلیدها را به‌ترتیب می‌فرستد. WAIT300 = مکث ۳۰۰ میلی‌ثانیه</item>
+        <item>برای نمایش یا پنهان‌کردن دکمه‌های پنل انتخاب‌شده لمس کنید</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>فشردن</item>
+        <item>تغییر وضعیت</item>
+        <item>گروه</item>
+        <item>ماکرو</item>
+        <item>پنل</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>همیشه</item>
+        <item>پنل ۱</item>
+        <item>پنل ۲</item>
+        <item>پنل ۳</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>پنل ۱</item>
+        <item>پنل ۲</item>
+        <item>پنل ۳</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>۳۰ میلی‌ثانیه (بسیار سریع)</item>
+        <item>۶۰ میلی‌ثانیه</item>
+        <item>۱۰۰ میلی‌ثانیه</item>
+        <item>۲۰۰ میلی‌ثانیه</item>
+        <item>۴۰۰ میلی‌ثانیه (کند)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>کلاسیک</item>
+        <item>تیره</item>
+        <item>شیشه‌ای</item>
+        <item>نظامی</item>
+        <item>نئونی</item>
+    </string-array>
 </resources>
