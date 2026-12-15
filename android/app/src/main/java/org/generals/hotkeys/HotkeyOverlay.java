@@ -1082,13 +1082,13 @@ public class HotkeyOverlay {
         bar.setBackground(box(PANEL_BG, dp(26), LINE));
 
         // key actions
-        tool(bar, "＋", "إضافة", ACCENT, 0, () -> ask(null));
-        toolEdit = tool(bar, "✎", "تعديل", TEAL, 0, () -> {
+        tool(bar, "＋", activity.getString(R.string.hotkey_ui_add), ACCENT, 0, () -> ask(null));
+        toolEdit = tool(bar, "✎", activity.getString(R.string.hotkey_ui_edit), TEAL, 0, () -> {
             if (selected != null) ask(selected);
-            else toast("اختر زراً أولاً");
+            else toast(activity.getString(R.string.hotkey_ui_select));
         });
-        toolDup = tool(bar, "⧉", "نسخ", TEAL, 0, () -> {
-            if (selected == null) { toast("اختر زراً أولاً"); return; }
+        toolDup = tool(bar, "⧉", activity.getString(R.string.hotkey_ui_duplicate), TEAL, 0, () -> {
+            if (selected == null) { toast(activity.getString(R.string.hotkey_ui_select)); return; }
             pushUndo(save());
             Key c = selected.copy();
             c.x = clamp(c.x + 0.06f);
@@ -1097,7 +1097,7 @@ public class HotkeyOverlay {
             selected = c;
             rebuild();
         });
-        toolDelete = tool(bar, "⌫", "حذف", RED, 0, () -> {
+        toolDelete = tool(bar, "⌫", activity.getString(R.string.hotkey_ui_delete), RED, 0, () -> {
             if (selected == null) { toast("اختر زراً أولاً"); return; }
             pushUndo(save());
             keys.remove(selected);
@@ -1105,33 +1105,33 @@ public class HotkeyOverlay {
             rebuild();
         });
         divider(bar);
-        toolUndo = tool(bar, "↶", "تراجع", TEAL, 0, () -> {
-            if (undo.isEmpty()) { toast("لا يوجد شيء للتراجع عنه"); return; }
+        toolUndo = tool(bar, "↶", activity.getString(R.string.hotkey_ui_undo), TEAL, 0, () -> {
+            if (undo.isEmpty()) { toast(activity.getString(R.string.hotkey_ui_undo_empty)); return; }
             load(undo.pop());
             selected = null;
             rebuild();
         });
-        tool(bar, "☷", "الملفات", ACCENT, 0, this::profilesDialog);
+        tool(bar, "☷", activity.getString(R.string.hotkey_ui_profiles), ACCENT, 0, this::profilesDialog);
         divider(bar);
-        tool(bar, "⇧", "تصدير", TEAL, 0, this::exportDialog);
-        tool(bar, "⇩", "استيراد", TEAL, 0, this::importDialog);
-        tool(bar, "↺", "الافتراضي", TEAL, 0, () -> {
+        tool(bar, "⇧", activity.getString(R.string.hotkey_ui_export), TEAL, 0, this::exportDialog);
+        tool(bar, "⇩", activity.getString(R.string.hotkey_ui_import), TEAL, 0, this::importDialog);
+        tool(bar, "↺", activity.getString(R.string.hotkey_ui_defaults), TEAL, 0, () -> {
             pushUndo(save());
             reset();
             rebuild();
         });
         divider(bar);
-        tool(bar, "☰", "خيارات", ACCENT, 0, this::settingsDialog);
+        tool(bar, "☰", activity.getString(R.string.hotkey_ui_settings), ACCENT, 0, this::settingsDialog);
         divider(bar);
-        tool(bar, "✕", "إلغاء", RED, 0, this::toggleEditing);
-        tool(bar, "✓", "حفظ", Color.WHITE, GREEN, () -> {
+        tool(bar, "✕", activity.getString(R.string.hotkey_ui_cancel), RED, 0, this::toggleEditing);
+        tool(bar, "✓", activity.getString(R.string.hotkey_ui_save), Color.WHITE, GREEN, () -> {
             profiles.put(active, save());
             saveProfiles();
             editing = false;
             selected = null;
             undo.clear();
             rebuild();
-            toast("تم الحفظ في الملف: " + active);
+            toast(activity.getString(R.string.hotkey_ui_save) + ": " + active);
         });
 
         HorizontalScrollView scroll = new HorizontalScrollView(activity);
@@ -1639,7 +1639,7 @@ public class HotkeyOverlay {
             LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, 0, 1);
             slp.topMargin = dp(8);
             card.addView(sv, slp);
-            TextView close = textBtn("إغلاق");
+            TextView close = textBtn(activity.getString(R.string.hotkey_ui_close));
             close.setOnClickListener(v -> d.dismiss());
             card.addView(buttonRow(close), topGap(6));
             showCard(d, card, cols > 1 ? 560 : 420, screenH(0.9f));
