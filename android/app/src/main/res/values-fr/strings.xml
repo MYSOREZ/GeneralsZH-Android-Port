@@ -681,7 +681,7 @@
     <string name="hotkey_ui_default_profile">Par défaut</string>
     <string-array name="hotkey_type_hints">
         <item>Reste enfoncé tant que votre doigt touche le bouton</item>
-        <item>Un appui l'active ; un second appui le relâche</item>
+        <item>Un appui l\'active ; un second appui le relâche</item>
         <item>Appuyez pour rappeler le groupe ; maintenez pour l'enregistrer (CTRL + touche)</item>
         <item>Envoie les touches dans l'ordre. WAIT300 = attendre 300 ms</item>
         <item>Appuyez pour afficher ou masquer les boutons du panneau sélectionné</item>
