@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">تعذّر حفظ التخطيط</string>
     <string name="hotkey_editor_load_failed">تعذّر فتح تخطيط الأزرار</string>
     <string name="setup_hotkeys_editor">محرر أزرار الاختصارات</string>
+    <string name="hotkey_ui_add">إضافة</string>
+    <string name="hotkey_ui_edit">تعديل</string>
+    <string name="hotkey_ui_select">اختر زراً أولاً</string>
+    <string name="hotkey_ui_duplicate">نسخ</string>
+    <string name="hotkey_ui_delete">حذف</string>
+    <string name="hotkey_ui_undo">تراجع</string>
+    <string name="hotkey_ui_undo_empty">لا يوجد شيء للتراجع عنه</string>
+    <string name="hotkey_ui_profiles">الملفات</string>
+    <string name="hotkey_ui_export">تصدير</string>
+    <string name="hotkey_ui_import">استيراد</string>
+    <string name="hotkey_ui_defaults">الافتراضي</string>
+    <string name="hotkey_ui_settings">خيارات</string>
+    <string name="hotkey_ui_cancel">إلغاء</string>
+    <string name="hotkey_ui_save">حفظ</string>
+    <string name="hotkey_ui_close">إغلاق</string>
 </resources>
