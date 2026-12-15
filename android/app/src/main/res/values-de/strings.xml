@@ -677,4 +677,7 @@
     <string name="hotkey_ui_read_failed">Datei konnte nicht gelesen werden</string>
     <string name="hotkey_ui_invalid_layout">Datei oder Zwischenablage enthält kein gültiges Layout</string>
     <string name="hotkey_ui_imported">In Profil importiert: %1$s</string>
+    <string name="hotkey_ui_enabled">Aktiviert</string>
+    <string name="hotkey_ui_disabled">Deaktiviert</string>
+    <string name="hotkey_ui_default_profile">Standard</string>
 </resources>
