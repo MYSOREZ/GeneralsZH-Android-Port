@@ -932,7 +932,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                         activeProfile = name;
                         prefs.edit().putString("profiles", all.toString())
                                 .putString("active", name).putString("layout", current).apply();
+                        // Undo history belongs to one profile and must never leak into another.
+                        undo.clear();
+                        selected = -1;
+                        placeKeys();
                         selectedTitle.setText("الملف: " + name);
+                        refreshSelection();
                         Toast.makeText(this, "تم إنشاء الملف", Toast.LENGTH_SHORT).show();
                     } catch (Exception ignored) {}
                 }).show();
@@ -1036,8 +1041,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                             prefs.edit().putString("layout", all.getString(next))
                                     .putString("active", next).apply();
                             selected = -1;
+                            undo.clear();
                             placeKeys();
                             selectedTitle.setText("الملف: " + next);
+                            refreshSelection();
                         }
                         prefs.edit().putString("profiles", all.toString())
                                 .putString("active", activeProfile).apply();
