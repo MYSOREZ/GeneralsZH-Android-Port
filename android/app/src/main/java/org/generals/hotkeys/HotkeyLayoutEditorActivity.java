@@ -149,8 +149,11 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 return true;
             }
             JSONArray array = new JSONObject(json).getJSONArray("keys");
+            if (array.length() == 0 || array.length() > 100) return false;
             for (int i = 0; i < array.length(); i++) {
-                keys.add(new JSONObject(array.getJSONObject(i).toString()));
+                JSONObject key = new JSONObject(array.getJSONObject(i).toString());
+                if (!normalizeImportedKey(key)) return false;
+                keys.add(key);
             }
             return !keys.isEmpty();
         } catch (Exception e) {
@@ -530,6 +533,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private boolean moveTouch(View item, JSONObject key, int index, MotionEvent event) {
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                pushUndo();
                 selected = index;
                 refreshSelection();
                 item.setTag(new float[]{event.getRawX(), event.getRawY(), item.getX(), item.getY()});
@@ -569,6 +573,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private boolean resizeTouch(View handle, FrameLayout item, JSONObject key, MotionEvent event) {
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                pushUndo();
                 float[] start = new float[]{
                         event.getRawX(), event.getRawY(),
                         (float) key.optDouble("widthScale", 1),
