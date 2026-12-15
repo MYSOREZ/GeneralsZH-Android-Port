@@ -523,7 +523,7 @@ public class SetupActivity extends Activity {
             0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView title = new TextView(this);
-        title.setText("EZ Generals");
+        title.setText(R.string.app_name);
         title.setTextSize(21);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(UiKit.color(this, R.color.gzh_primary));
@@ -784,8 +784,8 @@ public class SetupActivity extends Activity {
         UiKit.sectionHeader(card, R.drawable.ic_gzh_info, getString(R.string.setup_contact_title), false);
         UiKit.supporting(card, getString(R.string.setup_contact_help));
         UiKit.listRow(card, R.drawable.ic_gzh_globe, getString(R.string.setup_contact_telegram),
-            "https://t.me/Eng_Zain11",
-            () -> openSupportLink("https://t.me/Eng_Zain11"));
+            "https://t.me/Zain_as_Dev",
+            () -> openSupportLink("https://t.me/Zain_as_Dev"));
     }
 
     private void buildLegalSection(LinearLayout page) {
