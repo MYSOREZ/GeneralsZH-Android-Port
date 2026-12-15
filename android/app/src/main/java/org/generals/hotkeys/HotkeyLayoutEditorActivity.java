@@ -737,6 +737,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private void duplicateSelected() {
         if (!hasSelection()) return;
+        if (keys.size() >= 100) {
+            Toast.makeText(this, "الحد الأقصى 100 زر في التخطيط", Toast.LENGTH_SHORT).show();
+            return;
+        }
         pushUndo();
         try {
             JSONObject copy = new JSONObject(keys.get(selected).toString());
@@ -1064,6 +1068,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("إضافة زر").setView(input)
                 .setNegativeButton("إلغاء", null)
                 .setPositiveButton("إضافة", (d, w) -> {
+                    if (keys.size() >= 100) {
+                        Toast.makeText(this, "الحد الأقصى 100 زر في التخطيط", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     String name = input.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
                     if (!validKeyName(name)) {
                         Toast.makeText(this, "اختصار غير صالح", Toast.LENGTH_SHORT).show();
