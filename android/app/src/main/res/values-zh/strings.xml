@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">不透明度</string>
     <string name="hotkey_ui_all_buttons">（所有按钮）</string>
     <string name="hotkey_ui_selected_button">（所选按钮）</string>
+    <string name="hotkey_ui_profile_label">配置文件：%1$s</string>
+    <string name="hotkey_ui_selected_hint">已选择：%1$s — 拖动以移动，使用右下角控制点调整大小</string>
+    <string name="hotkey_ui_select_hint">点按按钮以选中 · 拖动右下角控制点调整大小</string>
 </resources>
