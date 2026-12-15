@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">Não foi possível salvar o layout</string>
     <string name="hotkey_editor_load_failed">Não foi possível abrir o layout dos botões</string>
     <string name="setup_hotkeys_editor">Editor de botões</string>
+    <string name="hotkey_ui_add">Adicionar</string>
+    <string name="hotkey_ui_edit">Editar</string>
+    <string name="hotkey_ui_select">Selecione um botão primeiro</string>
+    <string name="hotkey_ui_duplicate">Duplicar</string>
+    <string name="hotkey_ui_delete">Excluir</string>
+    <string name="hotkey_ui_undo">Desfazer</string>
+    <string name="hotkey_ui_undo_empty">Nada para desfazer</string>
+    <string name="hotkey_ui_profiles">Perfis</string>
+    <string name="hotkey_ui_export">Exportar</string>
+    <string name="hotkey_ui_import">Importar</string>
+    <string name="hotkey_ui_defaults">Padrão</string>
+    <string name="hotkey_ui_settings">Configurações</string>
+    <string name="hotkey_ui_cancel">Cancelar</string>
+    <string name="hotkey_ui_save">Salvar</string>
+    <string name="hotkey_ui_close">Fechar</string>
 </resources>
