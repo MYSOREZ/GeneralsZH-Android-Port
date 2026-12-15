@@ -2487,7 +2487,7 @@ public class HotkeyOverlay {
         if (!load(text)) { toast(activity.getString(R.string.hotkey_ui_invalid_layout)); return; }
         String name = "";
         try { name = new JSONObject(text).optString("name", ""); } catch (JSONException ignored) { }
-        if (name.isEmpty()) name = activity.getString(R.string.hotkey_ui_imported_profile);
+        if (name.isEmpty()) name = activity.getString(R.string.hotkey_ui_import);
         name = unique(name);
         profiles.put(name, save());
         active = name;
