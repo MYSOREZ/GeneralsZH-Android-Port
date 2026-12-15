@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Proveriti zapis</string>
     <string name="replay_library_scope">Upravjanje zapisami poddrži sejčas tolko Zero Hour. Vyberite Zero Hour na domašnej stranici, da igrati ili proveriti zapisy.</string>
+    <string name="hotkey_editor_title">Editor ključev bližnic</string>
+    <string name="hotkey_editor_hint">Vlečite gumbe za premikanje, nato izberite gumb za prilagoditev velikosti in prozornosti.</string>
+    <string name="hotkey_editor_select">Izberite gumb v predogledu</string>
+    <string name="hotkey_editor_width">Širina</string>
+    <string name="hotkey_editor_height">Višina</string>
+    <string name="hotkey_editor_opacity">Prozornost</string>
+    <string name="hotkey_editor_save">Shrani razpored</string>
+    <string name="hotkey_editor_cancel">Prekini</string>
+    <string name="hotkey_editor_saved">Razpored je shranjen in bo uporabljen ob naslednjem zagonu igre.</string>
+    <string name="hotkey_editor_save_failed">Razporeda ni mogoče shraniti</string>
+    <string name="hotkey_editor_load_failed">Razporeda gumbov ni mogoče odpreti</string>
+    <string name="setup_hotkeys_editor">Urejevalnik gumbov</string>
 </resources>
