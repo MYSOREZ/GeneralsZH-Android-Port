@@ -679,4 +679,43 @@
     <string name="hotkey_ui_enabled">사용</string>
     <string name="hotkey_ui_disabled">사용 안 함</string>
     <string name="hotkey_ui_default_profile">기본값</string>
+    <string-array name="hotkey_type_hints">
+        <item>손가락으로 누르고 있는 동안 계속 눌린 상태를 유지합니다</item>
+        <item>한 번 누르면 고정되고 다시 누르면 해제됩니다</item>
+        <item>눌러서 그룹을 불러오고 길게 눌러 저장합니다 (CTRL + 키)</item>
+        <item>키를 순서대로 전송합니다. WAIT300 = 300ms 대기</item>
+        <item>눌러서 선택한 패널의 버튼을 표시하거나 숨깁니다</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>누르기</item>
+        <item>전환</item>
+        <item>그룹</item>
+        <item>매크로</item>
+        <item>패널</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>항상</item>
+        <item>패널 1</item>
+        <item>패널 2</item>
+        <item>패널 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>패널 1</item>
+        <item>패널 2</item>
+        <item>패널 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30ms (매우 빠름)</item>
+        <item>60ms</item>
+        <item>100ms</item>
+        <item>200ms</item>
+        <item>400ms (느림)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>클래식</item>
+        <item>어둡게</item>
+        <item>유리</item>
+        <item>밀리터리</item>
+        <item>네온</item>
+    </string-array>
 </resources>
