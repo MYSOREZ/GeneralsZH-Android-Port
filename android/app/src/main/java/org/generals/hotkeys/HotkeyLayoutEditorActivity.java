@@ -148,17 +148,24 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 }
                 return true;
             }
-            JSONArray array = new JSONObject(json).getJSONArray("keys");
-            if (array.length() == 0 || array.length() > 100) return false;
-            for (int i = 0; i < array.length(); i++) {
-                JSONObject key = new JSONObject(array.getJSONObject(i).toString());
-                if (!normalizeImportedKey(key)) return false;
-                keys.add(key);
-            }
+            keys.addAll(readLayoutKeys(json));
             return !keys.isEmpty();
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /** Parse and normalize a complete profile before mutating the editor state. */
+    private List<JSONObject> readLayoutKeys(String json) throws Exception {
+        JSONArray array = new JSONObject(json).getJSONArray("keys");
+        if (array.length() == 0 || array.length() > 100) throw new IllegalArgumentException("Invalid key count");
+        List<JSONObject> loaded = new ArrayList<>();
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject key = new JSONObject(array.getJSONObject(i).toString());
+            if (!normalizeImportedKey(key)) throw new IllegalArgumentException("Invalid key");
+            loaded.add(key);
+        }
+        return loaded;
     }
 
     private void buildScreen() {
@@ -953,10 +960,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
             persistCurrentProfile(all);
             String target = all.optString(name, "");
-            JSONArray array = new JSONObject(target).getJSONArray("keys");
-            List<JSONObject> loaded = new ArrayList<>();
-            for (int i = 0; i < array.length(); i++)
-                loaded.add(new JSONObject(array.getJSONObject(i).toString()));
+            List<JSONObject> loaded = readLayoutKeys(target);
             keys.clear();
             keys.addAll(loaded);
             activeProfile = name;
@@ -1026,11 +1030,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                         if (name.equals(activeProfile)) {
                             String next = all.keys().next();
                             activeProfile = next;
-                            JSONObject layout = new JSONObject(all.getString(next));
-                            JSONArray array = layout.getJSONArray("keys");
+                            List<JSONObject> loaded = readLayoutKeys(all.getString(next));
                             keys.clear();
-                            for (int i = 0; i < array.length(); i++)
-                                keys.add(new JSONObject(array.getJSONObject(i).toString()));
+                            keys.addAll(loaded);
                             prefs.edit().putString("layout", all.getString(next))
                                     .putString("active", next).apply();
                             selected = -1;
