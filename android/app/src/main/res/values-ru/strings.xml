@@ -679,4 +679,7 @@
     <string name="hotkey_ui_read_failed">Не удалось прочитать файл</string>
     <string name="hotkey_ui_invalid_layout">Файл или буфер обмена не содержат допустимую раскладку</string>
     <string name="hotkey_ui_imported">Импортировано в профиль: %1$s</string>
+    <string name="hotkey_ui_enabled">Включено</string>
+    <string name="hotkey_ui_disabled">Отключено</string>
+    <string name="hotkey_ui_default_profile">По умолчанию</string>
 </resources>
