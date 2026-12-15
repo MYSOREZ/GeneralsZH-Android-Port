@@ -2144,6 +2144,10 @@ public class HotkeyOverlay {
             });
             TextView dup = smallChip(activity.getString(R.string.hotkey_ui_copy), TEAL);
             dup.setOnClickListener(v -> {
+                if (isActive) {
+                    profiles.put(active, save());
+                    saveProfiles();
+                }
                 String src = isActive ? save() : profiles.get(name);
                 profiles.put(unique(name + activity.getString(R.string.hotkey_ui_copy_suffix)), src);
                 saveProfiles();
@@ -2178,6 +2182,8 @@ public class HotkeyOverlay {
         add.setOnClickListener(v -> {
             d.dismiss();
             inputDialog(activity.getString(R.string.hotkey_ui_new_profile_title), "", s -> {
+                // Commit the active profile before cloning its current layout.
+                profiles.put(active, save());
                 String nn = unique(s);
                 profiles.put(nn, save());
                 active = nn;
@@ -2505,7 +2511,7 @@ public class HotkeyOverlay {
         } else {
             bodyRow.setOrientation(LinearLayout.VERTICAL);
             previewPane.setOrientation(LinearLayout.HORIZONTAL);
-            stage.getLayoutParams().height = dp(92);
+            stage.setLayoutParams(new LinearLayout.LayoutParams(dp(92), dp(92)));
             previewPane.addView(new View(activity), new LinearLayout.LayoutParams(dp(8), 1));
             LinearLayout previewInfo = new LinearLayout(activity);
             previewInfo.setOrientation(LinearLayout.VERTICAL);
