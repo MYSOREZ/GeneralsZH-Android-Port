@@ -441,6 +441,7 @@ public class SetupActivity extends Activity {
                     buildRenderScaleSection(page);
                 }
                 buildRenderBackendSection(page);
+                buildShellMapSection(page);
                 // Custom Vulkan driver / dxvk.conf only matter when Vulkan is
                 // the selected backend -- the GLES/GLES+ANGLE paths never
                 // touch DXVK at all, see
@@ -1879,6 +1880,36 @@ public class SetupActivity extends Activity {
     private static final String[] UPSCALE_MODES = { "off", "ultra", "quality", "balanced", "performance" };
     private static final int[] UPSCALE_PERCENT = { 100, 77, 67, 59, 50 };
     private TextView upscaleStatus;
+
+    // GeneralsX @feature Android port: reduce menu GPU load by using the static shell background.
+    // The engine reads ShellMapOn from the same Options.ini through OptionPreferences at startup.
+    private void buildShellMapSection(LinearLayout root) {
+        LinearLayout content = UiKit.card(root);
+        SwitchCompat staticBackground = UiKit.switchRow(content,
+            getString(R.string.setup_disable_shell_map),
+            getString(R.string.setup_disable_shell_map_desc));
+        staticBackground.setChecked(isShellMapDisabled());
+        staticBackground.setOnCheckedChangeListener((button, disabled) ->
+            writeShellMapDisabled(disabled));
+    }
+
+    private boolean isShellMapDisabled() {
+        String value = readKeyValueFile(optionsIniFile()).get("ShellMapOn");
+        // Keep the original animated menu for existing installs unless the player opts out.
+        return value != null && !Boolean.parseBoolean(value.trim());
+    }
+
+    private void writeShellMapDisabled(boolean disabled) {
+        File file = optionsIniFile();
+        java.util.LinkedHashMap<String, String> prefs;
+        if (!file.isFile()) {
+            prefs = new java.util.LinkedHashMap<>(readKeyValueFile(defaultOptionsIniFile()));
+        } else {
+            prefs = new java.util.LinkedHashMap<>(readKeyValueFile(file));
+        }
+        prefs.put("ShellMapOn", disabled ? "false" : "true");
+        writeKeyValueFile(file, prefs);
+    }
 
     private void buildRenderScaleSection(LinearLayout root) {
         LinearLayout content = UiKit.card(root);
