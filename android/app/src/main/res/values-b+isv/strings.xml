@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">Neprozračnost</string>
     <string name="hotkey_ui_all_buttons"> (vse knopke)</string>
     <string name="hotkey_ui_selected_button"> (izbrana knopka)</string>
+    <string name="hotkey_ui_profile_label">Profil: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Izbrano: %1$s — povleci za premestjenje; ročica spodaj desno spreminja velikost</string>
+    <string name="hotkey_ui_select_hint">Dotkni knopku za izbrati · povleci ročicu dolu sprava za promenu razmera</string>
 </resources>
