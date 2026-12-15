@@ -2036,7 +2036,7 @@ public class HotkeyOverlay {
             del.setOnClickListener(v -> {
                 if (profiles.size() <= 1) { toast(activity.getString(R.string.hotkey_ui_need_one_profile)); return; }
                 d.dismiss();
-                confirmDialog("حذف الملف \"" + name + "\"؟", () -> {
+                confirmDialog(activity.getString(R.string.hotkey_ui_confirm_delete_profile, name), () -> {
                     profiles.remove(name);
                     if (name.equals(active)) {
                         active = profiles.keySet().iterator().next();
@@ -2401,8 +2401,8 @@ public class HotkeyOverlay {
     }
 
     private void exportDialog() {
-        choiceDialog("تصدير الملف \"" + active + "\"",
-                new String[]{"حفظ كملف (مجلد Download)", "مشاركة (واتساب، تيليغرام...)", "نسخ إلى الحافظة"},
+        choiceDialog(activity.getString(R.string.hotkey_ui_export_title, active),
+                new String[]{activity.getString(R.string.hotkey_ui_export_file), activity.getString(R.string.hotkey_ui_export_share), activity.getString(R.string.hotkey_ui_export_clipboard)},
                 new Runnable[]{this::exportFile, this::exportShare, () -> {
                     clipboard().setPrimaryClip(ClipData.newPlainText("hotkeys", bundle()));
                     toast(activity.getString(R.string.hotkey_ui_copied));
