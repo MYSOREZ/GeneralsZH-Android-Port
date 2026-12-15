@@ -1098,7 +1098,7 @@ public class HotkeyOverlay {
             rebuild();
         });
         toolDelete = tool(bar, "⌫", activity.getString(R.string.hotkey_ui_delete), RED, 0, () -> {
-            if (selected == null) { toast("اختر زراً أولاً"); return; }
+            if (selected == null) { toast(activity.getString(R.string.hotkey_ui_select)); return; }
             pushUndo(save());
             keys.remove(selected);
             selected = null;
