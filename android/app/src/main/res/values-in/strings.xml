@@ -541,4 +541,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">Periksa replay</string>
     <string name="replay_library_scope">Pengelolaan replay saat ini hanya mendukung Zero Hour. Pilih Zero Hour di Beranda untuk memutar atau memeriksa rekaman ini.</string>
+    <string name="hotkey_editor_title">Editor tombol pintasan</string>
+    <string name="hotkey_editor_hint">Seret tombol untuk memindahkannya, lalu pilih tombol untuk mengatur ukuran dan opasitas.</string>
+    <string name="hotkey_editor_select">Pilih tombol di pratinjau</string>
+    <string name="hotkey_editor_width">Lebar</string>
+    <string name="hotkey_editor_height">Tinggi</string>
+    <string name="hotkey_editor_opacity">Opasitas</string>
+    <string name="hotkey_editor_save">Simpan tata letak</string>
+    <string name="hotkey_editor_cancel">Batal</string>
+    <string name="hotkey_editor_saved">Tata letak disimpan dan akan digunakan saat game dijalankan berikutnya.</string>
+    <string name="hotkey_editor_save_failed">Tata letak gagal disimpan</string>
+    <string name="hotkey_editor_load_failed">Tata letak tombol gagal dibuka</string>
+    <string name="setup_hotkeys_editor">Editor tombol</string>
 </resources>
