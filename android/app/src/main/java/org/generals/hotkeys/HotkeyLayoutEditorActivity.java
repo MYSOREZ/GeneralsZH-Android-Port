@@ -589,7 +589,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                     JSONArray array = new JSONObject(stored.getString(names[which])).getJSONArray("keys");
                     keys.clear(); for (int n = 0; n < array.length(); n++) keys.add(array.getJSONObject(n));
                     activeProfile = names[which]; selected = -1; placeKeys();
-                    prefs.edit().putString("profiles", stored.toString()).putString("active", activeProfile).apply();
+                    prefs.edit().putString("profiles", stored.toString()).putString("active", activeProfile).putString("layout", layout).apply();
                 } catch (Exception ignored) {}
             }
         }).show();
@@ -671,9 +671,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private void saveProfile() {
         try {
-            JSONArray array = new JSONArray();
-            for (JSONObject key : keys) array.put(key);
-            String layout = new JSONObject().put("keys", array).toString();
+            String layout = serializeKeys();
             JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
             profiles.put(activeProfile, layout);
             prefs.edit().putString("profiles", profiles.toString())
