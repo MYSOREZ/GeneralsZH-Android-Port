@@ -1219,7 +1219,7 @@ public class HotkeyOverlay {
         float width = t.isEmpty() ? 1f : t.get(0).widthScale;
         float height = t.isEmpty() ? 1f : t.get(0).heightScale;
         float alpha = t.isEmpty() ? 0.78f : t.get(0).alpha;
-        String who = selected == null ? " (كل الأزرار)" : " (الزر المحدد)";
+        String who = selected == null ? activity.getString(R.string.hotkey_ui_all_buttons) : activity.getString(R.string.hotkey_ui_selected_button);
 
         LinearLayout panel = new LinearLayout(activity);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -1227,16 +1227,16 @@ public class HotkeyOverlay {
         panel.setPadding(dp(8), dp(8), dp(8), dp(6));
 
         LinearLayout dimensions = new LinearLayout(activity);
-        slider(dimensions, "العرض" + who, Math.round(width * 100) - 45, 235, 45, p -> {
+        slider(dimensions, activity.getString(R.string.hotkey_ui_width) + who, Math.round(width * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.widthScale = (p + 45) / 100f;
         });
-        slider(dimensions, "الارتفاع" + who, Math.round(height * 100) - 45, 235, 45, p -> {
+        slider(dimensions, activity.getString(R.string.hotkey_ui_height) + who, Math.round(height * 100) - 45, 235, 45, p -> {
             for (Key k : targets()) k.heightScale = (p + 45) / 100f;
         });
         panel.addView(dimensions, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout opacity = new LinearLayout(activity);
-        slider(opacity, "الشفافية" + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
+        slider(opacity, activity.getString(R.string.hotkey_ui_opacity) + who, Math.round(alpha * 100) - 20, 80, 20, p -> {
             for (Key k : targets()) k.alpha = (p + 20) / 100f;
         });
         panel.addView(opacity, new LinearLayout.LayoutParams(-1, -2));
