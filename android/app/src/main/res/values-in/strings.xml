@@ -553,4 +553,19 @@
     <string name="hotkey_editor_save_failed">Tata letak gagal disimpan</string>
     <string name="hotkey_editor_load_failed">Tata letak tombol gagal dibuka</string>
     <string name="setup_hotkeys_editor">Editor tombol</string>
+    <string name="hotkey_ui_add">Tambah</string>
+    <string name="hotkey_ui_edit">Edit</string>
+    <string name="hotkey_ui_select">Pilih tombol terlebih dahulu</string>
+    <string name="hotkey_ui_duplicate">Duplikat</string>
+    <string name="hotkey_ui_delete">Hapus</string>
+    <string name="hotkey_ui_undo">Urungkan</string>
+    <string name="hotkey_ui_undo_empty">Tidak ada yang bisa diurungkan</string>
+    <string name="hotkey_ui_profiles">Profil</string>
+    <string name="hotkey_ui_export">Ekspor</string>
+    <string name="hotkey_ui_import">Impor</string>
+    <string name="hotkey_ui_defaults">Bawaan</string>
+    <string name="hotkey_ui_settings">Pengaturan</string>
+    <string name="hotkey_ui_cancel">Batal</string>
+    <string name="hotkey_ui_save">Simpan</string>
+    <string name="hotkey_ui_close">Tutup</string>
 </resources>
