@@ -668,7 +668,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
 
     private void refreshSelection() {
-        if (selected < 0 || selected >= keys.size()) return;
+        if (selected < 0 || selected >= keys.size()) {
+            selectedTitle.setText(getString(R.string.hotkey_editor_select));
+            return;
+        }
         JSONObject key = keys.get(selected);
         selectedTitle.setText(getString(R.string.hotkey_editor_select) + ": "
                 + key.optString("label", key.optString("key", "")));
@@ -685,16 +688,19 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             int val = (int) Math.round(key.optDouble(field, field.equals("alpha") ? .78 : 1) * 100);
             bar.setProgress(Math.max(0, Math.min(bar.getMax(), val - min)));
         }
-        for (int i = 0; i < stage.getChildCount(); i++) {
-            View child = stage.getChildAt(i);
-            if (!(child instanceof FrameLayout)) continue;
+        int keyIndex = 0;
+        for (int childIndex = 0; childIndex < stage.getChildCount(); childIndex++) {
+            View child = stage.getChildAt(childIndex);
+            if (child == referenceBackdrop || !(child instanceof FrameLayout)) continue;
+            if (keyIndex >= keys.size()) break;
             FrameLayout item = (FrameLayout) child;
-            if (item.getChildCount() == 0) continue;
+            if (item.getChildCount() == 0) { keyIndex++; continue; }
+            boolean active = keyIndex == selected;
             View button = item.getChildAt(0);
-            boolean active = i == selected;
-            button.setBackground(keyBackground(keys.get(i), active));
-            if (active && item.getChildCount() == 1) addResizeHandle(item, keys.get(i));
+            button.setBackground(keyBackground(keys.get(keyIndex), active));
+            if (active && item.getChildCount() == 1) addResizeHandle(item, keys.get(keyIndex));
             else if (!active && item.getChildCount() > 1) item.removeViewAt(1);
+            keyIndex++;
         }
     }
 
