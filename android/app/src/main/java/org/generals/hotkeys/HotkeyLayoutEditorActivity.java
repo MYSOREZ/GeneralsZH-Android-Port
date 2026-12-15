@@ -430,7 +430,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         seek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(outline));
         seek.setContentDescription(label);
         row.addView(seek);
-        controls.addView(row);
+        controls.addView(row, new LinearLayout.LayoutParams(dp(190), -2));
 
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
@@ -454,8 +454,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         JSONObject key = keys.get(selected);
         selectedTitle.setText(getString(R.string.hotkey_editor_select) + ": "
                 + key.optString("label", key.optString("key", "")));
-        for (int i = 1; i < controls.getChildCount(); i++) {
-            View child = controls.getChildAt(i);
+        LinearLayout sliderRows = (LinearLayout) controls.getChildAt(2);
+        for (int i = 0; i < sliderRows.getChildCount(); i++) {
+            View child = sliderRows.getChildAt(i);
             if (!(child instanceof LinearLayout)) continue;
             LinearLayout row = (LinearLayout) child;
             if (row.getChildCount() < 2 || !(row.getChildAt(1) instanceof SeekBar)) continue;
