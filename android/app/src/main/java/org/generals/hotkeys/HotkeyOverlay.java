@@ -1196,9 +1196,10 @@ public class HotkeyOverlay {
     private void refreshSelectionUi() {
         if (status != null) {
             String who = selected != null
-                    ? "المختار: " + (selected.label.isEmpty() ? selected.name : selected.label) + " — اسحب الزر للتحريك أو الدائرة أسفل اليمين لتغيير العرض والارتفاع"
-                    : "المس زراً لتحديده · اسحب الدائرة أسفل يمينه لتغيير أبعاده";
-            status.setText("الملف: " + active + "  |  " + who);
+                    ? activity.getString(R.string.hotkey_ui_selected_hint,
+                            selected.label.isEmpty() ? selected.name : selected.label)
+                    : activity.getString(R.string.hotkey_ui_select_hint);
+            status.setText(activity.getString(R.string.hotkey_ui_profile_label, active) + "  |  " + who);
         }
         float a = selected != null ? 1f : 0.4f;
         if (toolEdit != null) toolEdit.setAlpha(a);
