@@ -55,6 +55,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.generalsx.zerohour.R;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -578,7 +580,7 @@ public class HotkeyOverlay {
     public static View createToggle(Context c) {
         SharedPreferences p = c.getSharedPreferences("hotkeys", Context.MODE_PRIVATE);
         Switch toggle = new Switch(c);
-        toggle.setText("أزرار الاختصارات على الشاشة");
+        toggle.setText(c.getString(R.string.setup_hotkeys_title));
         toggle.setShowText(false);
         toggle.setChecked(p.getBoolean("enabled", true));
         toggle.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("enabled", on).apply());
