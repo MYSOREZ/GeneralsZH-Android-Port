@@ -1031,6 +1031,12 @@ public class SetupActivity extends Activity {
             getString(R.string.cb_title),
             getString(R.string.cb_add_hint),
             () -> openPackLibrary(ControlBarLibraryActivity.class));
+        UiKit.divider(card);
+
+        UiKit.listRow(card, R.drawable.ic_gzh_play,
+            getString(R.string.replaycheck_title),
+            getString(R.string.replaycheck_row_note),
+            () -> startActivity(new Intent(this, ReplayCheckActivity.class)));
     }
 
     private void openPackLibrary(Class<?> activityClass) {
@@ -1073,11 +1079,6 @@ public class SetupActivity extends Activity {
             getString(R.string.netdiag_row_note),
             this::onNetworkDiagnostics);
         UiKit.divider(card);
-        // GeneralsX @feature Android port 23/09/2026 Replay check (ReplayCheckActivity).
-        UiKit.listRow(card, R.drawable.ic_gzh_play,
-            getString(R.string.replaycheck_title),
-            getString(R.string.replaycheck_row_note),
-            () -> startActivity(new Intent(this, ReplayCheckActivity.class)));
     }
 
     // GeneralsX @feature Android port 05/10/2026 Issue #39: a pointer instead of native touch,
