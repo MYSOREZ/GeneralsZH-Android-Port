@@ -608,4 +608,7 @@
     <string name="hotkey_ui_opacity">Непрозрачность</string>
     <string name="hotkey_ui_all_buttons"> (все кнопки)</string>
     <string name="hotkey_ui_selected_button"> (выбранная кнопка)</string>
+    <string name="hotkey_ui_profile_label">Профиль: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Выбрано: %1$s — перетащите для перемещения, используйте ручку справа внизу для изменения размера</string>
+    <string name="hotkey_ui_select_hint">Нажмите кнопку, чтобы выбрать её · перетащите ручку справа внизу для изменения размера</string>
 </resources>
