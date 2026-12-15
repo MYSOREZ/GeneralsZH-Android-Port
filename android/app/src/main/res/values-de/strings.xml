@@ -680,4 +680,43 @@
     <string name="hotkey_ui_enabled">Aktiviert</string>
     <string name="hotkey_ui_disabled">Deaktiviert</string>
     <string name="hotkey_ui_default_profile">Standard</string>
+    <string-array name="hotkey_type_hints">
+        <item>Bleibt gedrückt, solange du die Taste berührst</item>
+        <item>Ein Tippen aktiviert die Taste, ein weiteres deaktiviert sie</item>
+        <item>Tippen zum Abrufen der Gruppe; lang drücken zum Speichern (STRG + Taste)</item>
+        <item>Sendet Tasten nacheinander. WAIT300 = 300 ms warten</item>
+        <item>Tippen, um Tasten für das ausgewählte Bedienfeld ein- oder auszublenden</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Klick</item>
+        <item>Umschalten</item>
+        <item>Gruppe</item>
+        <item>Makro</item>
+        <item>Panel</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Immer</item>
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (sehr schnell)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (langsam)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Klassisch</item>
+        <item>Dunkel</item>
+        <item>Glas</item>
+        <item>Militär</item>
+        <item>Neon</item>
+    </string-array>
 </resources>
