@@ -568,4 +568,9 @@
     <string name="hotkey_ui_cancel">Batal</string>
     <string name="hotkey_ui_save">Simpan</string>
     <string name="hotkey_ui_close">Tutup</string>
+    <string name="hotkey_ui_width">Lebar</string>
+    <string name="hotkey_ui_height">Tinggi</string>
+    <string name="hotkey_ui_opacity">Opasitas</string>
+    <string name="hotkey_ui_all_buttons"> (semua tombol)</string>
+    <string name="hotkey_ui_selected_button"> (tombol terpilih)</string>
 </resources>
