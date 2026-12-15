@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">취소</string>
     <string name="hotkey_ui_save">저장</string>
     <string name="hotkey_ui_close">닫기</string>
+    <string name="hotkey_ui_width">너비</string>
+    <string name="hotkey_ui_height">높이</string>
+    <string name="hotkey_ui_opacity">불투명도</string>
+    <string name="hotkey_ui_all_buttons"> (모든 버튼)</string>
+    <string name="hotkey_ui_selected_button"> (선택한 버튼)</string>
 </resources>
