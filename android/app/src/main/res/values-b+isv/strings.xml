@@ -718,4 +718,6 @@
         <item>Vojenny</item>
         <item>Neon</item>
     </string-array>
+    <string name="setup_disable_shell_map">Vykľuči animovany fon menju</string>
+    <string name="setup_disable_shell_map_desc">Uživa statičny fon vmesto animovanoj 3D-karty, aby sniziti nagruzku na GPU.</string>
 </resources>
