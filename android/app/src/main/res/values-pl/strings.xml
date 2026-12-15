@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">Nie udało się zapisać układu</string>
     <string name="hotkey_editor_load_failed">Nie udało się otworzyć układu przycisków</string>
     <string name="setup_hotkeys_editor">Edytor przycisków</string>
+    <string name="hotkey_ui_add">Dodaj</string>
+    <string name="hotkey_ui_edit">Edytuj</string>
+    <string name="hotkey_ui_select">Najpierw wybierz przycisk</string>
+    <string name="hotkey_ui_duplicate">Duplikuj</string>
+    <string name="hotkey_ui_delete">Usuń</string>
+    <string name="hotkey_ui_undo">Cofnij</string>
+    <string name="hotkey_ui_undo_empty">Nie ma nic do cofnięcia</string>
+    <string name="hotkey_ui_profiles">Profile</string>
+    <string name="hotkey_ui_export">Eksportuj</string>
+    <string name="hotkey_ui_import">Importuj</string>
+    <string name="hotkey_ui_defaults">Domyślne</string>
+    <string name="hotkey_ui_settings">Ustawienia</string>
+    <string name="hotkey_ui_cancel">Anuluj</string>
+    <string name="hotkey_ui_save">Zapisz</string>
+    <string name="hotkey_ui_close">Zamknij</string>
 </resources>
