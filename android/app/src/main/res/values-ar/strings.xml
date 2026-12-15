@@ -718,4 +718,6 @@
     <string name="hotkey_ui_enabled">مفعّل</string>
     <string name="hotkey_ui_disabled">معطّل</string>
     <string name="hotkey_ui_default_profile">الافتراضي</string>
+    <string name="setup_disable_shell_map">إيقاف خلفية القائمة المتحركة</string>
+    <string name="setup_disable_shell_map_desc">استخدام خلفية ثابتة للقائمة بدلاً من خريطة ثلاثية الأبعاد متحركة لتخفيف الحمل على معالج الرسوميات.</string>
 </resources>
