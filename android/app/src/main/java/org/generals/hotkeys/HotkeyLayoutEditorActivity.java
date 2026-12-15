@@ -212,20 +212,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             button.setAlpha((float) key.optDouble("alpha", .78));
             item.addView(button, new FrameLayout.LayoutParams(-1, -1));
 
-            if (i == selected) {
-                View handle = new View(this);
-                GradientDrawable dot = new GradientDrawable();
-                dot.setShape(GradientDrawable.OVAL);
-                dot.setColor(accent);
-                dot.setStroke(dp(2), Color.WHITE);
-                handle.setBackground(dot);
-                handle.setElevation(dp(3));
-                FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(22), dp(22),
-                        Gravity.BOTTOM | Gravity.RIGHT);
-                item.addView(handle, hp);
-                handle.setContentDescription(getString(R.string.hotkey_editor_hint));
-                handle.setOnTouchListener((view, event) -> resizeTouch(view, item, key, event));
-            }
+            if (i == selected) addResizeHandle(item, key);
 
             float x = (float) key.optDouble("x", .5);
             float y = (float) key.optDouble("y", .5);
@@ -233,6 +220,21 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             item.setY(clamp(y * stageHeight - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
             item.setOnTouchListener((view, event) -> moveTouch(view, key, index, event));
         }
+    }
+
+    private void addResizeHandle(FrameLayout item, JSONObject key) {
+        View handle = new View(this);
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(accent);
+        dot.setStroke(dp(2), Color.WHITE);
+        handle.setBackground(dot);
+        handle.setElevation(dp(3));
+        FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(22), dp(22),
+                Gravity.BOTTOM | Gravity.RIGHT);
+        item.addView(handle, hp);
+        handle.setContentDescription(getString(R.string.hotkey_editor_hint));
+        handle.setOnTouchListener((view, event) -> resizeTouch(view, item, key, event));
     }
 
     private boolean moveTouch(View item, JSONObject key, int index, MotionEvent event) {
@@ -371,7 +373,18 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             int val = (int) Math.round(key.optDouble(field, field.equals("alpha") ? .78 : 1) * 100);
             bar.setProgress(Math.max(0, Math.min(bar.getMax(), val - min)));
         }
-        placeKeys();
+        for (int i = 0; i < stage.getChildCount(); i++) {
+            View child = stage.getChildAt(i);
+            if (!(child instanceof FrameLayout)) continue;
+            FrameLayout item = (FrameLayout) child;
+            if (item.getChildCount() == 0) continue;
+            View button = item.getChildAt(0);
+            boolean active = i == selected;
+            button.setBackground(background(active ? blend(accent, surface, .35f)
+                    : blend(surfaceHigh, foreground, .07f), dp(10), active ? accent : outline));
+            if (active && item.getChildCount() == 1) addResizeHandle(item, keys.get(i));
+            else if (!active && item.getChildCount() > 1) item.removeViewAt(1);
+        }
     }
 
     private void saveProfile() {
