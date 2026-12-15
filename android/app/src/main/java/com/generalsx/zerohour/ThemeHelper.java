@@ -17,7 +17,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
  * (colors_palettes.xml): UiKit.color() maps a standard colour to the chosen palette, and apply()
  * sets the matching Material theme, so screens keep naming the standard colours.
  */
-final class ThemeHelper {
+public final class ThemeHelper {
     static final int STANDARD = 0;
     static final int NAVY = 1;
     static final int DAY = 2;
