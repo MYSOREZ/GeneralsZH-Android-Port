@@ -234,18 +234,23 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
 
     private void addResizeHandle(FrameLayout item, JSONObject key) {
-        View handle = new View(this);
-        GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
-        dot.setColor(accent);
-        dot.setStroke(dp(2), Color.WHITE);
-        handle.setBackground(dot);
-        handle.setElevation(dp(3));
-        FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(22), dp(22),
+        // Large invisible hit area, with a small visible circular grip in the corner.
+        FrameLayout hitTarget = new FrameLayout(this);
+        FrameLayout.LayoutParams hitLp = new FrameLayout.LayoutParams(dp(44), dp(44),
                 Gravity.BOTTOM | Gravity.RIGHT);
-        item.addView(handle, hp);
-        handle.setContentDescription(getString(R.string.hotkey_editor_hint));
-        handle.setOnTouchListener((view, event) -> resizeTouch(view, item, key, event));
+        View dot = new View(this);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(accent);
+        shape.setStroke(dp(2), Color.WHITE);
+        dot.setBackground(shape);
+        dot.setElevation(dp(3));
+        FrameLayout.LayoutParams dotLp = new FrameLayout.LayoutParams(dp(16), dp(16),
+                Gravity.BOTTOM | Gravity.RIGHT);
+        hitTarget.addView(dot, dotLp);
+        item.addView(hitTarget, hitLp);
+        hitTarget.setContentDescription(getString(R.string.hotkey_editor_hint));
+        hitTarget.setOnTouchListener((view, event) -> resizeTouch(view, item, key, event));
     }
 
     private boolean moveTouch(View item, JSONObject key, int index, MotionEvent event) {
