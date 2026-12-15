@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">EZ Generals</string>
+    <string name="app_name">EZ General</string>
     <string name="common_cancel">إلغاء</string>
 
     <!-- SetupActivity: title / fallback -->
@@ -529,8 +529,8 @@
     <string name="setup_legal_original_developer">مطوّر النسخة الأصلية</string>
     <string name="setup_legal_p1">Command &amp; Conquer: Generals — Zero Hour © 2003 لشركة Electronic Arts Inc. إن أسماء Command &amp; Conquer وGenerals وZero Hour علامات تجارية أو علامات تجارية مسجلة لشركة Electronic Arts Inc. وتبقى جميع أصول اللعبة ملكاً لأصحاب الحقوق المعنيين.</string>
     <string name="setup_legal_p2">هذا مشروع جماهيري غير رسمي وغير تجاري. لا تربطه أي علاقة بشركة Electronic Arts أو Westwood Studios أو أي صاحب حقوق آخر، ولم تتم المصادقة عليه أو رعايته أو إنتاجه من قبلهم. لا يتضمن هذا التطبيق أي أصول من اللعبة ولا يوزعها؛ يجب عليك توفير نسختك الخاصة من اللعبة التي حصلت عليها بصورة قانونية.</string>
-    <string name="setup_legal_p3">يعود أصل الشيفرة المصدرية للمحرك إلى إصدار Electronic Arts المنشور بموجب GPL v3 وإلى مشاريع النقل المجتمعية المبنية عليه، بما فيها TheSuperHackers وFighter19 وfbraz3/GeneralsX وMYSOREZ/GeneralsZH-Android-Port. يُعد EZ Generals عملاً مشتقاً من MYSOREZ/GeneralsZH-Android-Port. ويحتفظ المشروع الأصلي ومساهموه بحقوق التأليف وملكية أعمالهم.</string>
-    <string name="setup_legal_p4">الإضافات الأصلية في EZ Generals © 2026 Eng Zain، وهي منشورة بموجب رخصة GNU General Public License الإصدار 3، إلى جانب الشروط الإضافية لشركة Electronic Arts. لا يدّعي هذا الإشعار ملكية حصرية للمحرك الأساسي أو المشروع الأصلي أو اللعبة الأصلية أو أصولها. يمكنك دراسة الشيفرة المشمولة بـ GPL وتعديلها وإعادة توزيعها وفق تلك الرخص.</string>
+    <string name="setup_legal_p3">يعود أصل الشيفرة المصدرية للمحرك إلى إصدار Electronic Arts المنشور بموجب GPL v3 وإلى مشاريع النقل المجتمعية المبنية عليه، بما فيها TheSuperHackers وFighter19 وfbraz3/GeneralsX وMYSOREZ/GeneralsZH-Android-Port. يُعد EZ General عملاً مشتقاً من MYSOREZ/GeneralsZH-Android-Port. ويحتفظ المشروع الأصلي ومساهموه بحقوق التأليف وملكية أعمالهم.</string>
+    <string name="setup_legal_p4">الإضافات الأصلية في EZ General © 2026 Eng Zain، وهي منشورة بموجب رخصة GNU General Public License الإصدار 3، إلى جانب الشروط الإضافية لشركة Electronic Arts. لا يدّعي هذا الإشعار ملكية حصرية للمحرك الأساسي أو المشروع الأصلي أو اللعبة الأصلية أو أصولها. يمكنك دراسة الشيفرة المشمولة بـ GPL وتعديلها وإعادة توزيعها وفق تلك الرخص.</string>
     <string name="setup_legal_p5">الشيفرة المصدرية والرخصة: https://github.com/bbjyh8791-dot/GeneralsZH-Android-Port (هذه النسخة) وhttps://github.com/MYSOREZ/GeneralsZH-Android-Port (المشروع الأصلي).</string>
     <string name="setup_legal_p6">تشمل المكونات التابعة لجهات خارجية SDL3 وDXVK وOpenAL Soft وFFmpeg وGameNetworkingSockets وتبعياتها. يخضع كل مكوّن لرخصته وحقوق نشره الخاصة؛ راجع شجرة المصدر والمشاريع المعنية للتفاصيل.</string>
     <string name="setup_legal_p7">يُقدَّم هذا البرنامج «كما هو» دون أي ضمان من أي نوع، صريحاً كان أو ضمنياً، بما في ذلك على سبيل المثال لا الحصر ضمانات القابلية للتسويق والملاءمة لغرض معين وعدم الانتهاك. ولا يتحمل المؤلفون أو أصحاب حقوق النشر، تحت أي ظرف، المسؤولية عن أي مطالبة أو أضرار أو التزامات أخرى تنشأ عن استخدام هذا البرنامج.</string>
