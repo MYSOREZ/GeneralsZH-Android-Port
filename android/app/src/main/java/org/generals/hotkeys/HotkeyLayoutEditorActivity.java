@@ -48,6 +48,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private String activeProfile = DEFAULT_PROFILE;
     private float density;
     private int stageWidth, stageHeight;
+    private int rootWidth, rootHeight, stageLeft, stageTop;
     private int accent, surface, surfaceHigh, outline, foreground, muted;
     private int touchSlop;
 
@@ -148,9 +149,21 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         stage.setBackground(background(blend(surface, foreground, .035f), dp(16), outline));
         stage.setClipChildren(false);
         root.addView(stage, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            rootWidth = r - l; rootHeight = b - t;
+            if (stage != null) {
+                int[] location = new int[2]; stage.getLocationInWindow(location);
+                int[] rootLocation = new int[2]; root.getLocationInWindow(rootLocation);
+                stageLeft = location[0] - rootLocation[0]; stageTop = location[1] - rootLocation[1];
+                placeKeys();
+            }
+        });
         stage.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            stageWidth = r - l;
-            stageHeight = b - t;
+            stageWidth = r - l; stageHeight = b - t;
+            int[] location = new int[2]; stage.getLocationInWindow(location);
+            int[] rootLocation = new int[2]; root.getLocationInWindow(rootLocation);
+            stageLeft = location[0] - rootLocation[0]; stageTop = location[1] - rootLocation[1];
+            rootWidth = root.getWidth(); rootHeight = root.getHeight();
             placeKeys();
         });
 
@@ -324,8 +337,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
             float x = (float) key.optDouble("x", .5);
             float y = (float) key.optDouble("y", .5);
-            item.setX(clamp(x * stageWidth - size[0] / 2f, 0, Math.max(0, stageWidth - size[0])));
-            item.setY(clamp(y * stageHeight - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
+            item.setX(clamp(x * Math.max(1, rootWidth) - stageLeft - size[0] / 2f, 0, Math.max(0, stageWidth - size[0])));
+            item.setY(clamp(y * Math.max(1, rootHeight) - stageTop - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
             item.setOnTouchListener((view, event) -> moveTouch(view, key, index, event));
         }
     }
@@ -368,8 +381,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                     item.setX(x);
                     item.setY(y);
                     try {
-                        key.put("x", (x + item.getWidth() / 2f) / stageWidth);
-                        key.put("y", (y + item.getHeight() / 2f) / stageHeight);
+                        key.put("x", (stageLeft + x + item.getWidth() / 2f) / Math.max(1, rootWidth));
+                        key.put("y", (stageTop + y + item.getHeight() / 2f) / Math.max(1, rootHeight));
                     } catch (JSONException ignored) {}
                 }
                 return true;
@@ -418,8 +431,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 item.setX(clamp(s[4] - size[0] / 2f, 0, Math.max(0, stageWidth - size[0])));
                 item.setY(clamp(s[5] - size[1] / 2f, 0, Math.max(0, stageHeight - size[1])));
                 try {
-                    key.put("x", (item.getX() + size[0] / 2f) / stageWidth);
-                    key.put("y", (item.getY() + size[1] / 2f) / stageHeight);
+                    key.put("x", (stageLeft + item.getX() + size[0] / 2f) / Math.max(1, rootWidth));
+                    key.put("y", (stageTop + item.getY() + size[1] / 2f) / Math.max(1, rootHeight));
                 } catch (JSONException ignored) {}
                 return true;
             }
