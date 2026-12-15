@@ -4,7 +4,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.text.InputType;
 import android.content.SharedPreferences;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -133,70 +137,53 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
 
     private void buildScreen() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(12), dp(16), dp(12));
-        root.setBackgroundColor(surface);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(8, 12, 18));
 
-        TextView heading = text(getString(R.string.hotkey_editor_title), 20, true);
-        root.addView(heading);
-        TextView hint = text(getString(R.string.hotkey_editor_hint), 13, false);
-        hint.setTextColor(muted);
-        hint.setPadding(0, dp(5), 0, dp(10));
-        root.addView(hint);
-
+        // The editing canvas now occupies the complete game viewport. The HUD
+        // reference is drawn underneath the draggable keys, using the supplied
+        // 2460x1080 screenshot's proportions and anchor regions.
         stage = new FrameLayout(this);
-        stage.setBackground(background(blend(surface, foreground, .035f), dp(16), outline));
         stage.setClipChildren(false);
-        root.addView(stage, new LinearLayout.LayoutParams(-1, 0, 1));
+        stage.addView(new GameReferenceBackdrop(this),
+                new FrameLayout.LayoutParams(-1, -1));
+        root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
+
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            rootWidth = r - l; rootHeight = b - t;
-            if (stage != null) {
-                int[] location = new int[2]; stage.getLocationInWindow(location);
-                int[] rootLocation = new int[2]; root.getLocationInWindow(rootLocation);
-                stageLeft = location[0] - rootLocation[0]; stageTop = location[1] - rootLocation[1];
-                placeKeys();
-            }
-        });
-        stage.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            stageWidth = r - l; stageHeight = b - t;
-            int[] location = new int[2]; stage.getLocationInWindow(location);
-            int[] rootLocation = new int[2]; root.getLocationInWindow(rootLocation);
-            stageLeft = location[0] - rootLocation[0]; stageTop = location[1] - rootLocation[1];
-            rootWidth = root.getWidth(); rootHeight = root.getHeight();
+            rootWidth = r - l;
+            rootHeight = b - t;
+            stageWidth = rootWidth;
+            stageHeight = rootHeight;
+            stageLeft = 0;
+            stageTop = 0;
             placeKeys();
         });
 
-        controls = new LinearLayout(this);
-        controls.setOrientation(LinearLayout.VERTICAL);
-        controls.setPadding(dp(12), dp(8), dp(12), dp(8));
-        controls.setBackground(background(surfaceHigh, dp(14), outline));
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
-        cp.topMargin = dp(10);
-        root.addView(controls, cp);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setPadding(dp(12), dp(7), dp(12), dp(7));
+        header.setBackground(background(0xE817202A, dp(13), 0x884A5968));
+        TextView heading = text(getString(R.string.hotkey_editor_title), 17, true);
+        header.addView(heading);
+        TextView hint = text("حرّك الأزرار فوق معاينة واجهة اللعبة — مساحة المعاينة تمثل الشاشة كاملة", 11, false);
+        hint.setTextColor(muted);
+        header.addView(hint);
 
-        selectedTitle = text(getString(R.string.hotkey_editor_select), 14, true);
-        controls.addView(selectedTitle);
         HorizontalScrollView toolsScroll = new HorizontalScrollView(this);
         toolsScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout tools = new LinearLayout(this);
         tools.setGravity(Gravity.CENTER_VERTICAL);
         tools.setOrientation(LinearLayout.HORIZONTAL);
-        tools.addView(action("＋ إضافة", true), new LinearLayout.LayoutParams(-2, dp(40)));
-        tools.addView(action("حذف", false), spacedTool());
-        tools.addView(action("الشكل", false), spacedTool());
-        tools.addView(action("اللون", false), spacedTool());
-        tools.addView(action("الأيقونة", false), spacedTool());
-        tools.addView(action("النوع", false), spacedTool());
-        tools.addView(action("المفتاح", false), spacedTool());
-        tools.addView(action("الاسم", false), spacedTool());
-        tools.addView(action("إعدادات", false), spacedTool());
-        tools.addView(action("تكرار", false), spacedTool());
-        tools.addView(action("تراجع", false), spacedTool());
-        tools.addView(action("الملفات", false), spacedTool());
-        tools.addView(action("خيارات", false), spacedTool());
+        String[] labels = {"＋ إضافة", "حذف", "الشكل", "اللون", "الأيقونة", "النوع",
+                "المفتاح", "الاسم", "إعدادات", "تكرار", "تراجع", "الملفات",
+                "خيارات", "نسخ", "لصق", "افتراضي"};
+        for (int i = 0; i < labels.length; i++)
+            tools.addView(action(labels[i], i == 0), i == 0
+                    ? new LinearLayout.LayoutParams(-2, dp(36)) : spacedTool());
         toolsScroll.addView(tools);
-        controls.addView(toolsScroll);
+        header.addView(toolsScroll);
+        root.addView(header, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+
         ((TextView) tools.getChildAt(0)).setOnClickListener(v -> addKey());
         ((TextView) tools.getChildAt(1)).setOnClickListener(v -> deleteSelected());
         ((TextView) tools.getChildAt(2)).setOnClickListener(v -> chooseShape());
@@ -210,13 +197,35 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(10)).setOnClickListener(v -> undoEdit());
         ((TextView) tools.getChildAt(11)).setOnClickListener(v -> profilesDialog());
         ((TextView) tools.getChildAt(12)).setOnClickListener(v -> settingsDialog());
+        ((TextView) tools.getChildAt(13)).setOnClickListener(v -> exportClipboard());
+        ((TextView) tools.getChildAt(14)).setOnClickListener(v -> importClipboard());
+        ((TextView) tools.getChildAt(15)).setOnClickListener(v -> resetLayout());
 
+        controls = new LinearLayout(this);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.setPadding(dp(10), dp(6), dp(10), dp(7));
+        controls.setBackground(background(0xE817202A, dp(14), 0x884A5968));
+        selectedTitle = text(getString(R.string.hotkey_editor_select), 12, true);
+        controls.addView(selectedTitle);
+
+        LinearLayout sliderHeader = new LinearLayout(this);
+        sliderHeader.setGravity(Gravity.CENTER_VERTICAL);
+        TextView sliderToggle = action("الحجم والشفافية  ⌃", false);
+        sliderHeader.addView(sliderToggle);
+        controls.addView(sliderHeader);
         HorizontalScrollView sliderScroll = new HorizontalScrollView(this);
         sliderScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout sliders = new LinearLayout(this);
         sliders.setOrientation(LinearLayout.HORIZONTAL);
         sliderScroll.addView(sliders);
         controls.addView(sliderScroll);
+        sliderScroll.setVisibility(View.GONE);
+        sliderToggle.setOnClickListener(v -> {
+            boolean show = sliderScroll.getVisibility() != View.VISIBLE;
+            sliderScroll.setVisibility(show ? View.VISIBLE : View.GONE);
+            sliderToggle.setText(show ? "الحجم والشفافية  ⌄" : "الحجم والشفافية  ⌃");
+        });
+
         LinearLayout previousControls = controls;
         controls = sliders;
         addSlider(getString(R.string.hotkey_editor_width), "widthScale", 45, 280, 100);
@@ -230,15 +239,92 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         TextView save = action(getString(R.string.hotkey_editor_save), true);
         actions.addView(cancel);
         actions.addView(save);
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, dp(48));
-        ap.topMargin = dp(8);
-        root.addView(actions, ap);
+        controls.addView(actions);
         cancel.setOnClickListener(v -> finish());
         save.setOnClickListener(v -> saveProfile());
+        root.addView(controls, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+
         setContentView(root);
-        placeKeys();
+        stage.post(this::placeKeys);
     }
 
+    /** Lightweight HUD guide based on the supplied in-game screenshot (2460x1080).
+     *  It is intentionally a guide, not a second interactive game surface. */
+    private final class GameReferenceBackdrop extends View {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        GameReferenceBackdrop(android.content.Context context) { super(context); }
+
+        private void panel(Canvas canvas, float l, float t, float r, float b, int color) {
+            p.setColor(color);
+            p.setStyle(Paint.Style.FILL);
+            canvas.drawRoundRect(l, t, r, b, dp(5), dp(5), p);
+            p.setColor(0xAA4B6D91);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(dp(1.2f));
+            canvas.drawRoundRect(l, t, r, b, dp(5), dp(5), p);
+            p.setStyle(Paint.Style.FILL);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float sx = getWidth() / 2460f, sy = getHeight() / 1080f;
+            canvas.save();
+            canvas.scale(sx, sy);
+            p.setShader(new android.graphics.LinearGradient(0, 0, 0, 1080,
+                    0xFF202633, 0xFF090D14, android.graphics.Shader.TileMode.CLAMP));
+            canvas.drawRect(0, 0, 2460, 1080, p);
+            p.setShader(null);
+
+            // Dim tactical terrain and broad road lanes.
+            p.setColor(0xFF252B35);
+            canvas.drawRect(0, 0, 2460, 760, p);
+            p.setColor(0xFF303541);
+            p.setStrokeWidth(3);
+            canvas.drawLine(420, 0, 880, 610, p);
+            canvas.drawLine(1280, 0, 1600, 620, p);
+            canvas.drawLine(0, 610, 2460, 610, p);
+            p.setColor(0xFF343A45);
+            p.setStrokeWidth(18);
+            canvas.drawLine(600, 500, 1400, 500, p);
+            canvas.drawLine(1400, 500, 1900, 120, p);
+            canvas.drawLine(1400, 500, 1880, 720, p);
+
+            // Subtle structures to make the background read like a live map.
+            for (int i = 0; i < 7; i++) {
+                float x = 850 + i * 95;
+                panel(canvas, x, 280 + (i % 2) * 28, x + 72, 350 + (i % 2) * 28, 0xCC303946);
+            }
+
+            // Screenshot-matched HUD anchors: minimap, bottom command strip,
+            // right-side command panel, top-left status and top-right timer.
+            panel(canvas, 8, 742, 430, 1072, 0xF0080D13);
+            panel(canvas, 760, 890, 1695, 1070, 0xF0080D13);
+            panel(canvas, 2085, 860, 2450, 1070, 0xF0080D13);
+            panel(canvas, 2320, 685, 2450, 845, 0xCC0A111A);
+            p.setColor(0xFF465365);
+            p.setStrokeWidth(2);
+            canvas.drawRect(50, 765, 390, 1055, p);
+            p.setColor(0xFF58634C);
+            canvas.drawRect(55, 770, 385, 1050, p);
+            p.setColor(0xFFB7A84A);
+            p.setStyle(Paint.Style.STROKE);
+            Path viewCone = new Path();
+            viewCone.moveTo(255, 785); viewCone.lineTo(370, 785);
+            viewCone.lineTo(350, 870); viewCone.lineTo(285, 870); viewCone.close();
+            canvas.drawPath(viewCone, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFF7FA5D7);
+            canvas.drawRect(780, 902, 1680, 908, p);
+            canvas.drawRect(2110, 880, 2428, 885, p);
+            p.setColor(0xFF9EACBD);
+            p.setTextSize(34);
+            canvas.drawText("MINIMAP", 72, 735, p);
+            canvas.drawText("COMMAND / HOTKEY AREA", 820, 875, p);
+            canvas.drawText("RIGHT HUD", 2140, 845, p);
+            canvas.drawText("TOP STATUS", 80, 55, p);
+            canvas.restore();
+        }
+    }
     private LinearLayout.LayoutParams spacedTool() {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(40));
         lp.setMarginStart(dp(7));
@@ -745,6 +831,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         if (!hasSelection()) return;
         String[] shapes = {"SQUARE", "CIRCLE", "RECT", "HEX", "SQUIRCLE", "DIAMOND", "OCTAGON", "PILL", "SHIELD", "CUT"};
         new AlertDialog.Builder(this).setTitle("شكل الزر").setItems(shapes, (d, which) -> {
+            pushUndo();
             try { keys.get(selected).put("shape", shapes[which]); placeKeys(); refreshSelection(); }
             catch (JSONException ignored) {}
         }).show();
@@ -755,6 +842,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         String[] names = {"افتراضي", "أزرق", "أحمر", "أخضر", "أصفر", "بنفسجي", "برتقالي", "وردي"};
         int[] colors = {0, 0xFF4FC3F7, 0xFFEF5350, 0xFF66BB6A, 0xFFFFCA28, 0xFFAB47BC, 0xFFFFA726, 0xFFF06292};
         new AlertDialog.Builder(this).setTitle("لون الزر").setItems(names, (d, which) -> {
+            pushUndo();
             try { keys.get(selected).put("color", colors[which]); placeKeys(); refreshSelection(); }
             catch (JSONException ignored) {}
         }).show();
@@ -769,6 +857,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         new AlertDialog.Builder(this).setTitle("أيقونة الزر").setView(input)
                 .setNegativeButton("إلغاء", null)
                 .setPositiveButton("حفظ", (d, w) -> {
+                    pushUndo();
                     try { keys.get(selected).put("icon", input.getText().toString()); placeKeys(); }
                     catch (JSONException ignored) {}
                 }).show();
@@ -778,6 +867,81 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         if (selected >= 0 && selected < keys.size()) return true;
         Toast.makeText(this, "حدد زراً أولاً", Toast.LENGTH_SHORT).show();
         return false;
+    }
+
+    private void exportClipboard() {
+        try {
+            JSONObject bundle = new JSONObject(serializeKeys()).put("name", activeProfile);
+            ClipboardManager manager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            manager.setPrimaryClip(ClipData.newPlainText("hotkeys", bundle.toString(2)));
+            Toast.makeText(this, "تم نسخ تخطيط الأزرار", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر نسخ التخطيط", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void importClipboard() {
+        try {
+            ClipboardManager manager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            ClipData clip = manager.getPrimaryClip();
+            if (clip == null || clip.getItemCount() == 0) throw new IllegalArgumentException();
+            CharSequence raw = clip.getItemAt(0).coerceToText(this);
+            JSONObject root = new JSONObject(String.valueOf(raw));
+            JSONArray incoming = root.getJSONArray("keys");
+            if (incoming.length() == 0 || incoming.length() > 100) throw new IllegalArgumentException();
+            JSONArray validated = new JSONArray();
+            for (int i = 0; i < incoming.length(); i++) {
+                JSONObject k = new JSONObject(incoming.getJSONObject(i).toString());
+                String name = k.optString("key", "").trim().toUpperCase(java.util.Locale.ROOT);
+                double x = k.optDouble("x", Double.NaN), y = k.optDouble("y", Double.NaN);
+                if (name.isEmpty() || !Double.isFinite(x) || !Double.isFinite(y)
+                        || x < 0 || x > 1 || y < 0 || y > 1) throw new IllegalArgumentException();
+                k.put("key", name);
+                validated.put(k);
+            }
+            pushUndo();
+            keys.clear();
+            for (int i = 0; i < validated.length(); i++) keys.add(validated.getJSONObject(i));
+            activeProfile = root.optString("name", activeProfile);
+            saveImportedProfile();
+            selected = -1;
+            placeKeys();
+            selectedTitle.setText(getString(R.string.hotkey_editor_select));
+            Toast.makeText(this, "تم استيراد التخطيط من الحافظة", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "الحافظة لا تحتوي ملف تخطيط صالح", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void saveImportedProfile() throws Exception {
+        String layout = serializeKeys();
+        JSONObject profiles = new JSONObject(prefs.getString("profiles", "{}"));
+        profiles.put(activeProfile, layout);
+        prefs.edit().putString("profiles", profiles.toString())
+                .putString("active", activeProfile).putString("layout", layout).apply();
+    }
+
+    private void resetLayout() {
+        new AlertDialog.Builder(this).setTitle("استعادة التخطيط الافتراضي")
+                .setMessage("سيتم استبدال الأزرار الحالية بالتخطيط الافتراضي. يمكنك التراجع قبل الحفظ.")
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("استعادة", (d, w) -> {
+                    pushUndo();
+                    keys.clear();
+                    String[] defaults = {"E", "Q", "W", "R", "A", "S", "D", "F", "SPACE", "ESC"};
+                    for (int i = 0; i < defaults.length; i++) {
+                        try {
+                            keys.add(new JSONObject().put("key", defaults[i])
+                                    .put("x", 0.12 + (i % 5) * 0.09)
+                                    .put("y", 0.66 + (i / 5) * 0.10)
+                                    .put("size", 1).put("widthScale", 1).put("heightScale", 1)
+                                    .put("alpha", .78).put("shape", "SQUARE").put("type", "CLICK"));
+                        } catch (Exception ignored) {}
+                    }
+                    selected = -1;
+                    placeKeys();
+                    selectedTitle.setText(getString(R.string.hotkey_editor_select));
+                }).show();
     }
 
     private void saveProfile() {
