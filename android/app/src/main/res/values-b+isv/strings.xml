@@ -679,4 +679,43 @@
     <string name="hotkey_ui_enabled">Vključeno</string>
     <string name="hotkey_ui_disabled">Izključeno</string>
     <string name="hotkey_ui_default_profile">Po defoltu</string>
+    <string-array name="hotkey_type_hints">
+        <item>Ostaje pritisnuty, dok tvoj prst dotykaet se knopky</item>
+        <item>Jedno dotyknutje zakreplja je; drugo otpuščaet</item>
+        <item>Dotykni, da vyzvati grupu; držy, da sohraniti je (CTRL + klaviša)</item>
+        <item>Posylaet klaviše po redě. WAIT300 = čekati 300 ms</item>
+        <item>Dotykni, da pokazati ili skryti knopky izbranoj paneli</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Klik</item>
+        <item>Preklop</item>
+        <item>Grupa</item>
+        <item>Makro</item>
+        <item>Panel</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Vždy</item>
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (velmi brzo)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (medleno)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Klasika</item>
+        <item>Temny</item>
+        <item>Steklo</item>
+        <item>Vojenny</item>
+        <item>Neon</item>
+    </string-array>
 </resources>
