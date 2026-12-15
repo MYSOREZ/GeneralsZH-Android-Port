@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">Cancelar</string>
     <string name="hotkey_ui_save">Salvar</string>
     <string name="hotkey_ui_close">Fechar</string>
+    <string name="hotkey_ui_width">Largura</string>
+    <string name="hotkey_ui_height">Altura</string>
+    <string name="hotkey_ui_opacity">Opacidade</string>
+    <string name="hotkey_ui_all_buttons"> (todos os botões)</string>
+    <string name="hotkey_ui_selected_button"> (botão selecionado)</string>
 </resources>
