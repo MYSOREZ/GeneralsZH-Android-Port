@@ -715,4 +715,7 @@
         <item>عسكري</item>
         <item>نيون</item>
     </string-array>
+    <string name="hotkey_ui_enabled">مفعّل</string>
+    <string name="hotkey_ui_disabled">معطّل</string>
+    <string name="hotkey_ui_default_profile">الافتراضي</string>
 </resources>
