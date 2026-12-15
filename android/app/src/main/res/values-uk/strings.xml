@@ -679,4 +679,43 @@
     <string name="hotkey_ui_enabled">Увімкнено</string>
     <string name="hotkey_ui_disabled">Вимкнено</string>
     <string name="hotkey_ui_default_profile">За замовчуванням</string>
+    <string-array name="hotkey_type_hints">
+        <item>Залишається натиснутою, доки ви торкаєтеся кнопки</item>
+        <item>Одне натискання фіксує її, друге — відпускає</item>
+        <item>Натисніть, щоб викликати групу; утримуйте, щоб зберегти її (CTRL + клавіша)</item>
+        <item>Надсилає клавіші послідовно. WAIT300 = зачекати 300 мс</item>
+        <item>Натисніть, щоб показати або приховати кнопки вибраної панелі</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Натискання</item>
+        <item>Перемикач</item>
+        <item>Група</item>
+        <item>Макрос</item>
+        <item>Панель</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Завжди</item>
+        <item>Панель 1</item>
+        <item>Панель 2</item>
+        <item>Панель 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Панель 1</item>
+        <item>Панель 2</item>
+        <item>Панель 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 мс (дуже швидко)</item>
+        <item>60 мс</item>
+        <item>100 мс</item>
+        <item>200 мс</item>
+        <item>400 мс (повільно)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Класична</item>
+        <item>Темна</item>
+        <item>Скло</item>
+        <item>Військова</item>
+        <item>Неон</item>
+    </string-array>
 </resources>
