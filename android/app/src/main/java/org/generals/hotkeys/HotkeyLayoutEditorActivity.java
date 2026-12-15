@@ -46,7 +46,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         density = getResources().getDisplayMetrics().density;
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (!loadActiveProfile()) {
-            Toast.makeText(this, "تعذّر فتح تخطيط الأزرار", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.hotkey_editor_load_failed), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -75,9 +75,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         root.setPadding(dp(16), dp(12), dp(16), dp(12));
         root.setBackgroundColor(Color.rgb(18, 22, 29));
 
-        TextView heading = text("محرر أزرار الاختصارات", 20, true);
+        TextView heading = text(getString(R.string.hotkey_editor_title), 20, true);
         root.addView(heading);
-        TextView hint = text("اسحب الزر لتحريكه، ثم اختره لتعديل أبعاده وشفافيته.", 13, false);
+        TextView hint = text(getString(R.string.hotkey_editor_hint), 13, false);
         hint.setPadding(0, dp(5), 0, dp(10));
         root.addView(hint);
 
@@ -97,16 +97,16 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         cp.topMargin = dp(10);
         root.addView(controls, cp);
 
-        selectedTitle = text("اختر زراً من المعاينة", 14, true);
+        selectedTitle = text(getString(R.string.hotkey_editor_select), 14, true);
         controls.addView(selectedTitle);
-        addSlider("العرض", "widthScale", 45, 280, 100);
-        addSlider("الارتفاع", "heightScale", 45, 280, 100);
-        addSlider("الشفافية", "alpha", 20, 100, 78);
+        addSlider(getString(R.string.hotkey_editor_width), "widthScale", 45, 280, 100);
+        addSlider(getString(R.string.hotkey_editor_height), "heightScale", 45, 280, 100);
+        addSlider(getString(R.string.hotkey_editor_opacity), "alpha", 20, 100, 78);
 
         LinearLayout actions = new LinearLayout(this);
         actions.setGravity(Gravity.END);
-        TextView cancel = action("إلغاء", false);
-        TextView save = action("حفظ التخطيط", true);
+        TextView cancel = action(getString(R.string.hotkey_editor_cancel), false);
+        TextView save = action(getString(R.string.hotkey_editor_save), true);
         actions.addView(cancel);
         actions.addView(save);
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, dp(48));
@@ -269,10 +269,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             profiles.put(active, layout);
             prefs.edit().putString("profiles", profiles.toString())
                     .putString("active", active).apply();
-            Toast.makeText(this, "تم حفظ التخطيط، وسيظهر داخل اللعبة عند تشغيلها", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.hotkey_editor_saved), Toast.LENGTH_LONG).show();
             finish();
         } catch (Exception e) {
-            Toast.makeText(this, "تعذّر حفظ التخطيط", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.hotkey_editor_save_failed), Toast.LENGTH_LONG).show();
         }
     }
 }
