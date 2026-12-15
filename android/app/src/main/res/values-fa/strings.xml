@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">لغو</string>
     <string name="hotkey_ui_save">ذخیره</string>
     <string name="hotkey_ui_close">بستن</string>
+    <string name="hotkey_ui_width">عرض</string>
+    <string name="hotkey_ui_height">ارتفاع</string>
+    <string name="hotkey_ui_opacity">شفافیت</string>
+    <string name="hotkey_ui_all_buttons"> (همه دکمه‌ها)</string>
+    <string name="hotkey_ui_selected_button"> (دکمه انتخاب‌شده)</string>
 </resources>
