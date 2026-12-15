@@ -31,6 +31,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.List;
 
 /** Launcher editor for the exact profile JSON consumed by HotkeyOverlay. */
@@ -174,6 +175,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         tools.addView(action("اللون", false), spacedTool());
         tools.addView(action("الأيقونة", false), spacedTool());
         tools.addView(action("النوع", false), spacedTool());
+        tools.addView(action("المفتاح", false), spacedTool());
         tools.addView(action("الاسم", false), spacedTool());
         tools.addView(action("إعدادات", false), spacedTool());
         tools.addView(action("تكرار", false), spacedTool());
@@ -187,11 +189,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(3)).setOnClickListener(v -> chooseColor());
         ((TextView) tools.getChildAt(4)).setOnClickListener(v -> editIcon());
         ((TextView) tools.getChildAt(5)).setOnClickListener(v -> chooseType());
-        ((TextView) tools.getChildAt(6)).setOnClickListener(v -> editLabel());
-        ((TextView) tools.getChildAt(7)).setOnClickListener(v -> editAdvanced());
-        ((TextView) tools.getChildAt(8)).setOnClickListener(v -> duplicateSelected());
-        ((TextView) tools.getChildAt(9)).setOnClickListener(v -> undoEdit());
-        ((TextView) tools.getChildAt(10)).setOnClickListener(v -> profilesDialog());
+        ((TextView) tools.getChildAt(6)).setOnClickListener(v -> editKeyName());
+        ((TextView) tools.getChildAt(7)).setOnClickListener(v -> editLabel());
+        ((TextView) tools.getChildAt(8)).setOnClickListener(v -> editAdvanced());
+        ((TextView) tools.getChildAt(9)).setOnClickListener(v -> duplicateSelected());
+        ((TextView) tools.getChildAt(10)).setOnClickListener(v -> undoEdit());
+        ((TextView) tools.getChildAt(11)).setOnClickListener(v -> profilesDialog());
 
         HorizontalScrollView sliderScroll = new HorizontalScrollView(this);
         sliderScroll.setHorizontalScrollBarEnabled(false);
@@ -556,6 +559,36 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         }).show();
     }
 
+    private void editKeyName() {
+        if (!hasSelection()) return;
+        JSONObject key = keys.get(selected);
+        String type = key.optString("type", "CLICK");
+        if ("MACRO".equals(type) || "PANEL".equals(type)) { Toast.makeText(this, "هذا النوع يستخدم اسماً تلقائياً", Toast.LENGTH_SHORT).show(); return; }
+        EditText input = new EditText(this); input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+        input.setHint("CTRL+SHIFT+Q"); input.setText(key.optString("key", ""));
+        new AlertDialog.Builder(this).setTitle("اختصار الزر").setView(input).setNegativeButton("إلغاء", null)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    String value = input.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
+                    if (!validKeyName(value)) { Toast.makeText(this, "اختصار غير صالح", Toast.LENGTH_SHORT).show(); return; }
+                    pushUndo(); try { key.put("key", value); placeKeys(); refreshSelection(); } catch (Exception ignored) {}
+                }).show();
+    }
+
+    private boolean validKeyName(String name) {
+        if (name.isEmpty()) return false;
+        String[] parts = name.split("[+]");
+        for (int i = 0; i < parts.length; i++) {
+            String part = parts[i];
+            if (i < parts.length - 1 && !("CTRL".equals(part) || "SHIFT".equals(part) || "ALT".equals(part))) return false;
+            if (i == parts.length - 1) {
+                boolean valid = part.matches("[A-Z]") || part.matches("[0-9]") || part.matches("F([1-9]|1[0-2])");
+                valid |= Arrays.asList("SPACE","ESC","TAB","ENTER","BACKSPACE","DELETE","INSERT","HOME","END","PAGEUP","PAGEDOWN","UP","DOWN","LEFT","RIGHT","CTRL","SHIFT","ALT","COMMA","PERIOD","MINUS","EQUALS","GRAVE").contains(part);
+                if (!valid) return false;
+            }
+        }
+        return true;
+    }
     private void editLabel() {
         if (!hasSelection()) return;
         EditText input = new EditText(this); input.setSingleLine(true); input.setText(keys.get(selected).optString("label", ""));
