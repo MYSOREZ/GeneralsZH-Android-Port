@@ -602,7 +602,24 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         if ("MACRO".equals(key.optString("type", "CLICK"))) {
             EditText input = new EditText(this); input.setText(key.optString("macro", "")); input.setHint("Q, W, CTRL+1, WAIT200, E");
             new AlertDialog.Builder(this).setTitle("تسلسل الماكرو").setView(input).setNegativeButton("إلغاء", null)
-                    .setPositiveButton("حفظ", (d, w) -> { pushUndo(); try { key.put("macro", input.getText().toString().trim()); } catch (Exception ignored) {} }).show();
+                    .setPositiveButton("حفظ", (d, w) -> {
+                        pushUndo();
+                        try { key.put("macro", input.getText().toString().trim()); } catch (Exception ignored) {}
+                        final String[] delays = {"30 ms", "60 ms", "100 ms", "200 ms", "400 ms"};
+                        final int[] values = {30, 60, 100, 200, 400};
+                        int current = key.optInt("delay", 60), selectedDelay = 1;
+                        for (int i = 0; i < values.length; i++) if (values[i] == current) selectedDelay = i;
+                        new AlertDialog.Builder(this).setTitle("الفاصل بين ضغطات الماكرو").setSingleChoiceItems(delays, selectedDelay, (dialog, which) -> {
+                            try { key.put("delay", values[which]); } catch (Exception ignored) {}
+                            dialog.dismiss();
+                        }).setNegativeButton("إغلاق", null).show();
+                    }).show();
+        } else if ("PANEL".equals(key.optString("type", "CLICK"))) {
+            String[] targets = {"لوحة 1", "لوحة 2", "لوحة 3"};
+            new AlertDialog.Builder(this).setTitle("اللوحة التي يتحكم بها الزر").setSingleChoiceItems(targets, Math.max(0, key.optInt("target", 1) - 1), (d, which) -> {
+                pushUndo(); try { key.put("target", which + 1); key.put("key", "P" + (which + 1)); } catch (Exception ignored) {}
+                d.dismiss(); placeKeys(); refreshSelection();
+            }).show();
         } else {
             String[] options = {"ظاهر دائماً", "المجموعة 1", "المجموعة 2", "المجموعة 3"};
             new AlertDialog.Builder(this).setTitle("مجموعة ظهور الزر").setItems(options, (d, which) -> { pushUndo(); try { key.put("panel", which); } catch (Exception ignored) {} }).show();
