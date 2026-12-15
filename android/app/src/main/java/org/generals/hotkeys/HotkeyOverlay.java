@@ -1274,20 +1274,24 @@ public class HotkeyOverlay {
         title.setTypeface(null, Typeface.BOLD);
         title.setTextColor(TXT);
         SeekBar bar = new SeekBar(activity);
-        bar.setMinimumHeight(dp(42));
-        bar.setPadding(dp(2), dp(5), dp(2), dp(5));
+        bar.setMinimumHeight(dp(48));
+        bar.setPadding(dp(4), dp(7), dp(4), dp(7));
         bar.setMax(max);
         bar.setProgress(value);
         bar.setProgressTintList(ColorStateList.valueOf(PRIMARY));
         bar.setProgressBackgroundTintList(ColorStateList.valueOf(OUTLINE));
         bar.setThumbTintList(ColorStateList.valueOf(0xFFE8F7F3));
         bar.setSplitTrack(false);
+        bar.setContentDescription(label + ": " + (value + offset) + "%");
+        title.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int p, boolean user) {
                 if (user) {
                     setter.set(p);
                     applyLive();
-                    title.setText(label + ": " + (p + offset) + "%");
+                    String current = label + ": " + (p + offset) + "%";
+                    title.setText(current);
+                    s.setContentDescription(current);
                 }
             }
             public void onStartTrackingTouch(SeekBar s) {
