@@ -151,7 +151,7 @@ private static final String PREF_COLOR = "launcher_theme_color";
         return colorRes;
     }
 
-static void apply(Activity activity) {
+public static void apply(Activity activity) {
 int palette = palette(activity);
 
     activity.setTheme(palette == NAVY ? R.style.Theme_GeneralsZHSettingsNavy
