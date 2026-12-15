@@ -1244,18 +1244,35 @@ public class HotkeyOverlay {
     }
 
     private void slider(LinearLayout row, String label, int value, int max, int offset, IntSetter setter) {
-        LinearLayout box = new LinearLayout(activity);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(10), dp(7), dp(10), dp(5));
-        box.setBackground(HotkeyOverlay.this.box(SURFACE, dp(14), OUTLINE));
+        LinearLayout card = new LinearLayout(activity);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(10), dp(7), dp(10), dp(5));
+        card.setBackground(HotkeyOverlay.this.box(SURFACE, dp(14), OUTLINE));
+
+        LinearLayout heading = new LinearLayout(activity);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(activity);
-        title.setText(label + ": " + (value + offset) + "%");
+        title.setText(label);
         title.setTextSize(11);
         title.setTypeface(null, Typeface.BOLD);
         title.setTextColor(TXT);
+        heading.addView(title, new LinearLayout.LayoutParams(0, dp(28), 1f));
+
+        TextView valueBadge = new TextView(activity);
+        valueBadge.setText((value + offset) + "%");
+        valueBadge.setTextSize(11);
+        valueBadge.setTypeface(null, Typeface.BOLD);
+        valueBadge.setTextColor(0xFFE8F7F3);
+        valueBadge.setGravity(Gravity.CENTER);
+        valueBadge.setMinWidth(dp(48));
+        valueBadge.setPadding(dp(8), 0, dp(8), 0);
+        valueBadge.setBackground(HotkeyOverlay.this.box(0x332FBF9F, dp(9), 0x665FBFAE));
+        valueBadge.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        heading.addView(valueBadge, new LinearLayout.LayoutParams(-2, dp(26)));
+
         SeekBar bar = new SeekBar(activity);
-        bar.setMinimumHeight(dp(48));
-        bar.setPadding(dp(4), dp(7), dp(4), dp(7));
+        bar.setMinimumHeight(dp(50));
+        bar.setPadding(dp(5), dp(8), dp(5), dp(8));
         bar.setMax(max);
         bar.setProgress(value);
         bar.setProgressTintList(ColorStateList.valueOf(PRIMARY));
@@ -1263,15 +1280,14 @@ public class HotkeyOverlay {
         bar.setThumbTintList(ColorStateList.valueOf(0xFFE8F7F3));
         bar.setSplitTrack(false);
         bar.setContentDescription(label + ": " + (value + offset) + "%");
-        title.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int p, boolean user) {
                 if (user) {
                     setter.set(p);
                     applyLive();
-                    String current = label + ": " + (p + offset) + "%";
-                    title.setText(current);
-                    s.setContentDescription(current);
+                    String current = (p + offset) + "%";
+                    valueBadge.setText(current);
+                    s.setContentDescription(label + ": " + current);
                 }
             }
             public void onStartTrackingTouch(SeekBar s) {
@@ -1280,11 +1296,11 @@ public class HotkeyOverlay {
             }
             public void onStopTrackingTouch(SeekBar s) {}
         });
-        box.addView(title);
-        box.addView(bar);
+        card.addView(heading);
+        card.addView(bar);
         LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(0, -2, 1);
         sliderLp.setMargins(dp(3), dp(2), dp(3), dp(2));
-        row.addView(box, sliderLp);
+        row.addView(card, sliderLp);
     }
 
     // ------------------------------------------------------------ dialog toolkit
