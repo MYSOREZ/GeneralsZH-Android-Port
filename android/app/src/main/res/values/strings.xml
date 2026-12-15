@@ -725,4 +725,6 @@
     <string name="hotkey_ui_enabled">Enabled</string>
     <string name="hotkey_ui_disabled">Disabled</string>
     <string name="hotkey_ui_default_profile">Default</string>
+    <string name="setup_disable_shell_map">Disable animated menu background</string>
+    <string name="setup_disable_shell_map_desc">Use a static menu background instead of the animated 3D shell map to reduce GPU load.</string>
 </resources>
