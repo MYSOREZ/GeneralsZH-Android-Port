@@ -718,4 +718,6 @@
         <item>Militaire</item>
         <item>Néon</item>
     </string-array>
+    <string name="setup_disable_shell_map">Désactiver l’arrière-plan animé du menu</string>
+    <string name="setup_disable_shell_map_desc">Utiliser un arrière-plan fixe au lieu de la carte 3D animée afin de réduire la charge du GPU.</string>
 </resources>
