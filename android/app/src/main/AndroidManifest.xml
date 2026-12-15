@@ -181,6 +181,12 @@
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
         <activity
+            android:name="org.generals.hotkeys.HotkeyLayoutEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.GeneralsZHSettings"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity
             android:name=".ControlBarLibraryActivity"
             android:exported="false"
             android:theme="@style/Theme.GeneralsZHSettings"
