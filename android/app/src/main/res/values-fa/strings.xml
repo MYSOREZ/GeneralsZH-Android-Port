@@ -573,4 +573,16 @@
     <!-- Replay library scope and playback mode -->
     <string name="replay_library_check">بررسی بازپخش</string>
     <string name="replay_library_scope">مدیریت بازپخش در حال حاضر فقط از Zero Hour پشتیبانی می‌کند. برای پخش یا بررسی این ضبط‌ها، Zero Hour را در صفحه اصلی انتخاب کنید.</string>
+    <string name="hotkey_editor_title">ویرایشگر دکمه‌های میانبر</string>
+    <string name="hotkey_editor_hint">دکمه‌ها را برای جابه‌جایی بکشید، سپس برای تنظیم اندازه و شفافیت یکی را انتخاب کنید.</string>
+    <string name="hotkey_editor_select">یک دکمه را در پیش‌نمایش انتخاب کنید</string>
+    <string name="hotkey_editor_width">عرض</string>
+    <string name="hotkey_editor_height">ارتفاع</string>
+    <string name="hotkey_editor_opacity">شفافیت</string>
+    <string name="hotkey_editor_save">ذخیره چیدمان</string>
+    <string name="hotkey_editor_cancel">لغو</string>
+    <string name="hotkey_editor_saved">چیدمان ذخیره شد و در اجرای بعدی بازی استفاده می‌شود.</string>
+    <string name="hotkey_editor_save_failed">ذخیره چیدمان ناموفق بود</string>
+    <string name="hotkey_editor_load_failed">باز کردن چیدمان دکمه‌ها ناموفق بود</string>
+    <string name="setup_hotkeys_editor">ویرایشگر دکمه‌ها</string>
 </resources>
