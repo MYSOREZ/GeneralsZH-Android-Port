@@ -676,4 +676,7 @@
     <string name="hotkey_ui_read_failed">无法读取文件</string>
     <string name="hotkey_ui_invalid_layout">文件或剪贴板中没有有效布局</string>
     <string name="hotkey_ui_imported">已导入配置：%1$s</string>
+    <string name="hotkey_ui_enabled">已启用</string>
+    <string name="hotkey_ui_disabled">已禁用</string>
+    <string name="hotkey_ui_default_profile">默认</string>
 </resources>
