@@ -586,4 +586,19 @@
     <string name="hotkey_editor_save_failed">Layout konnte nicht gespeichert werden</string>
     <string name="hotkey_editor_load_failed">Tastenlayout konnte nicht geöffnet werden</string>
     <string name="setup_hotkeys_editor">Tasteneditor</string>
+    <string name="hotkey_ui_add">Hinzufügen</string>
+    <string name="hotkey_ui_edit">Bearbeiten</string>
+    <string name="hotkey_ui_select">Wähle zuerst eine Schaltfläche</string>
+    <string name="hotkey_ui_duplicate">Duplizieren</string>
+    <string name="hotkey_ui_delete">Löschen</string>
+    <string name="hotkey_ui_undo">Rückgängig</string>
+    <string name="hotkey_ui_undo_empty">Nichts rückgängig zu machen</string>
+    <string name="hotkey_ui_profiles">Profile</string>
+    <string name="hotkey_ui_export">Exportieren</string>
+    <string name="hotkey_ui_import">Importieren</string>
+    <string name="hotkey_ui_defaults">Standard</string>
+    <string name="hotkey_ui_settings">Einstellungen</string>
+    <string name="hotkey_ui_cancel">Abbrechen</string>
+    <string name="hotkey_ui_save">Speichern</string>
+    <string name="hotkey_ui_close">Schließen</string>
 </resources>
