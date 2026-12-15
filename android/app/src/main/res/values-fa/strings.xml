@@ -718,4 +718,6 @@
         <item>نظامی</item>
         <item>نئونی</item>
     </string-array>
+    <string name="setup_disable_shell_map">غیرفعال کردن پس‌زمینه متحرک منو</string>
+    <string name="setup_disable_shell_map_desc">برای کاهش فشار بر پردازنده گرافیکی، از پس‌زمینه ثابت به‌جای نقشه سه‌بعدی متحرک استفاده شود.</string>
 </resources>
