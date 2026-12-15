@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">无法保存布局</string>
     <string name="hotkey_editor_load_failed">无法打开按钮布局</string>
     <string name="setup_hotkeys_editor">快捷按钮编辑器</string>
+    <string name="hotkey_ui_add">添加</string>
+    <string name="hotkey_ui_edit">编辑</string>
+    <string name="hotkey_ui_select">请先选择一个按钮</string>
+    <string name="hotkey_ui_duplicate">复制</string>
+    <string name="hotkey_ui_delete">删除</string>
+    <string name="hotkey_ui_undo">撤销</string>
+    <string name="hotkey_ui_undo_empty">没有可撤销的操作</string>
+    <string name="hotkey_ui_profiles">配置文件</string>
+    <string name="hotkey_ui_export">导出</string>
+    <string name="hotkey_ui_import">导入</string>
+    <string name="hotkey_ui_defaults">默认</string>
+    <string name="hotkey_ui_settings">设置</string>
+    <string name="hotkey_ui_cancel">取消</string>
+    <string name="hotkey_ui_save">保存</string>
+    <string name="hotkey_ui_close">关闭</string>
 </resources>
