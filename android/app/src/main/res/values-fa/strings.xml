@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">شفافیت</string>
     <string name="hotkey_ui_all_buttons"> (همه دکمه‌ها)</string>
     <string name="hotkey_ui_selected_button"> (دکمه انتخاب‌شده)</string>
+    <string name="hotkey_ui_profile_label">پروفایل: %1$s</string>
+    <string name="hotkey_ui_selected_hint">انتخاب‌شده: %1$s — برای جابه‌جایی بکشید و از دستگیره پایین راست برای تغییر اندازه استفاده کنید</string>
+    <string name="hotkey_ui_select_hint">برای انتخاب، دکمه را لمس کنید · دستگیره پایین راست را بکشید تا اندازه تغییر کند</string>
 </resources>
