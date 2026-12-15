@@ -1934,7 +1934,7 @@ public class HotkeyOverlay {
         card.addView(titleView(title));
         EditText ed = editField(initial, "");
         card.addView(ed, topGap(12));
-        TextView okB = primaryBtn("موافق");
+        TextView okB = primaryBtn(activity.getString(R.string.hotkey_ui_dialog_ok));
         TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         okB.setOnClickListener(v -> {
             String s = ed.getText().toString().trim();
@@ -1958,7 +1958,7 @@ public class HotkeyOverlay {
         t.setTextColor(Color.WHITE);
         t.setTextSize(16);
         card.addView(t);
-        TextView okB = primaryBtn("نعم");
+        TextView okB = primaryBtn(activity.getString(R.string.hotkey_ui_dialog_yes));
         TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         okB.setOnClickListener(v -> { d.dismiss(); ok.run(); });
         cancel.setOnClickListener(v -> d.dismiss());
@@ -1987,8 +1987,8 @@ public class HotkeyOverlay {
     private void profilesDialog() {
         Dialog d = baseDialog();
         LinearLayout card = newCard();
-        card.addView(titleView("ملفات التخطيط"));
-        card.addView(caption("اضغط على اسم الملف لتحميله (التعديلات غير المحفوظة بتنتهي)"), topGap(4));
+        card.addView(titleView(activity.getString(R.string.hotkey_ui_profiles_title)));
+        card.addView(caption(activity.getString(R.string.hotkey_ui_profiles_hint)), topGap(4));
 
         for (String name : new ArrayList<>(profiles.keySet())) {
             boolean isActive = name.equals(active);
@@ -2007,10 +2007,10 @@ public class HotkeyOverlay {
             t.setOnClickListener(v -> { d.dismiss(); activate(name); });
             row.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
 
-            TextView ren = smallChip("تسمية", TEAL);
+            TextView ren = smallChip(activity.getString(R.string.hotkey_ui_rename), TEAL);
             ren.setOnClickListener(v -> {
                 d.dismiss();
-                inputDialog("اسم الملف", name, s -> {
+                inputDialog(activity.getString(R.string.hotkey_ui_profile_name), name, s -> {
                     if (s.equals(name)) return;
                     String nn = unique(s);
                     Map<String, String> copy = new LinkedHashMap<>();
@@ -2024,17 +2024,17 @@ public class HotkeyOverlay {
                     profilesDialog();
                 });
             });
-            TextView dup = smallChip("نسخ", TEAL);
+            TextView dup = smallChip(activity.getString(R.string.hotkey_ui_copy), TEAL);
             dup.setOnClickListener(v -> {
                 String src = isActive ? save() : profiles.get(name);
-                profiles.put(unique(name + " (نسخة)"), src);
+                profiles.put(unique(name + activity.getString(R.string.hotkey_ui_copy_suffix)), src);
                 saveProfiles();
                 d.dismiss();
                 profilesDialog();
             });
-            TextView del = smallChip("حذف", RED);
+            TextView del = smallChip(activity.getString(R.string.hotkey_ui_delete), RED);
             del.setOnClickListener(v -> {
-                if (profiles.size() <= 1) { toast("لازم يضل ملف واحد على الأقل"); return; }
+                if (profiles.size() <= 1) { toast(activity.getString(R.string.hotkey_ui_need_one_profile)); return; }
                 d.dismiss();
                 confirmDialog("حذف الملف \"" + name + "\"؟", () -> {
                     profiles.remove(name);
@@ -2056,17 +2056,17 @@ public class HotkeyOverlay {
             card.addView(row, topGap(8));
         }
 
-        TextView add = primaryBtn("＋ ملف جديد (نسخة من الحالي)");
+        TextView add = primaryBtn(activity.getString(R.string.hotkey_ui_new_profile));
         add.setOnClickListener(v -> {
             d.dismiss();
-            inputDialog("اسم الملف الجديد", "", s -> {
+            inputDialog(activity.getString(R.string.hotkey_ui_new_profile_title), "", s -> {
                 String nn = unique(s);
                 profiles.put(nn, save());
                 active = nn;
                 saveProfiles();
                 undo.clear();
                 refreshSelectionUi();
-                toast("تم إنشاء الملف: " + nn);
+                toast(activity.getString(R.string.hotkey_ui_created_profile, nn));
             });
         });
         TextView close = textBtn(activity.getString(R.string.hotkey_ui_close));
@@ -2081,55 +2081,55 @@ public class HotkeyOverlay {
     private void settingsDialog() {
         final Dialog d = baseDialog();
         LinearLayout card = newCard();
-        card.addView(headerView("الخيارات", "التغييرات تُطبَّق عند الضغط على «تم»"));
+        card.addView(headerView(activity.getString(R.string.hotkey_ui_options), activity.getString(R.string.hotkey_ui_changes_apply)));
 
         LinearLayout body = new LinearLayout(activity);
         body.setOrientation(LinearLayout.VERTICAL);
 
         // --- editing
-        body.addView(sectionTitle("التحرير"));
+        body.addView(sectionTitle(activity.getString(R.string.hotkey_ui_editing)));
         LinearLayout s1 = sectionCard();
-        s1.addView(optionRow("محاذاة مغناطيسية (Snap to grid)",
-                "تثبيت الزر على شبكة أثناء السحب لترتيب أدق", snap, on -> snap = on));
+        s1.addView(optionRow(activity.getString(R.string.hotkey_ui_snap_title),
+                activity.getString(R.string.hotkey_ui_snap_desc), snap, on -> snap = on));
         addHairline(s1);
-        s1.addView(optionRow("اهتزاز عند الضغط",
-                "اهتزاز خفيف عند لمس أي زر", haptic, on -> haptic = on));
+        s1.addView(optionRow(activity.getString(R.string.hotkey_ui_haptic_title),
+                activity.getString(R.string.hotkey_ui_haptic_desc), haptic, on -> haptic = on));
         body.addView(s1);
 
         // --- advanced features
-        body.addView(sectionTitle("الميزات المتقدمة"));
+        body.addView(sectionTitle(activity.getString(R.string.hotkey_ui_advanced)));
         LinearLayout s2 = sectionCard();
-        s2.addView(optionRow("أزرار مجموعات (Control Groups)",
-                "ضغطة = استدعاء المجموعة، وضغطة مطولة = حفظها", fGroups, on -> fGroups = on));
+        s2.addView(optionRow(activity.getString(R.string.hotkey_ui_groups_title),
+                activity.getString(R.string.hotkey_ui_groups_desc), fGroups, on -> fGroups = on));
         addHairline(s2);
-        s2.addView(optionRow("أزرار ماكرو",
-                "زر يرسل سلسلة مفاتيح بالترتيب بضغطة وحدة", fMacro, on -> fMacro = on));
+        s2.addView(optionRow(activity.getString(R.string.hotkey_ui_macro_title),
+                activity.getString(R.string.hotkey_ui_macro_desc), fMacro, on -> fMacro = on));
         addHairline(s2);
-        s2.addView(optionRow("لوحات تظهر حسب الحالة",
-                "أزرار تظهر وتختفي حسب اللوحة المختارة", fPanels, on -> fPanels = on));
+        s2.addView(optionRow(activity.getString(R.string.hotkey_ui_panels_title),
+                activity.getString(R.string.hotkey_ui_panels_desc), fPanels, on -> fPanels = on));
         body.addView(s2);
 
         // --- auto hide
         final int[] secs = {3, 5, 10};
         int si = 1;
         for (int i = 0; i < secs.length; i++) if (secs[i] == autohideSec) si = i;
-        final Segmented secSeg = new Segmented(new String[]{"3 ثواني", "5 ثواني", "10 ثواني"}, si, null);
+        final Segmented secSeg = new Segmented(new String[]{"3 s", "5 s", "10 s"}, si, null);
         secSeg.enabled = autohide;
         final LinearLayout secRow = new LinearLayout(activity);
         secRow.setGravity(Gravity.CENTER_VERTICAL);
         secRow.setPadding(dp(16), dp(10), dp(16), dp(12));
         secRow.setAlpha(autohide ? 1f : 0.45f);
         TextView secLbl = new TextView(activity);
-        secLbl.setText("مدة الانتظار قبل الإخفاء");
+        secLbl.setText(activity.getString(R.string.hotkey_ui_hide_delay));
         secLbl.setTextColor(TXT);
         secLbl.setTextSize(14);
         secRow.addView(secLbl, new LinearLayout.LayoutParams(0, -2, 1));
         secRow.addView(secSeg.view, new LinearLayout.LayoutParams(dp(210), -2));
 
-        body.addView(sectionTitle("الإخفاء التلقائي"));
+        body.addView(sectionTitle(activity.getString(R.string.hotkey_ui_auto_hide)));
         LinearLayout s3 = sectionCard();
-        s3.addView(optionRow("إخفاء تلقائي للأزرار",
-                "تخفت الأزرار بعد فترة بدون استخدام وترجع فور اللمس", autohide, on -> {
+        s3.addView(optionRow(activity.getString(R.string.hotkey_ui_auto_hide_title),
+                activity.getString(R.string.hotkey_ui_auto_hide_desc), autohide, on -> {
                     autohide = on;
                     secSeg.enabled = on;
                     secRow.setAlpha(on ? 1f : 0.45f);
@@ -2139,7 +2139,7 @@ public class HotkeyOverlay {
         body.addView(s3);
 
         // --- theme
-        body.addView(sectionTitle("المظهر"));
+        body.addView(sectionTitle(activity.getString(R.string.hotkey_ui_appearance)));
         final PickRow themeRow = new PickRow(THEMES.length, themeIdx, 92, 84, this::themeCell, null);
         body.addView(themeRow.view);
 
@@ -2150,7 +2150,7 @@ public class HotkeyOverlay {
             rebuild();
         });
 
-        TextView close = primaryBtn("تم");
+        TextView close = primaryBtn(activity.getString(R.string.hotkey_ui_done));
         close.setOnClickListener(v -> d.dismiss());
 
         card.addView(scrollWrap(body), new LinearLayout.LayoutParams(-1, 0, 1));
@@ -2227,7 +2227,7 @@ public class HotkeyOverlay {
 
         // ---- controls
         final Segmented typeSeg = new Segmented(typeNames, Math.max(0, avail.indexOf(w.type)), cb);
-        final Dropdown keyDd = new Dropdown("المفتاح", keyItems.toArray(new String[0]), keyItems.indexOf(mainName), cb).grid(6);
+        final Dropdown keyDd = new Dropdown(activity.getString(R.string.hotkey_ui_key_field), keyItems.toArray(new String[0]), keyItems.indexOf(mainName), cb).grid(6);
         final PickRow shapeRow = new PickRow(Shape.values().length, w.shape.ordinal(), 54, 46,
                 i -> shapeCell(Shape.values()[i]), cb);
         final PickRow colorRow = new PickRow(COLOR_VALUES.length, colorIdx, 46, 46, this::colorCell, cb);
@@ -2238,7 +2238,7 @@ public class HotkeyOverlay {
         final Segmented delaySeg = new Segmented(DELAY_SHORT, delayIdx, cb);
 
         final EditText macroEdit = editField(w.macro, "Q, W, CTRL+1, WAIT200, E");
-        final EditText labelEdit = editField(w.label, "اختياري");
+        final EditText labelEdit = editField(w.label, activity.getString(R.string.hotkey_ui_optional));
         watch(macroEdit, cb);
         watch(labelEdit, cb);
 
@@ -2256,11 +2256,11 @@ public class HotkeyOverlay {
             lp.setMargins(dp(3), 0, dp(3), 0);
             chips.addView(c, lp);
         }
-        final LinearLayout modBox = block("مفاتيح مساعدة (اختياري)", chips);
-        final LinearLayout macroBox = block("التسلسل (مفاتيح مفصولة بفاصلة أو مسافة)", macroEdit);
-        final LinearLayout delayBox = block("الفاصل بين الخطوات (ms)", delaySeg.view);
-        final LinearLayout targetBox = block("يتحكم باللوحة", targetSeg.view);
-        final LinearLayout panelBox = block("يظهر في", panelSeg.view);
+        final LinearLayout modBox = block(activity.getString(R.string.hotkey_ui_helper_keys), chips);
+        final LinearLayout macroBox = block(activity.getString(R.string.hotkey_ui_macro_sequence), macroEdit);
+        final LinearLayout delayBox = block(activity.getString(R.string.hotkey_ui_delay_steps), delaySeg.view);
+        final LinearLayout targetBox = block(activity.getString(R.string.hotkey_ui_controls_panel), targetSeg.view);
+        final LinearLayout panelBox = block(activity.getString(R.string.hotkey_ui_visible_on), panelSeg.view);
         panelBox.setVisibility(fPanels ? View.VISIBLE : View.GONE);
 
         // ---- live preview (left pane)
@@ -2294,17 +2294,17 @@ public class HotkeyOverlay {
         LinearLayout form = new LinearLayout(activity);
         form.setOrientation(LinearLayout.VERTICAL);
         form.setPadding(0, 0, dp(2), dp(4));
-        form.addView(block("نوع الزر", typeSeg.view));
+        form.addView(block(activity.getString(R.string.hotkey_ui_button_type), typeSeg.view));
         form.addView(keyDd.view, topGap(12));
         form.addView(modBox, topGap(12));
         form.addView(macroBox, topGap(12));
         form.addView(delayBox, topGap(12));
         form.addView(targetBox, topGap(12));
         form.addView(sectionTitle("المظهر"));
-        form.addView(block("الشكل", shapeRow.view));
-        form.addView(block("اللون", colorRow.view), topGap(10));
-        form.addView(block("الأيقونة", iconRow.view), topGap(10));
-        form.addView(block("نص على الزر", labelEdit), topGap(10));
+        form.addView(block(activity.getString(R.string.hotkey_ui_shape), shapeRow.view));
+        form.addView(block(activity.getString(R.string.hotkey_ui_color), colorRow.view), topGap(10));
+        form.addView(block(activity.getString(R.string.hotkey_ui_icon), iconRow.view), topGap(10));
+        form.addView(block(activity.getString(R.string.hotkey_ui_button_label), labelEdit), topGap(10));
         form.addView(panelBox, topGap(14));
 
         refresh[0] = () -> {
@@ -2335,7 +2335,7 @@ public class HotkeyOverlay {
         };
 
         // ---- buttons
-        TextView apply = primaryBtn("طبّق");
+        TextView apply = primaryBtn(activity.getString(R.string.hotkey_ui_apply));
         TextView cancel = textBtn(activity.getString(R.string.hotkey_ui_cancel));
         cancel.setOnClickListener(v -> dialog.dismiss());
         apply.setOnClickListener(v -> {
@@ -2344,10 +2344,10 @@ public class HotkeyOverlay {
             String name;
             if (keyType) {
                 name = compose(mods, keyItems.get(keyDd.index));
-                if (!valid(name)) { toast("مفتاح غير معروف"); return; }
+                if (!valid(name)) { toast(activity.getString(R.string.hotkey_ui_invalid_key)); return; }
             } else if (t == Type.MACRO) {
                 String m = macroEdit.getText().toString();
-                if (!macroValid(m)) { toast("التسلسل غير صالح — تأكد من أسماء المفاتيح"); return; }
+                if (!macroValid(m)) { toast(activity.getString(R.string.hotkey_ui_invalid_macro)); return; }
                 w.macro = m.trim().toUpperCase(Locale.ROOT);
                 w.delay = DELAYS[delaySeg.index];
                 name = "M";
@@ -2381,8 +2381,8 @@ public class HotkeyOverlay {
         bodyRow.addView(previewPane, new LinearLayout.LayoutParams(dp(190), -1));
 
         LinearLayout card = newCard();
-        card.addView(headerView(existing == null ? "إضافة زر" : "تعديل الزر",
-                existing == null ? "أنشئ زراً جديداً وشاهد شكله مباشرة" : "عدّل الخصائص وشاهد المعاينة مباشرة"));
+        card.addView(headerView(existing == null ? activity.getString(R.string.hotkey_ui_add_button) : activity.getString(R.string.hotkey_ui_edit_button),
+                existing == null ? activity.getString(R.string.hotkey_ui_add_desc) : activity.getString(R.string.hotkey_ui_edit_desc)));
         card.addView(bodyRow, new LinearLayout.LayoutParams(-1, 0, 1));
         card.addView(buttonRow(apply, cancel), topGap(10));
 
@@ -2405,7 +2405,7 @@ public class HotkeyOverlay {
                 new String[]{"حفظ كملف (مجلد Download)", "مشاركة (واتساب، تيليغرام...)", "نسخ إلى الحافظة"},
                 new Runnable[]{this::exportFile, this::exportShare, () -> {
                     clipboard().setPrimaryClip(ClipData.newPlainText("hotkeys", bundle()));
-                    toast("تم نسخ التخطيط");
+                    toast(activity.getString(R.string.hotkey_ui_copied));
                 }});
     }
 
@@ -2424,7 +2424,7 @@ public class HotkeyOverlay {
                     if (os == null) throw new java.io.IOException("open failed");
                     os.write(data);
                 }
-                toast("تم الحفظ: Download/GeneralsHotkeys/" + fname);
+                toast(activity.getString(R.string.hotkey_ui_saved_download, fname));
             } else {
                 File dir = activity.getExternalFilesDir(null);
                 if (dir == null) throw new java.io.IOException("no storage");
@@ -2432,10 +2432,10 @@ public class HotkeyOverlay {
                 try (FileOutputStream os = new FileOutputStream(f)) {
                     os.write(data);
                 }
-                toast("تم الحفظ: " + f.getAbsolutePath());
+                toast(activity.getString(R.string.hotkey_ui_saved_path, f.getAbsolutePath()));
             }
         } catch (Exception e) {
-            toast("تعذّر حفظ الملف");
+            toast(activity.getString(R.string.hotkey_ui_save_failed));
         }
     }
 
@@ -2444,12 +2444,12 @@ public class HotkeyOverlay {
         send.setType("text/plain");
         send.putExtra(Intent.EXTRA_SUBJECT, "hotkeys-" + active);
         send.putExtra(Intent.EXTRA_TEXT, bundle());
-        activity.startActivity(Intent.createChooser(send, "مشاركة التخطيط"));
+        activity.startActivity(Intent.createChooser(send, activity.getString(R.string.hotkey_ui_share_layout)));
     }
 
     private void importDialog() {
-        choiceDialog("استيراد تخطيط",
-                new String[]{"من ملف", "من الحافظة"},
+        choiceDialog(activity.getString(R.string.hotkey_ui_import_title),
+                new String[]{activity.getString(R.string.hotkey_ui_from_file), activity.getString(R.string.hotkey_ui_from_clipboard)},
                 new Runnable[]{() -> {
                     Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -2457,7 +2457,7 @@ public class HotkeyOverlay {
                     try {
                         activity.startActivityForResult(i, REQ_IMPORT);
                     } catch (Exception e) {
-                        toast("تعذّر فتح مدير الملفات");
+                        toast(activity.getString(R.string.hotkey_ui_open_files_failed));
                     }
                 }, () -> {
                     ClipData clip = clipboard().getPrimaryClip();
@@ -2478,16 +2478,16 @@ public class HotkeyOverlay {
             while ((n = r.read(buf)) > 0 && sb.length() < 1_000_000) sb.append(buf, 0, n);
             importText(sb.toString());
         } catch (Exception e) {
-            toast("تعذّرت قراءة الملف");
+            toast(activity.getString(R.string.hotkey_ui_read_failed));
         }
     }
 
     /** Imports a layout as a new profile and switches to it. */
     private void importText(String text) {
-        if (!load(text)) { toast("الملف/الحافظة لا يحتوي على تخطيط صالح"); return; }
+        if (!load(text)) { toast(activity.getString(R.string.hotkey_ui_invalid_layout)); return; }
         String name = "";
         try { name = new JSONObject(text).optString("name", ""); } catch (JSONException ignored) { }
-        if (name.isEmpty()) name = "مستورد";
+        if (name.isEmpty()) name = activity.getString(R.string.hotkey_ui_imported_profile);
         name = unique(name);
         profiles.put(name, save());
         active = name;
@@ -2495,7 +2495,7 @@ public class HotkeyOverlay {
         undo.clear();
         Arrays.fill(panelOpen, false);
         rebuild();
-        toast("تم الاستيراد في الملف: " + name);
+        toast(activity.getString(R.string.hotkey_ui_imported, name));
     }
 
     // ------------------------------------------------------------ storage
