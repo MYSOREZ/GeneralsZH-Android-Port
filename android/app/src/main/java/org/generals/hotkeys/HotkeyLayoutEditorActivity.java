@@ -232,7 +232,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             String label = key.optString("label", "").isEmpty()
                     ? key.optString("key", "?") : key.optString("label");
             String icon = key.optString("icon", "");
-            TextView button = text(icon.isEmpty() ? label : icon + "\\n" + label, 12, true);
+            TextView button = text(icon.isEmpty() ? label : icon + "\n" + label, 12, true);
             button.setGravity(Gravity.CENTER);
             button.setMaxLines(2);
             button.setIncludeFontPadding(false);
