@@ -679,4 +679,43 @@
     <string name="hotkey_ui_enabled">已启用</string>
     <string name="hotkey_ui_disabled">已禁用</string>
     <string name="hotkey_ui_default_profile">默认</string>
+    <string-array name="hotkey_type_hints">
+        <item>手指按住时，按键保持按下状态</item>
+        <item>点按一次锁定，再点按一次释放</item>
+        <item>点按调用编组；长按保存编组（CTRL + 按键）</item>
+        <item>按顺序发送按键。WAIT300 = 等待 300 毫秒</item>
+        <item>点按以显示或隐藏所选面板的按键</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>按下</item>
+        <item>切换</item>
+        <item>编组</item>
+        <item>宏</item>
+        <item>面板</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>始终</item>
+        <item>面板 1</item>
+        <item>面板 2</item>
+        <item>面板 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>面板 1</item>
+        <item>面板 2</item>
+        <item>面板 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 毫秒（极快）</item>
+        <item>60 毫秒</item>
+        <item>100 毫秒</item>
+        <item>200 毫秒</item>
+        <item>400 毫秒（慢）</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>经典</item>
+        <item>深色</item>
+        <item>玻璃</item>
+        <item>军事</item>
+        <item>霓虹</item>
+    </string-array>
 </resources>
