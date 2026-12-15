@@ -1337,6 +1337,44 @@ public class HotkeyOverlay {
             }
             public void onStopTrackingTouch(SeekBar s) {}
         });
+
+        // Let a finger grab the track itself, not only the small thumb. This is
+        // especially important on touch screens where the thumb is easy to miss.
+        // Mapping the whole track also avoids the extra tap some device themes
+        // otherwise require before a SeekBar starts moving.
+        bar.setOnTouchListener((view, event) -> {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                pushUndo(save());
+                refreshSelectionUi();
+                bar.setPressed(true);
+            } else if (action != MotionEvent.ACTION_MOVE
+                    && action != MotionEvent.ACTION_UP
+                    && action != MotionEvent.ACTION_CANCEL) {
+                return false;
+            }
+
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_MOVE
+                    || action == MotionEvent.ACTION_UP) {
+                float trackStart = bar.getPaddingLeft();
+                float trackWidth = bar.getWidth() - bar.getPaddingLeft() - bar.getPaddingRight();
+                float fraction = trackWidth > 0
+                        ? (event.getX() - trackStart) / trackWidth : 0f;
+                fraction = Math.max(0f, Math.min(1f, fraction));
+                int progress = Math.round(fraction * bar.getMax());
+                bar.setProgress(progress);
+                setter.set(progress);
+                applyLive();
+                String current = (progress + offset) + "%";
+                valueBadge.setText(current);
+                bar.setContentDescription(label + ": " + current);
+            }
+
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                bar.setPressed(false);
+            }
+            return true;
+        });
         card.addView(heading);
         card.addView(bar);
         LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(dp(148), -2);
