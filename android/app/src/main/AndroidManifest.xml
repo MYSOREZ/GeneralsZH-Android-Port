@@ -183,6 +183,7 @@
         <activity
             android:name="org.generals.hotkeys.HotkeyLayoutEditorActivity"
             android:exported="false"
+            android:screenOrientation="landscape"
             android:theme="@style/Theme.GeneralsZHSettings"
             android:configChanges="orientation|screenSize|keyboardHidden" />
 
