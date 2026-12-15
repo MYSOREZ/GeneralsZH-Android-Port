@@ -460,7 +460,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                     } catch (JSONException ignored) {}
                 }
             }
-            public void onStartTrackingTouch(SeekBar bar) {}
+            public void onStartTrackingTouch(SeekBar bar) { pushUndo(); }
             public void onStopTrackingTouch(SeekBar bar) {}
         });
         seek.setTag(field);
@@ -572,7 +572,17 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             if (which == 0) {
                 EditText input = new EditText(this); input.setHint("اسم الملف");
                 new AlertDialog.Builder(this).setTitle("ملف جديد").setView(input).setNegativeButton("إلغاء", null)
-                        .setPositiveButton("إنشاء", (x, y) -> { String name = input.getText().toString().trim(); if (name.isEmpty()) return; activeProfile = name; saveProfile(); }).show();
+                        .setPositiveButton("إنشاء", (x, y) -> {
+                            String name = input.getText().toString().trim();
+                            if (name.isEmpty()) return;
+                            try {
+                                JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+                                all.put(name, serializeKeys());
+                                activeProfile = name;
+                                prefs.edit().putString("profiles", all.toString()).putString("active", name).apply();
+                                selectedTitle.setText(getString(R.string.hotkey_editor_select));
+                            } catch (Exception ignored) {}
+                        }).show();
             } else {
                 try {
                     stored.put(activeProfile, serializeKeys());
@@ -599,6 +609,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 .setPositiveButton("إضافة", (d, w) -> {
                     String name = input.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
                     if (name.isEmpty()) return;
+                    pushUndo();
                     try {
                         keys.add(new JSONObject().put("key", name).put("x", .5).put("y", .5)
                                 .put("size", 1).put("alpha", .78).put("shape", "SQUARE"));
@@ -611,6 +622,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
 
     private void deleteSelected() {
         if (!hasSelection()) return;
+        pushUndo();
         keys.remove(selected);
         selected = keys.isEmpty() ? -1 : Math.min(selected, keys.size() - 1);
         placeKeys();
