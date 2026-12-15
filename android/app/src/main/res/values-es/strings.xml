@@ -677,4 +677,7 @@
     <string name="hotkey_ui_read_failed">No se pudo leer el archivo</string>
     <string name="hotkey_ui_invalid_layout">El archivo o portapapeles no contiene un diseño válido</string>
     <string name="hotkey_ui_imported">Importado al perfil: %1$s</string>
+    <string name="hotkey_ui_enabled">Activado</string>
+    <string name="hotkey_ui_disabled">Desactivado</string>
+    <string name="hotkey_ui_default_profile">Predeterminado</string>
 </resources>
