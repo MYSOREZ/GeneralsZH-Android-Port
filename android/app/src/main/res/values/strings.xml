@@ -683,4 +683,43 @@
     <string name="hotkey_ui_read_failed">Could not read the file</string>
     <string name="hotkey_ui_invalid_layout">File or clipboard does not contain a valid layout</string>
     <string name="hotkey_ui_imported">Imported into profile: %1$s</string>
+    <string-array name="hotkey_type_hints">
+        <item>Remains pressed while your finger is on it</item>
+        <item>A tap locks it; a second tap releases it</item>
+        <item>Tap to recall the group; long-press to save it (CTRL + key)</item>
+        <item>Sends keys in order. WAIT300 = wait 300 ms</item>
+        <item>Tap to show or hide buttons for the selected panel</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Click</item>
+        <item>Toggle</item>
+        <item>Group</item>
+        <item>Macro</item>
+        <item>Panel</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Always</item>
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (Very fast)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (Slow)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Classic</item>
+        <item>Dark</item>
+        <item>Glass</item>
+        <item>Military</item>
+        <item>Neon</item>
+    </string-array>
 </resources>
