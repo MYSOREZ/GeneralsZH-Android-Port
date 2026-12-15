@@ -680,4 +680,43 @@
     <string name="hotkey_ui_enabled">Activado</string>
     <string name="hotkey_ui_disabled">Desactivado</string>
     <string name="hotkey_ui_default_profile">Predeterminado</string>
+    <string-array name="hotkey_type_hints">
+        <item>Permanece pulsado mientras mantienes el dedo sobre él</item>
+        <item>Un toque lo activa; otro toque lo desactiva</item>
+        <item>Toca para recuperar el grupo; mantén pulsado para guardarlo (CTRL + tecla)</item>
+        <item>Envía teclas en orden. WAIT300 = esperar 300 ms</item>
+        <item>Toca para mostrar u ocultar los botones del panel seleccionado</item>
+    </string-array>
+    <string-array name="hotkey_type_short">
+        <item>Pulsar</item>
+        <item>Alternar</item>
+        <item>Grupo</item>
+        <item>Macro</item>
+        <item>Panel</item>
+    </string-array>
+    <string-array name="hotkey_panel_short">
+        <item>Siempre</item>
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_target_names">
+        <item>Panel 1</item>
+        <item>Panel 2</item>
+        <item>Panel 3</item>
+    </string-array>
+    <string-array name="hotkey_delay_options">
+        <item>30 ms (muy rápido)</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>400 ms (lento)</item>
+    </string-array>
+    <string-array name="hotkey_theme_names">
+        <item>Clásico</item>
+        <item>Oscuro</item>
+        <item>Cristal</item>
+        <item>Militar</item>
+        <item>Neón</item>
+    </string-array>
 </resources>
