@@ -461,7 +461,6 @@ public class SetupActivity extends Activity {
                 buildHotkeysSection(page);
                 break;
             case TAB_TOOLS:
-                buildModsSection(page);
                 buildPacksSection(page);
                 buildLogsSection(page);
                 buildDiagnosticsSection(page);
@@ -999,26 +998,22 @@ public class SetupActivity extends Activity {
         }
     }
 
-    // ------------------------------------------------------------ Mods entry
-
-    private void buildModsSection(LinearLayout page) {
+    // Mods, maps, control bars and replays share one tools-library card.
+    private void buildPacksSection(LinearLayout page) {
         LinearLayout card = UiKit.card(page);
+
         java.util.List<ModManager.Mod> installedMods = ModManager.listMods(this);
         int modsOn = 0;
         for (ModManager.Mod mod : installedMods) {
-            if (mod.enabled) {
-                modsOn++;
-            }
+            if (mod.enabled) modsOn++;
         }
         UiKit.listRow(card, R.drawable.ic_gzh_folder, getString(R.string.mods_title),
             installedMods.isEmpty() ? getString(R.string.mods_home_none)
                 : modsOn == 0 ? getString(R.string.mods_home_all_off, installedMods.size())
                 : getString(R.string.mods_home_enabled, modsOn),
             () -> startActivityForResult(new Intent(this, ModManagerActivity.class), REQUEST_MODS));
-    }   
-    // Map and Control Bar libraries
-    private void buildPacksSection(LinearLayout page) {
-        LinearLayout card = UiKit.card(page);
+
+        UiKit.divider(card);
 
         UiKit.listRow(card, R.drawable.ic_gzh_folder,
             getString(R.string.maps_title),
