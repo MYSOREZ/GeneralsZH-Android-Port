@@ -6,6 +6,7 @@ import android.text.InputType;
 import android.content.SharedPreferences;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -32,6 +33,10 @@ import com.generalsx.zerohour.ThemeHelper;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 import java.util.ArrayList;
 import java.util.ArrayDeque;
@@ -176,7 +181,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         tools.setOrientation(LinearLayout.HORIZONTAL);
         String[] labels = {"＋ إضافة", "حذف", "الشكل", "اللون", "الأيقونة", "النوع",
                 "المفتاح", "الاسم", "إعدادات", "تكرار", "تراجع", "الملفات",
-                "خيارات", "نسخ", "لصق", "افتراضي"};
+                "خيارات", "نسخ", "لصق", "تصدير", "استيراد", "افتراضي"};
         for (int i = 0; i < labels.length; i++)
             tools.addView(action(labels[i], i == 0), i == 0
                     ? new LinearLayout.LayoutParams(-2, dp(36)) : spacedTool());
@@ -199,7 +204,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(12)).setOnClickListener(v -> settingsDialog());
         ((TextView) tools.getChildAt(13)).setOnClickListener(v -> exportClipboard());
         ((TextView) tools.getChildAt(14)).setOnClickListener(v -> importClipboard());
-        ((TextView) tools.getChildAt(15)).setOnClickListener(v -> resetLayout());
+        ((TextView) tools.getChildAt(15)).setOnClickListener(v -> exportShare());
+        ((TextView) tools.getChildAt(16)).setOnClickListener(v -> importFile());
+        ((TextView) tools.getChildAt(17)).setOnClickListener(v -> resetLayout());
 
         controls = new LinearLayout(this);
         controls.setOrientation(LinearLayout.VERTICAL);
@@ -989,6 +996,82 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         return false;
     }
 
+    private void exportShare() {
+        try {
+            JSONObject bundle = new JSONObject(serializeKeys()).put("name", activeProfile);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/json");
+            send.putExtra(Intent.EXTRA_SUBJECT, "hotkeys-" + activeProfile + ".json");
+            send.putExtra(Intent.EXTRA_TEXT, bundle.toString(2));
+            startActivity(Intent.createChooser(send, "تصدير تخطيط الأزرار"));
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر تصدير التخطيط", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void importFile() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("*/*");
+            startActivityForResult(intent, 8842);
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر فتح مدير الملفات", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != 8842 || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        try (InputStream input = getContentResolver().openInputStream(data.getData());
+             BufferedReader reader = new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8))) {
+            if (reader == null) throw new IllegalArgumentException();
+            StringBuilder raw = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null && raw.length() < 1_000_000) raw.append(line).append('\n');
+            if (raw.length() >= 1_000_000) throw new IllegalArgumentException();
+            applyImportedLayout(raw.toString());
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر قراءة ملف التخطيط", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void applyImportedLayout(String raw) {
+        try {
+            JSONObject root = new JSONObject(raw);
+            JSONArray incoming = root.getJSONArray("keys");
+            if (incoming.length() == 0 || incoming.length() > 100) throw new IllegalArgumentException();
+            List<JSONObject> loaded = new ArrayList<>();
+            for (int i = 0; i < incoming.length(); i++) {
+                JSONObject key = new JSONObject(incoming.getJSONObject(i).toString());
+                String name = key.optString("key", "").trim().toUpperCase(java.util.Locale.ROOT);
+                double x = key.optDouble("x", Double.NaN), y = key.optDouble("y", Double.NaN);
+                if (name.isEmpty() || !Double.isFinite(x) || !Double.isFinite(y)
+                        || x < 0 || x > 1 || y < 0 || y > 1) throw new IllegalArgumentException();
+                key.put("key", name);
+                loaded.add(key);
+            }
+            pushUndo();
+            keys.clear();
+            keys.addAll(loaded);
+            String importedName = root.optString("name", "").trim();
+            if (!importedName.isEmpty() && !importedName.equals(activeProfile)) {
+                JSONObject all = new JSONObject(prefs.getString("profiles", "{}"));
+                String base = importedName;
+                int suffix = 2;
+                while (all.has(importedName)) importedName = base + " " + suffix++;
+                activeProfile = importedName;
+            }
+            saveImportedProfile();
+            selected = -1;
+            placeKeys();
+            selectedTitle.setText("الملف: " + activeProfile);
+            Toast.makeText(this, "تم استيراد التخطيط بنجاح", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "ملف التخطيط غير صالح", Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void exportClipboard() {
         try {
             JSONObject bundle = new JSONObject(serializeKeys()).put("name", activeProfile);
@@ -1005,29 +1088,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             ClipboardManager manager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             ClipData clip = manager.getPrimaryClip();
             if (clip == null || clip.getItemCount() == 0) throw new IllegalArgumentException();
-            CharSequence raw = clip.getItemAt(0).coerceToText(this);
-            JSONObject root = new JSONObject(String.valueOf(raw));
-            JSONArray incoming = root.getJSONArray("keys");
-            if (incoming.length() == 0 || incoming.length() > 100) throw new IllegalArgumentException();
-            JSONArray validated = new JSONArray();
-            for (int i = 0; i < incoming.length(); i++) {
-                JSONObject k = new JSONObject(incoming.getJSONObject(i).toString());
-                String name = k.optString("key", "").trim().toUpperCase(java.util.Locale.ROOT);
-                double x = k.optDouble("x", Double.NaN), y = k.optDouble("y", Double.NaN);
-                if (name.isEmpty() || !Double.isFinite(x) || !Double.isFinite(y)
-                        || x < 0 || x > 1 || y < 0 || y > 1) throw new IllegalArgumentException();
-                k.put("key", name);
-                validated.put(k);
-            }
-            pushUndo();
-            keys.clear();
-            for (int i = 0; i < validated.length(); i++) keys.add(validated.getJSONObject(i));
-            activeProfile = root.optString("name", activeProfile);
-            saveImportedProfile();
-            selected = -1;
-            placeKeys();
-            selectedTitle.setText(getString(R.string.hotkey_editor_select));
-            Toast.makeText(this, "تم استيراد التخطيط من الحافظة", Toast.LENGTH_SHORT).show();
+            applyImportedLayout(String.valueOf(clip.getItemAt(0).coerceToText(this)));
         } catch (Exception e) {
             Toast.makeText(this, "الحافظة لا تحتوي ملف تخطيط صالح", Toast.LENGTH_LONG).show();
         }
