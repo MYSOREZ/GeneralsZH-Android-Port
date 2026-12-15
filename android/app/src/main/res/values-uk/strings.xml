@@ -718,4 +718,6 @@
         <item>Військова</item>
         <item>Неон</item>
     </string-array>
+    <string name="setup_disable_shell_map">Вимкнути анімований фон меню</string>
+    <string name="setup_disable_shell_map_desc">Використовувати статичний фон замість рухомої 3D-мапи, щоб зменшити навантаження на графічний процесор.</string>
 </resources>
