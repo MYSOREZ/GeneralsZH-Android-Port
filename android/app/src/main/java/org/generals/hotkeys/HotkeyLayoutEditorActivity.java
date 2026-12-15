@@ -47,11 +47,11 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         density = getResources().getDisplayMetrics().density;
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         accent = themeColor(com.google.android.material.R.attr.colorPrimary, Color.rgb(105, 95, 210));
-        surface = themeColor(com.google.android.material.R.attr.colorSurface, Color.rgb(25, 30, 39));
-        surfaceHigh = themeColor(com.google.android.material.R.attr.colorSurfaceContainer, blend(surface, accent, .10f));
-        outline = themeColor(com.google.android.material.R.attr.colorOutline, Color.rgb(75, 88, 105));
-        foreground = themeColor(com.google.android.material.R.attr.colorOnSurface, Color.rgb(235, 239, 245));
-        muted = themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant, Color.rgb(165, 175, 188));
+        surface = themeColor(android.R.attr.colorBackground, Color.rgb(25, 30, 39));
+        surfaceHigh = blend(surface, accent, .10f);
+        outline = blend(surface, foregroundFallback(), .24f);
+        foreground = themeColor(android.R.attr.textColorPrimary, Color.rgb(235, 239, 245));
+        muted = themeColor(android.R.attr.textColorSecondary, Color.rgb(165, 175, 188));
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (!loadActiveProfile()) {
             Toast.makeText(this, getString(R.string.hotkey_editor_load_failed), Toast.LENGTH_LONG).show();
@@ -62,6 +62,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
 
     private int dp(float value) { return Math.round(value * density); }
+
+    private int foregroundFallback() { return Color.rgb(235, 239, 245); }
 
     private int themeColor(int attr, int fallback) {
         android.util.TypedValue value = new android.util.TypedValue();
