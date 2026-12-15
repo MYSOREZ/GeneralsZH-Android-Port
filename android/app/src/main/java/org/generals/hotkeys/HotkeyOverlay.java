@@ -319,14 +319,26 @@ public class HotkeyOverlay {
     }
 
     private static boolean valid(String name) {
-        if (name.isEmpty()) return false;
-        for (String p : name.split("\\+"))
-            if (code(p) == KeyEvent.KEYCODE_UNKNOWN) return false;
-        return true;
+        if (name == null || name.isEmpty()) return false;
+        String[] parts = name.split("\\+", -1);
+        if (parts.length == 0 || parts.length > 4) return false;
+        java.util.HashSet<String> modifiers = new java.util.HashSet<>();
+        for (int i = 0; i < parts.length - 1; i++) {
+            String part = parts[i];
+            if (!(part.equals("CTRL") || part.equals("SHIFT") || part.equals("ALT"))
+                    || !modifiers.add(part)) return false;
+        }
+        String main = parts[parts.length - 1];
+        boolean supported = main.matches("[A-Z]") || main.matches("[0-9]")
+                || main.matches("F([1-9]|1[0-2])");
+        supported |= Arrays.asList("SPACE", "ESC", "TAB", "ENTER", "BACKSPACE", "DELETE", "INSERT",
+                "HOME", "END", "PAGEUP", "PAGEDOWN", "UP", "DOWN", "LEFT", "RIGHT",
+                "CTRL", "SHIFT", "ALT", "COMMA", "PERIOD", "MINUS", "EQUALS", "GRAVE").contains(main);
+        return supported && code(main) != KeyEvent.KEYCODE_UNKNOWN;
     }
 
     private static boolean macroValid(String s) {
-        if (s.trim().isEmpty()) return false;
+        if (s == null || s.trim().isEmpty()) return false;
         boolean any = false;
         for (String st : s.trim().toUpperCase(Locale.ROOT).split("[,\\s]+")) {
             if (st.isEmpty()) continue;
