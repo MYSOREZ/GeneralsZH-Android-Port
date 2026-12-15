@@ -201,6 +201,23 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         return new int[]{w, h};
     }
 
+    private GradientDrawable keyBackground(JSONObject key, boolean active) {
+        int custom = key.optInt("color", 0);
+        int base = custom == 0 ? surfaceHigh : blend(custom, surface, .42f);
+        if (active) base = blend(base, accent, .34f);
+        String shape = key.optString("shape", "SQUARE");
+        GradientDrawable drawable = new GradientDrawable();
+        if ("CIRCLE".equals(shape)) drawable.setShape(GradientDrawable.OVAL);
+        else drawable.setShape(GradientDrawable.RECTANGLE);
+        float radius = "PILL".equals(shape) ? dp(1000)
+                : "SQUIRCLE".equals(shape) ? dp(17) : "RECT".equals(shape) ? dp(6) : dp(11);
+        drawable.setCornerRadius(radius);
+        drawable.setColor(base);
+        drawable.setStroke(dp(active ? 2 : 1), active ? accent
+                : custom == 0 ? outline : blend(custom, foreground, .18f));
+        return drawable;
+    }
+
     private void placeKeys() {
         if (stage == null || stageWidth <= 0 || stageHeight <= 0) return;
         stage.removeAllViews();
@@ -212,13 +229,14 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             FrameLayout.LayoutParams itemLp = new FrameLayout.LayoutParams(size[0], size[1]);
             stage.addView(item, itemLp);
 
-            TextView button = text(key.optString("label", "").isEmpty()
-                    ? key.optString("key", "?") : key.optString("label"), 12, true);
+            String label = key.optString("label", "").isEmpty()
+                    ? key.optString("key", "?") : key.optString("label");
+            String icon = key.optString("icon", "");
+            TextView button = text(icon.isEmpty() ? label : icon + "\\n" + label, 12, true);
             button.setGravity(Gravity.CENTER);
-            button.setSingleLine(true);
-            button.setBackground(background(i == selected ? blend(accent, surface, .35f)
-                    : blend(surfaceHigh, foreground, .07f), dp(10),
-                    i == selected ? accent : outline));
+            button.setMaxLines(2);
+            button.setIncludeFontPadding(false);
+            button.setBackground(keyBackground(key, i == selected));
             button.setAlpha((float) key.optDouble("alpha", .78));
             item.addView(button, new FrameLayout.LayoutParams(-1, -1));
 
@@ -395,8 +413,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             if (item.getChildCount() == 0) continue;
             View button = item.getChildAt(0);
             boolean active = i == selected;
-            button.setBackground(background(active ? blend(accent, surface, .35f)
-                    : blend(surfaceHigh, foreground, .07f), dp(10), active ? accent : outline));
+            button.setBackground(keyBackground(keys.get(i), active));
             if (active && item.getChildCount() == 1) addResizeHandle(item, keys.get(i));
             else if (!active && item.getChildCount() > 1) item.removeViewAt(1);
         }
