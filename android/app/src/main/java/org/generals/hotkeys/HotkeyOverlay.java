@@ -553,6 +553,7 @@ public class HotkeyOverlay {
     private String dragSnapshot;
     private boolean dragMoved, dimmed, resizing;
     private float resizeStartRawX, resizeStartRawY, resizeStartWidth, resizeStartHeight;
+    private float dragOffsetX, dragOffsetY;
 
     // settings
     private boolean snap, haptic = true, fGroups = true, fMacro = true, fPanels = true, autohide;
@@ -683,6 +684,11 @@ public class HotkeyOverlay {
 
     private void activate(String name) {
         if (!profiles.containsKey(name)) return;
+        // Switching profiles while editing must not silently discard the current layout.
+        if (editing) {
+            profiles.put(active, save());
+            saveProfiles();
+        }
         active = name;
         saveProfiles();
         reloadActive();
@@ -721,8 +727,40 @@ public class HotkeyOverlay {
 
     private void place(Key k, View v) {
         int[] wh = sizeOf(k);
-        v.setX(k.x * content.getWidth() - wh[0] / 2f);
-        v.setY(k.y * content.getHeight() - wh[1] / 2f);
+        int cw = Math.max(1, content.getWidth());
+        int ch = Math.max(1, content.getHeight());
+        // Keep the entire hit target reachable, including after rotation or resizing.
+        float halfW = Math.min(0.49f, wh[0] / (2f * cw));
+        float halfH = Math.min(0.49f, wh[1] / (2f * ch));
+        k.x = clamp(k.x, halfW, 1f - halfW);
+        k.y = clamp(k.y, halfH, 1f - halfH);
+        v.setX(k.x * cw - wh[0] / 2f);
+        v.setY(k.y * ch - wh[1] / 2f);
+    }
+
+    /** Picks a free-ish default spot so newly added buttons do not stack at screen centre. */
+    private Key createNewKey() {
+        float[][] spots = {
+                {0.50f, 0.50f}, {0.28f, 0.42f}, {0.72f, 0.42f},
+                {0.28f, 0.62f}, {0.72f, 0.62f}, {0.50f, 0.30f},
+                {0.50f, 0.76f}, {0.14f, 0.50f}, {0.86f, 0.50f}
+        };
+        float bestX = 0.5f, bestY = 0.5f, bestScore = -1f;
+        for (float[] spot : spots) {
+            float nearest = Float.MAX_VALUE;
+            for (Key key : keys) {
+                float dx = (spot[0] - key.x) * content.getWidth();
+                float dy = (spot[1] - key.y) * content.getHeight();
+                nearest = Math.min(nearest, (float) Math.hypot(dx, dy));
+            }
+            if (keys.isEmpty()) nearest = Float.MAX_VALUE;
+            if (nearest > bestScore) {
+                bestScore = nearest;
+                bestX = spot[0];
+                bestY = spot[1];
+            }
+        }
+        return new Key("A", bestX, bestY);
     }
 
     private static float clamp(float f) { return Math.max(0.03f, Math.min(0.97f, f)); }
@@ -929,6 +967,11 @@ public class HotkeyOverlay {
                     resizeStartRawY = e.getRawY();
                     resizeStartWidth = k.widthScale;
                     resizeStartHeight = k.heightScale;
+                } else {
+                    int[] location = new int[2];
+                    v.getLocationOnScreen(location);
+                    dragOffsetX = e.getRawX() - (location[0] + v.getWidth() / 2f);
+                    dragOffsetY = e.getRawY() - (location[1] + v.getHeight() / 2f);
                 }
                 dragSnapshot = save();
                 dragMoved = false;
@@ -961,7 +1004,8 @@ public class HotkeyOverlay {
                 }
                 int[] origin = new int[2];
                 content.getLocationOnScreen(origin);
-                float px = e.getRawX() - origin[0], py = e.getRawY() - origin[1];
+                float px = e.getRawX() - origin[0] - dragOffsetX;
+                float py = e.getRawY() - origin[1] - dragOffsetY;
                 if (snap) {
                     float g = dp(24);
                     px = Math.round(px / g) * g;
@@ -2259,7 +2303,7 @@ public class HotkeyOverlay {
 
     /** Add / edit dialog: live preview on one side, the settings grouped on the other. */
     private void ask(Key existing) {
-        final Key w = existing != null ? existing.copy() : new Key("A", 0.5f, 0.5f);
+        final Key w = existing != null ? existing.copy() : createNewKey();
 
         final List<Type> avail = new ArrayList<>();
         avail.add(Type.CLICK);
@@ -2312,7 +2356,7 @@ public class HotkeyOverlay {
         final Segmented targetSeg = new Segmented(activity.getResources().getStringArray(R.array.hotkey_target_names), w.target - 1, cb);
         final Segmented delaySeg = new Segmented(DELAY_SHORT, delayIdx, cb);
 
-        final EditText macroEdit = editField(w.macro, "Q, W, CTRL+1, WAIT200, E");
+        final EditText macroEdit = editField(w.macro, activity.getString(R.string.hotkey_ui_macro_sequence));
         final EditText labelEdit = editField(w.label, activity.getString(R.string.hotkey_ui_optional));
         watch(macroEdit, cb);
         watch(labelEdit, cb);
@@ -2449,11 +2493,31 @@ public class HotkeyOverlay {
             rebuild();
         });
 
-        // ---- assemble: form on the right, preview on the left
+        // Responsive editor: side-by-side on tablets, stacked on phones so the
+        // form never gets squeezed into a narrow unusable column.
         LinearLayout bodyRow = new LinearLayout(activity);
-        bodyRow.addView(scrollWrap(form), new LinearLayout.LayoutParams(0, -1, 1));
-        bodyRow.addView(new View(activity), new LinearLayout.LayoutParams(dp(16), 1));
-        bodyRow.addView(previewPane, new LinearLayout.LayoutParams(dp(190), -1));
+        float screenWidthDp = activity.getResources().getDisplayMetrics().widthPixels / density;
+        if (screenWidthDp >= 720f) {
+            bodyRow.setOrientation(LinearLayout.HORIZONTAL);
+            bodyRow.addView(scrollWrap(form), new LinearLayout.LayoutParams(0, -1, 1));
+            bodyRow.addView(new View(activity), new LinearLayout.LayoutParams(dp(16), 1));
+            bodyRow.addView(previewPane, new LinearLayout.LayoutParams(dp(190), -1));
+        } else {
+            bodyRow.setOrientation(LinearLayout.VERTICAL);
+            previewPane.setOrientation(LinearLayout.HORIZONTAL);
+            stage.getLayoutParams().height = dp(92);
+            previewPane.addView(new View(activity), new LinearLayout.LayoutParams(dp(8), 1));
+            LinearLayout previewInfo = new LinearLayout(activity);
+            previewInfo.setOrientation(LinearLayout.VERTICAL);
+            previewInfo.setGravity(Gravity.CENTER_VERTICAL);
+            previewInfo.addView(previewName);
+            previewInfo.addView(hint);
+            previewPane.removeView(previewName);
+            previewPane.removeView(hint);
+            previewPane.addView(previewInfo, new LinearLayout.LayoutParams(0, -1, 1));
+            bodyRow.addView(previewPane, new LinearLayout.LayoutParams(-1, dp(104)));
+            bodyRow.addView(scrollWrap(form), new LinearLayout.LayoutParams(-1, 0, 1));
+        }
 
         LinearLayout card = newCard();
         card.addView(headerView(existing == null ? activity.getString(R.string.hotkey_ui_add_button) : activity.getString(R.string.hotkey_ui_edit_button),
