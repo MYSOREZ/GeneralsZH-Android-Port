@@ -590,6 +590,17 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 }).show();
     }
 
+    private boolean validMacroSequence(String sequence) {
+        if (sequence.isEmpty()) return false;
+        boolean any = false;
+        for (String step : sequence.toUpperCase(java.util.Locale.ROOT).replace(",", " ").trim().split(" ")) {
+            if (step.isEmpty()) continue;
+            if (step.matches("WAIT[0-9]{1,5}")) continue;
+            if (!validKeyName(step)) return false;
+            any = true;
+        }
+        return any;
+    }
     private boolean validKeyName(String name) {
         if (name.isEmpty()) return false;
         String[] parts = name.split("[+]");
@@ -618,8 +629,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             EditText input = new EditText(this); input.setText(key.optString("macro", "")); input.setHint("Q, W, CTRL+1, WAIT200, E");
             new AlertDialog.Builder(this).setTitle("تسلسل الماكرو").setView(input).setNegativeButton("إلغاء", null)
                     .setPositiveButton("حفظ", (d, w) -> {
+                        String sequence = input.getText().toString().trim();
+                        if (!validMacroSequence(sequence)) { Toast.makeText(this, "تسلسل الماكرو غير صالح", Toast.LENGTH_SHORT).show(); return; }
                         pushUndo();
-                        try { key.put("macro", input.getText().toString().trim()); } catch (Exception ignored) {}
+                        try { key.put("macro", sequence); } catch (Exception ignored) {}
                         final String[] delays = {"30 ms", "60 ms", "100 ms", "200 ms", "400 ms"};
                         final int[] values = {30, 60, 100, 200, 400};
                         int current = key.optInt("delay", 60), selectedDelay = 1;
