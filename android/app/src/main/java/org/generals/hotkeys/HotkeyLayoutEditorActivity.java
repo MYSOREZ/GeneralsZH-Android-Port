@@ -176,9 +176,12 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         ((TextView) tools.getChildAt(3)).setOnClickListener(v -> chooseColor());
         ((TextView) tools.getChildAt(4)).setOnClickListener(v -> editIcon());
 
+        HorizontalScrollView sliderScroll = new HorizontalScrollView(this);
+        sliderScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout sliders = new LinearLayout(this);
         sliders.setOrientation(LinearLayout.HORIZONTAL);
-        controls.addView(sliders);
+        sliderScroll.addView(sliders);
+        controls.addView(sliderScroll);
         LinearLayout previousControls = controls;
         controls = sliders;
         addSlider(getString(R.string.hotkey_editor_width), "widthScale", 45, 280, 100);
@@ -454,7 +457,8 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         JSONObject key = keys.get(selected);
         selectedTitle.setText(getString(R.string.hotkey_editor_select) + ": "
                 + key.optString("label", key.optString("key", "")));
-        LinearLayout sliderRows = (LinearLayout) controls.getChildAt(2);
+        HorizontalScrollView sliderScroll = (HorizontalScrollView) controls.getChildAt(2);
+        LinearLayout sliderRows = (LinearLayout) sliderScroll.getChildAt(0);
         for (int i = 0; i < sliderRows.getChildCount(); i++) {
             View child = sliderRows.getChildAt(i);
             if (!(child instanceof LinearLayout)) continue;
