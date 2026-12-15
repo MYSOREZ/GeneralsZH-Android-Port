@@ -368,25 +368,40 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     private void addSlider(String label, String field, int min, int max, int fallback) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, dp(4), 0, dp(2));
-        TextView value = text(label + ": --", 12, true);
-        row.addView(value);
+        row.setPadding(0, dp(6), 0, dp(3));
+
+        LinearLayout heading = new LinearLayout(this);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = text(label, 13, true);
+        heading.addView(title, new LinearLayout.LayoutParams(0, dp(30), 1f));
+
+        TextView value = text(fallback + "%", 12, true);
+        value.setGravity(Gravity.CENTER);
+        value.setMinWidth(dp(54));
+        value.setPadding(dp(9), 0, dp(9), 0);
+        value.setBackground(background(blend(accent, surface, .78f), dp(9),
+                blend(accent, surface, .30f)));
+        value.setTextColor(accent);
+        heading.addView(value, new LinearLayout.LayoutParams(-2, dp(28)));
+        row.addView(heading);
+
         SeekBar seek = new SeekBar(this);
         seek.setMax(max - min);
         seek.setProgress(fallback - min);
-        seek.setMinimumHeight(dp(44));
-        seek.setPadding(dp(4), dp(5), dp(4), dp(5));
+        seek.setMinimumHeight(dp(48));
+        seek.setPadding(dp(8), dp(8), dp(8), dp(8));
         seek.setProgressTintList(android.content.res.ColorStateList.valueOf(accent));
         seek.setThumbTintList(android.content.res.ColorStateList.valueOf(blend(accent, Color.WHITE, .28f)));
         seek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(outline));
+        seek.setContentDescription(label);
         row.addView(seek);
         controls.addView(row);
+
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                if (selected < 0 || selected >= keys.size()) return;
                 int actual = progress + min;
-                value.setText(label + ": " + actual + "%");
-                if (fromUser) {
+                value.setText(actual + "%");
+                if (fromUser && selected >= 0 && selected < keys.size()) {
                     try {
                         keys.get(selected).put(field, actual / 100.0);
                         placeKeys();
