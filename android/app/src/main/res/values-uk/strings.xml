@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">Не вдалося зберегти макет</string>
     <string name="hotkey_editor_load_failed">Не вдалося відкрити макет кнопок</string>
     <string name="setup_hotkeys_editor">Редактор кнопок</string>
+    <string name="hotkey_ui_add">Додати</string>
+    <string name="hotkey_ui_edit">Редагувати</string>
+    <string name="hotkey_ui_select">Спочатку виберіть кнопку</string>
+    <string name="hotkey_ui_duplicate">Дублювати</string>
+    <string name="hotkey_ui_delete">Видалити</string>
+    <string name="hotkey_ui_undo">Скасувати</string>
+    <string name="hotkey_ui_undo_empty">Немає чого скасовувати</string>
+    <string name="hotkey_ui_profiles">Профілі</string>
+    <string name="hotkey_ui_export">Експорт</string>
+    <string name="hotkey_ui_import">Імпорт</string>
+    <string name="hotkey_ui_defaults">За замовчуванням</string>
+    <string name="hotkey_ui_settings">Налаштування</string>
+    <string name="hotkey_ui_cancel">Скасувати</string>
+    <string name="hotkey_ui_save">Зберегти</string>
+    <string name="hotkey_ui_close">Закрити</string>
 </resources>
