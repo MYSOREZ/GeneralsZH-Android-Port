@@ -600,4 +600,9 @@
     <string name="hotkey_ui_cancel">取消</string>
     <string name="hotkey_ui_save">保存</string>
     <string name="hotkey_ui_close">关闭</string>
+    <string name="hotkey_ui_width">宽度</string>
+    <string name="hotkey_ui_height">高度</string>
+    <string name="hotkey_ui_opacity">不透明度</string>
+    <string name="hotkey_ui_all_buttons">（所有按钮）</string>
+    <string name="hotkey_ui_selected_button">（所选按钮）</string>
 </resources>
