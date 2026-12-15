@@ -766,9 +766,9 @@ public final class HotkeyLayoutEditorActivity extends Activity {
     }
 
     private boolean validMacroSequence(String sequence) {
-        if (sequence.isEmpty()) return false;
+        if (sequence == null || sequence.trim().isEmpty()) return false;
         boolean any = false;
-        for (String step : sequence.toUpperCase(java.util.Locale.ROOT).replace(",", " ").trim().split(" ")) {
+        for (String step : sequence.toUpperCase(java.util.Locale.ROOT).trim().split("[,\\s]+")) {
             if (step.isEmpty()) continue;
             if (step.matches("WAIT[0-9]{1,5}")) continue;
             if (!validKeyName(step)) return false;
@@ -776,18 +776,60 @@ public final class HotkeyLayoutEditorActivity extends Activity {
         }
         return any;
     }
+
+    /** Same key-combo grammar used by the in-game overlay: optional unique
+     * modifiers followed by exactly one supported main key. */
     private boolean validKeyName(String name) {
-        if (name.isEmpty()) return false;
-        String[] parts = name.split("[+]");
-        for (int i = 0; i < parts.length; i++) {
+        if (name == null || name.isEmpty()) return false;
+        String[] parts = name.split("[+]", -1);
+        if (parts.length == 0 || parts.length > 4) return false;
+        java.util.HashSet<String> modifiers = new java.util.HashSet<>();
+        for (int i = 0; i < parts.length - 1; i++) {
             String part = parts[i];
-            if (i < parts.length - 1 && !("CTRL".equals(part) || "SHIFT".equals(part) || "ALT".equals(part))) return false;
-            if (i == parts.length - 1) {
-                boolean valid = part.matches("[A-Z]") || part.matches("[0-9]") || part.matches("F([1-9]|1[0-2])");
-                valid |= Arrays.asList("SPACE","ESC","TAB","ENTER","BACKSPACE","DELETE","INSERT","HOME","END","PAGEUP","PAGEDOWN","UP","DOWN","LEFT","RIGHT","CTRL","SHIFT","ALT","COMMA","PERIOD","MINUS","EQUALS","GRAVE").contains(part);
-                if (!valid) return false;
-            }
+            if (!("CTRL".equals(part) || "SHIFT".equals(part) || "ALT".equals(part))
+                    || !modifiers.add(part)) return false;
         }
+        String main = parts[parts.length - 1];
+        boolean valid = main.matches("[A-Z]") || main.matches("[0-9]") || main.matches("F([1-9]|1[0-2])");
+        valid |= Arrays.asList("SPACE","ESC","TAB","ENTER","BACKSPACE","DELETE","INSERT","HOME","END",
+                "PAGEUP","PAGEDOWN","UP","DOWN","LEFT","RIGHT","CTRL","SHIFT","ALT",
+                "COMMA","PERIOD","MINUS","EQUALS","GRAVE").contains(main);
+        return valid;
+    }
+
+    /** Normalizes imported JSON to the exact ranges consumed by HotkeyOverlay. */
+    private boolean normalizeImportedKey(JSONObject key) throws JSONException {
+        String name = key.optString("key", "").trim().toUpperCase(java.util.Locale.ROOT);
+        double x = key.optDouble("x", Double.NaN), y = key.optDouble("y", Double.NaN);
+        if (!Double.isFinite(x) || !Double.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) return false;
+
+        String type = key.optString("type", key.optBoolean("toggle", false) ? "TOGGLE" : "CLICK")
+                .trim().toUpperCase(java.util.Locale.ROOT);
+        if (!Arrays.asList("CLICK", "TOGGLE", "GROUP", "MACRO", "PANEL").contains(type)) return false;
+
+        if ("CLICK".equals(type) || "TOGGLE".equals(type) || "GROUP".equals(type)) {
+            if (!validKeyName(name)) return false;
+        } else if ("MACRO".equals(type)) {
+            String macro = key.optString("macro", "");
+            if (!validMacroSequence(macro)) return false;
+            name = "M";
+        } else {
+            int target = Math.max(1, Math.min(3, key.optInt("target", 1)));
+            key.put("target", target);
+            name = "P" + target;
+        }
+
+        String shape = key.optString("shape", "SQUARE").toUpperCase(java.util.Locale.ROOT);
+        if (!Arrays.asList("SQUARE","CIRCLE","RECT","HEX","SQUIRCLE","DIAMOND","OCTAGON","PILL","SHIELD","CUT").contains(shape))
+            shape = "SQUARE";
+        key.put("key", name).put("type", type).put("shape", shape)
+                .put("x", x).put("y", y)
+                .put("size", clamp((float) key.optDouble("size", 1), .5f, 2f))
+                .put("widthScale", clamp((float) key.optDouble("widthScale", 1), .45f, 2.8f))
+                .put("heightScale", clamp((float) key.optDouble("heightScale", 1), .45f, 2.8f))
+                .put("alpha", clamp((float) key.optDouble("alpha", .78), .2f, 1f))
+                .put("panel", Math.max(0, Math.min(3, key.optInt("panel", 0))))
+                .put("delay", Math.max(10, Math.min(2000, key.optInt("delay", 60))));
         return true;
     }
     private void editLabel() {
@@ -1009,7 +1051,10 @@ public final class HotkeyLayoutEditorActivity extends Activity {
                 .setNegativeButton("إلغاء", null)
                 .setPositiveButton("إضافة", (d, w) -> {
                     String name = input.getText().toString().trim().toUpperCase(java.util.Locale.ROOT);
-                    if (name.isEmpty()) return;
+                    if (!validKeyName(name)) {
+                        Toast.makeText(this, "اختصار غير صالح", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
                     pushUndo();
                     try {
                         keys.add(new JSONObject().put("key", name).put("x", .5).put("y", .5)
@@ -1121,11 +1166,7 @@ public final class HotkeyLayoutEditorActivity extends Activity {
             List<JSONObject> loaded = new ArrayList<>();
             for (int i = 0; i < incoming.length(); i++) {
                 JSONObject key = new JSONObject(incoming.getJSONObject(i).toString());
-                String name = key.optString("key", "").trim().toUpperCase(java.util.Locale.ROOT);
-                double x = key.optDouble("x", Double.NaN), y = key.optDouble("y", Double.NaN);
-                if (name.isEmpty() || !Double.isFinite(x) || !Double.isFinite(y)
-                        || x < 0 || x > 1 || y < 0 || y > 1) throw new IllegalArgumentException();
-                key.put("key", name);
+                if (!normalizeImportedKey(key)) throw new IllegalArgumentException();
                 loaded.add(key);
             }
             pushUndo();
