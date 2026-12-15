@@ -719,4 +719,6 @@
         <item>Militär</item>
         <item>Neon</item>
     </string-array>
+    <string name="setup_disable_shell_map">Animierten Menühintergrund deaktivieren</string>
+    <string name="setup_disable_shell_map_desc">Einen statischen Menühintergrund statt der animierten 3D-Karte verwenden, um die GPU zu entlasten.</string>
 </resources>
