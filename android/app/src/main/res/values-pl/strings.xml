@@ -605,4 +605,7 @@
     <string name="hotkey_ui_opacity">Nieprzezroczystość</string>
     <string name="hotkey_ui_all_buttons"> (wszystkie przyciski)</string>
     <string name="hotkey_ui_selected_button"> (wybrany przycisk)</string>
+    <string name="hotkey_ui_profile_label">Profil: %1$s</string>
+    <string name="hotkey_ui_selected_hint">Wybrano: %1$s — przeciągnij, aby przesunąć; uchwyt w prawym dolnym rogu zmienia rozmiar</string>
+    <string name="hotkey_ui_select_hint">Dotknij przycisku, aby go wybrać · przeciągnij uchwyt w prawym dolnym rogu, aby zmienić rozmiar</string>
 </resources>
