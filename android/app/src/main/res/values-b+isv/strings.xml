@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">Razporeda ni mogoče shraniti</string>
     <string name="hotkey_editor_load_failed">Razporeda gumbov ni mogoče odpreti</string>
     <string name="setup_hotkeys_editor">Urejevalnik gumbov</string>
+    <string name="hotkey_ui_add">Dodati</string>
+    <string name="hotkey_ui_edit">Izmeniti</string>
+    <string name="hotkey_ui_select">Najprvo izberi knopku</string>
+    <string name="hotkey_ui_duplicate">Duplikovati</string>
+    <string name="hotkey_ui_delete">Izbrisati</string>
+    <string name="hotkey_ui_undo">Nazad</string>
+    <string name="hotkey_ui_undo_empty">Ničevo ne jest nazad</string>
+    <string name="hotkey_ui_profiles">Profily</string>
+    <string name="hotkey_ui_export">Eksportovati</string>
+    <string name="hotkey_ui_import">Importovati</string>
+    <string name="hotkey_ui_defaults">Po defoltu</string>
+    <string name="hotkey_ui_settings">Nastavky</string>
+    <string name="hotkey_ui_cancel">Otkazati</string>
+    <string name="hotkey_ui_save">Sohraniti</string>
+    <string name="hotkey_ui_close">Zavreti</string>
 </resources>
