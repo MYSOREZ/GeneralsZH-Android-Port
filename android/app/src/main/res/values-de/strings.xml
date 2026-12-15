@@ -601,4 +601,9 @@
     <string name="hotkey_ui_cancel">Abbrechen</string>
     <string name="hotkey_ui_save">Speichern</string>
     <string name="hotkey_ui_close">Schließen</string>
+    <string name="hotkey_ui_width">Breite</string>
+    <string name="hotkey_ui_height">Höhe</string>
+    <string name="hotkey_ui_opacity">Deckkraft</string>
+    <string name="hotkey_ui_all_buttons"> (alle Schaltflächen)</string>
+    <string name="hotkey_ui_selected_button"> (ausgewählte Schaltfläche)</string>
 </resources>
