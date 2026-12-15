@@ -1280,7 +1280,7 @@ public class HotkeyOverlay {
         heading.addView(caption, new LinearLayout.LayoutParams(0, dp(20), 1f));
         TextView collapse = new TextView(activity);
         collapse.setText("⌄");
-        collapse.setTextColor(0xFFE8F7F3);
+        collapse.setTextColor(0xFFE8D8B8);
         collapse.setTextSize(18);
         collapse.setGravity(Gravity.CENTER);
         collapse.setBackground(box(0xFF302B22, dp(9), 0x665D513C));
@@ -1386,6 +1386,21 @@ public class HotkeyOverlay {
                 refreshSelectionUi();
             }
             public void onStopTrackingTouch(SeekBar s) {}
+        });
+
+        // Keep the horizontal adjustment dock from stealing a horizontal drag,
+        // but return false so the platform SeekBar still handles every pointer
+        // event, its RTL mapping, thumb geometry and cancellation itself.
+        bar.setOnTouchListener((view, event) -> {
+            int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                android.view.ViewParent parent = view.getParent();
+                if (parent != null) parent.requestDisallowInterceptTouchEvent(true);
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                android.view.ViewParent parent = view.getParent();
+                if (parent != null) parent.requestDisallowInterceptTouchEvent(false);
+            }
+            return false;
         });
 
         // GeneralsX @bugfix author 15/12/2026 Let Android's SeekBar own the complete
