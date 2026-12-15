@@ -585,4 +585,19 @@
     <string name="hotkey_editor_save_failed">ذخیره چیدمان ناموفق بود</string>
     <string name="hotkey_editor_load_failed">باز کردن چیدمان دکمه‌ها ناموفق بود</string>
     <string name="setup_hotkeys_editor">ویرایشگر دکمه‌ها</string>
+    <string name="hotkey_ui_add">افزودن</string>
+    <string name="hotkey_ui_edit">ویرایش</string>
+    <string name="hotkey_ui_select">ابتدا یک دکمه انتخاب کنید</string>
+    <string name="hotkey_ui_duplicate">تکثیر</string>
+    <string name="hotkey_ui_delete">حذف</string>
+    <string name="hotkey_ui_undo">واگرد</string>
+    <string name="hotkey_ui_undo_empty">چیزی برای واگردانی نیست</string>
+    <string name="hotkey_ui_profiles">پروفایل‌ها</string>
+    <string name="hotkey_ui_export">برون‌بری</string>
+    <string name="hotkey_ui_import">درون‌ریزی</string>
+    <string name="hotkey_ui_defaults">پیش‌فرض</string>
+    <string name="hotkey_ui_settings">تنظیمات</string>
+    <string name="hotkey_ui_cancel">لغو</string>
+    <string name="hotkey_ui_save">ذخیره</string>
+    <string name="hotkey_ui_close">بستن</string>
 </resources>
