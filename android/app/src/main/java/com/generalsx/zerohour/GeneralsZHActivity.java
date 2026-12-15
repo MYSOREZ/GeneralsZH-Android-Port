@@ -430,6 +430,13 @@ public class GeneralsZHActivity extends SDLActivity {
 
         super.onCreate(savedInstanceState);
         HotkeyOverlay.attach(this);
+    }
+
+    // Forward document-picker results to the in-game hotkey editor import flow.
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        HotkeyOverlay.onActivityResult(requestCode, resultCode, data);
     }        
 
     // GeneralsX @bugfix Android port 02/08/2026 A tester reported the camera
