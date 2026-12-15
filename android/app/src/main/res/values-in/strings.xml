@@ -686,4 +686,6 @@
         <item>Militer</item>
         <item>Neon</item>
     </string-array>
+    <string name="setup_disable_shell_map">Nonaktifkan latar belakang menu bergerak</string>
+    <string name="setup_disable_shell_map_desc">Gunakan latar menu statis sebagai pengganti peta 3D bergerak untuk mengurangi beban GPU.</string>
 </resources>
