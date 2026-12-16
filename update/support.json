@@ -189,27 +189,31 @@
           {
             "left": "Mohammad Alwadi",
             "right": "$5.04 · Boosty"
+          },
+          {
+            "left": "Zhask Dominator",
+            "right": "$42.16 · Boosty"
           }
         ]
       },
       {
         "type": "progress",
         "label": {
-          "en": "December: $27.90 — the $20 monthly subscription is covered. Thank you!",
-          "ru": "Декабрь: $27.90 — месячная подписка в $20 оплачена. Спасибо!",
-          "uk": "Грудень: $27.90 — місячну підписку в $20 оплачено. Дякуємо!",
-          "de": "Dezember: 27,90 $ — das Monatsabo über 20 $ ist gedeckt. Danke!",
-          "es": "Diciembre: 27,90 $ — la suscripción mensual de 20 $ está cubierta. ¡Gracias!",
-          "fr": "Décembre : 27,90 $ — l’abonnement mensuel de 20 $ est couvert. Merci !",
-          "pl": "Grudzień: 27,90 $ — miesięczny abonament za 20 $ jest opłacony. Dziękujemy!",
-          "pt-BR": "Dezembro: US$ 27,90 — a assinatura mensal de US$ 20 está paga. Obrigado!",
-          "isv": "Decembr: 27,90 $ — měsečna podpiska za 20 $ jest oplačena. Hvala!",
-          "zh": "12 月：已筹得 27.90 美元，每月 20 美元的订阅费已凑齐。谢谢！",
-          "ko": "12월: $27.90 — 월 $20 구독료가 채워졌습니다. 감사합니다!",
-          "ar": "ديسمبر: 27.90 $ — تمت تغطية الاشتراك الشهري البالغ 20 $. شكرًا لكم!",
-          "fa": "دسامبر: ۲۷٫۹۰ دلار — اشتراک ماهانه ۲۰ دلاری پوشش داده شد. سپاس!"
+          "en": "December: $70.06 — the $20 monthly subscription is covered. Thank you!",
+          "ru": "Декабрь: $70.06 — месячная подписка в $20 оплачена. Спасибо!",
+          "uk": "Грудень: $70.06 — місячну підписку в $20 оплачено. Дякуємо!",
+          "de": "Dezember: 70,06 $ — das Monatsabo über 20 $ ist gedeckt. Danke!",
+          "es": "Diciembre: 70,06 $ — la suscripción mensual de 20 $ está cubierta. ¡Gracias!",
+          "fr": "Décembre : 70,06 $ — l’abonnement mensuel de 20 $ est couvert. Merci !",
+          "pl": "Grudzień: 70,06 $ — miesięczny abonament za 20 $ jest opłacony. Dziękujemy!",
+          "pt-BR": "Dezembro: US$ 70,06 — a assinatura mensal de US$ 20 está paga. Obrigado!",
+          "isv": "Decembr: 70,06 $ — měsečna podpiska za 20 $ jest oplačena. Hvala!",
+          "zh": "12 月：已筹得 70.06 美元，每月 20 美元的订阅费已凑齐。谢谢！",
+          "ko": "12월: $70.06 — 월 $20 구독료가 채워졌습니다. 감사합니다!",
+          "ar": "ديسمبر: 70.06 $ — تمت تغطية الاشتراك الشهري البالغ 20 $. شكرًا لكم!",
+          "fa": "دسامبر: ۷۰٫۰۶ دلار — اشتراک ماهانه ۲۰ دلاری پوشش داده شد. سپاس!"
         },
-        "value": 27.9,
+        "value": 70.06,
         "max": 20
       },
       {
