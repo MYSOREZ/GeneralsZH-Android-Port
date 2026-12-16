@@ -135,3 +135,10 @@ The card shows the current month only: a "heroes" `rows` block with the month's 
 the end of a month the rows go to the README's "Heroes of the project" history, the card's rows
 block is removed and the progress goes back to 0 (a block with no rows is not shown). The
 "thanks" announcement (`popup`, shown once per id) is only for a moment worth announcing.
+
+For each support update, check the [official USD rate from the Bank of Russia](https://www.cbr.ru/currency_base/daily/)
+for the date the update is prepared, including the effective date shown by the bank. Use that
+rate for newly recorded RUB donations. Add same-currency receipts for a supporter before
+converting, round the displayed USD amount to cents, and sum the displayed rows for the monthly
+total. Keep the amounts already recorded unless a correction is requested. Record the rate and
+its effective date in the commit message.
