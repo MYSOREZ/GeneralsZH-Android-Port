@@ -3489,20 +3489,28 @@ void operator delete[](void * p, const char *, int)
 #include <new>
 #include <cstdlib>
 
-void *operator new(size_t size, std::align_val_t alignment)
+// GeneralsX @bugfix 15/11/2026 posix_memalign() fails with EINVAL when the alignment is smaller than
+// sizeof(void*). LLVM (loaded by Mesa's RADV/llvmpipe drivers) requests such small alignments during its
+// static initialization, which made it abort with "LLVM ERROR: out of memory". Round the alignment up.
+static void *alignedNew(size_t size, std::align_val_t alignment)
 {
+	size_t align = static_cast<size_t>(alignment);
+	if (align < sizeof(void *))
+		align = sizeof(void *);
 	void *p = nullptr;
-	if (::posix_memalign(&p, static_cast<size_t>(alignment), size) != 0)
+	if (::posix_memalign(&p, align, size) != 0)
 		throw std::bad_alloc();
 	return p;
 }
 
+void *operator new(size_t size, std::align_val_t alignment)
+{
+	return alignedNew(size, alignment);
+}
+
 void *operator new[](size_t size, std::align_val_t alignment)
 {
-	void *p = nullptr;
-	if (::posix_memalign(&p, static_cast<size_t>(alignment), size) != 0)
-		throw std::bad_alloc();
-	return p;
+	return alignedNew(size, alignment);
 }
 
 void operator delete(void *p, std::align_val_t) noexcept
