@@ -38,13 +38,13 @@
     },
     "seq": 3278
   },
-  "note": "Support card: December heroes",
-  "published": "2026-12-16",
+  "note": "Launcher announcement",
+  "published": "2026-12-31",
   "schema": 1,
-  "serial": 35,
+  "serial": 36,
   "support": {
-    "sha256": "b6c8d47668b438cb5c70af695d9095e1a54cc8c3326213afe40940c421c2381f",
-    "size": 24779,
-    "url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates/support/b6c8d47668b438cb.json"
+    "sha256": "c89bb247f830ecf1d6e270478b1e08ad2b31ae4f1d132f98fa37f91d3ded88aa",
+    "size": 27835,
+    "url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates/support/c89bb247f830ecf1.json"
   }
 }
