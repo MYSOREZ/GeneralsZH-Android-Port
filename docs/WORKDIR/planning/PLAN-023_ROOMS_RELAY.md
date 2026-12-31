@@ -1,5 +1,9 @@
 # PLAN-023: Rooms — LAN over community relays
 
+> 2026-12-31 update. Test build rooms-r2 restores the launcher and LAN bridge with a community
+> registry and manual WSS entry. See [current behavior](../../port/ROOMS_PROTOCOL.md).
+> A public relay and a two-phone match are still pending. The notes below record the earlier plan.
+
 > **Status: paused (04/10/2026), code reverted from this repository.** The owner's call, after
 > weighing it: ordinary players need GeneralsOnline working on mobile networks first, and that
 > turned out to be a timing problem in reaching GeneralsOnline's own TURN relay (#37), fixed by

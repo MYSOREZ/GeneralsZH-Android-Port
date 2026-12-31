@@ -573,7 +573,7 @@ public class SetupActivity extends Activity {
         // settings -- signing into GeneralsOnline is a primary action most
         // people want right after picking their game folder, not something to
         // bury under settings most players never touch.
-        buildGeneralsOnlineSection(page);
+        buildNetworkSection(page);
         buildUpdatesSection(page);
     }
 
@@ -2154,6 +2154,7 @@ public class SetupActivity extends Activity {
     // into this asset folder at build time) -- see applyRecommendedDriverIfNeeded().
     private static final String DEFAULT_DRIVER_ASSET_DIR = "default_driver";
     private static final int REQUEST_IMPORT_DRIVER = 1002;
+    private static final int REQUEST_ROOM = 1005;
     private static final int REQUEST_MODS = 1004;
     private static final int REQUEST_PICK_BASE_GENERALS = 1003;
 
@@ -2797,11 +2798,48 @@ public class SetupActivity extends Activity {
     // this is just a status line + entry point.
     private TextView onlineStatusView;
 
-    private void buildGeneralsOnlineSection(LinearLayout root) {
+    private void buildNetworkSection(LinearLayout root) {
         LinearLayout content = UiKit.card(root);
         UiKit.sectionHeader(content, R.drawable.ic_gzh_account,
             getString(R.string.setup_card_online), false);
 
+        // Keep separate defaults for Generals (no NGMP) and Zero Hour.
+        boolean base = isGeneralsSelected(this);
+        String key = "network_platform_" + getSelectedGame(this);
+        android.content.SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        java.util.List<String> platforms = new java.util.ArrayList<>();
+        java.util.List<String> labels = new java.util.ArrayList<>();
+        String rooms = getString(R.string.rooms_title);
+        if (!base && UpdateManager.featureEnabled(this, "platform_go", true)) {
+            platforms.add("go");
+            labels.add("GO");
+        }
+        if (UpdateManager.featureEnabled(this, "platform_rooms", true)) {
+            platforms.add("rooms");
+            labels.add(rooms);
+        }
+        platforms.add("lan");
+        labels.add("LAN");
+        int index = Math.max(0, platforms.indexOf(prefs.getString(key, platforms.get(0))));
+        if (platforms.size() > 1) {
+            UiKit.segmented(content, labels.toArray(new String[0]), index, i -> {
+                if (i == index) return;
+                prefs.edit().putString(key, platforms.get(i)).apply();
+                showTab(currentTab);
+            });
+        }
+        onlineStatusView = null;
+        if ("rooms".equals(platforms.get(index))) {
+            UiKit.listRow(content, R.drawable.ic_gzh_globe, rooms, getString(R.string.rooms_row_note),
+                () -> startActivityForResult(new Intent(this, RoomActivity.class), REQUEST_ROOM));
+            return;
+        }
+        if ("lan".equals(platforms.get(index))) {
+            UiKit.supporting(content, getString(R.string.rooms_launch_hint));
+            UiKit.button(content, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
+                getString(R.string.setup_button_launch_game), this::onLaunchGame);
+            return;
+        }
         onlineStatusView = UiKit.supporting(content, null);
 
         // GeneralsX @feature Android port 27/09/2026 The service refuses a join between lobbies
@@ -4275,6 +4313,11 @@ public class SetupActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_ROOM && resultCode == Activity.RESULT_OK) {
+            Toast.makeText(this, R.string.rooms_launch_hint, Toast.LENGTH_LONG).show();
+            launchGameNow();
+            return;
+        }
         if (requestCode == REQUEST_MODS) {
             // Back on Home: the mods switched on may have changed.
             showTab(currentTab);

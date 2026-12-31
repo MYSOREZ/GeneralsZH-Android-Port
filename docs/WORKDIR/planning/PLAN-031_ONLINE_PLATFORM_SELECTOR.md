@@ -1,5 +1,9 @@
 # PLAN-031: Online platform selector -- not only GeneralsOnline
 
+> 2026-12-31 update. Test build rooms-r2 restores the launcher and LAN bridge with a community
+> registry and manual WSS entry. See [current behavior](../../port/ROOMS_PROTOCOL.md).
+> A public relay and a two-phone match are still pending. The notes below record the earlier plan.
+
 > Status: proposed 25/10/2026 at the owner's request ("otherwise we depend only on GeneralsOnline").
 
 Goal: a switch in the launcher, **Online: GeneralsOnline | Rooms | ...**, so that online play does

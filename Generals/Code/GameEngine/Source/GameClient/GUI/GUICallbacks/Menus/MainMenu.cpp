@@ -66,6 +66,9 @@
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/ScriptEngine.h"
 #include "GameNetwork/GameSpyOverlay.h"
+#if defined(__ANDROID__)
+#include "GameNetwork/udp.h"
+#endif
 #include "GameClient/GameWindowTransitions.h"
 
 #include "GameNetwork/GameSpy/PeerDefs.h"
@@ -1626,7 +1629,12 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackCustomMission");
 				TheShell->push( "Menus/MapSelectMenu.wnd" );
 			}
+			// An active Rooms session carries LAN traffic for both multiplayer buttons.
+#if defined(__ANDROID__)
+			else if( controlID == onlineID && !UDP::RoomIP() )
+#else
 			else if( controlID == onlineID )
+#endif
 			{
 				if(dontAllowTransitions)
 					break;
@@ -1640,7 +1648,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 				dropDown = DROPDOWN_NONE;
 
 			}
-			else if( controlID == networkID )
+			else if( controlID == networkID || controlID == onlineID )
 			{
 				if(dontAllowTransitions)
 					break;
