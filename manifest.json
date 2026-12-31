@@ -7,13 +7,13 @@
     "stun_servers": "stun:stun.playgenerals.online:3478,stun:stun.l.google.com:19302,stun:stun.playgenerals.online:53",
     "turn_servers": "turn:turn.playgenerals.online:3478,turn:turn.playgenerals.online:53"
   },
-  "note": "Support card: December heroes",
-  "published": "2026-12-16",
+  "note": "Launcher announcement",
+  "published": "2026-12-31",
   "schema": 1,
-  "serial": 23,
+  "serial": 24,
   "support": {
-    "sha256": "b6c8d47668b438cb5c70af695d9095e1a54cc8c3326213afe40940c421c2381f",
-    "size": 24779,
-    "url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates-test/support/b6c8d47668b438cb.json"
+    "sha256": "2686807aa3dbec696c6d056e47851bf3f5e48bd9808a3d1cc744acd28edc2711",
+    "size": 27840,
+    "url": "https://raw.githubusercontent.com/MYSOREZ/GeneralsZH-Android-Port/updates-test/support/2686807aa3dbec69.json"
   }
 }
