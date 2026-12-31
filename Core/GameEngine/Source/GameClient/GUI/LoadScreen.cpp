@@ -893,7 +893,11 @@ void ChallengeLoadScreen::activatePieces( Int frame, const GeneralPersona *gener
 			m_portraitMovieLeft->winHide(FALSE);
 			m_portraitMovieRight->winHide(FALSE);
 
-			TheAudio->addAudioEvent( &eventLeftGeneral );
+			{
+				const AudioHandle handle = TheAudio->addAudioEvent(&eventLeftGeneral);
+				GX_AUDIO_TRACE("Challenge cue=%d movieFrame=%d event=%s handle=%d\n",
+					frame, m_videoStream->frameIndex(), eventLeftGeneral.getEventName().str(), (int)handle);
+			}
 
 			break;
 		case FRAME_OUTER_CIRCLE_LINE_SHOW:
@@ -925,11 +929,19 @@ void ChallengeLoadScreen::activatePieces( Int frame, const GeneralPersona *gener
 			m_wndVideoManager->playMovie( m_overlayVs, "VSSmall", WINDOW_PLAY_MOVIE_SHOW_LAST_FRAME);
 
 			// "Verses"
-			TheAudio->addAudioEvent( &eventVS );
+			{
+				const AudioHandle handle = TheAudio->addAudioEvent(&eventVS);
+				GX_AUDIO_TRACE("Challenge cue=%d movieFrame=%d event=%s handle=%d\n",
+					frame, m_videoStream->frameIndex(), eventVS.getEventName().str(), (int)handle);
+			}
 
 			break;
 		case FRAME_RIGHT_VOICE:
-			TheAudio->addAudioEvent( &eventRightGeneral );
+			{
+				const AudioHandle handle = TheAudio->addAudioEvent(&eventRightGeneral);
+				GX_AUDIO_TRACE("Challenge cue=%d movieFrame=%d event=%s handle=%d\n",
+					frame, m_videoStream->frameIndex(), eventRightGeneral.getEventName().str(), (int)handle);
+			}
 
 			break;
 	}
@@ -1025,11 +1037,6 @@ void ChallengeLoadScreen::init( GameInfo *game )
 	{
 		return;
 	}
-
-#if defined(__ANDROID__)
-    // GeneralsX @bugfix Codex 17/10/2026 Audio look-ahead must not skip frame-authored cues.
-    m_videoStream->setFrameAccuratePlayback(TRUE);
-#endif
 
 	// Create the new buffer
 	m_videoBuffer = TheDisplay->createVideoBuffer();
@@ -1129,7 +1136,12 @@ void ChallengeLoadScreen::init( GameInfo *game )
 		// TheSuperHackers @bugfix Originally this movie render loop stopped rendering when the game window was inactive.
 		// This either skipped the movie or caused decompression artifacts. Now the video just keeps playing until it done.
 
-		Int progressUpdateCount = m_videoStream->frameCount() / FRAME_FUDGE_ADD;
+		// GeneralsX @bugfix Android port 13/12/2026 Start the Challenge clock after loading the layout and portraits (#97).
+#if defined(__ANDROID__)
+		m_videoStream->setFrameAccuratePlayback(TRUE);
+#endif
+		const Int frameStep = m_videoStream->frameCount() / FRAME_FUDGE_ADD;
+		const Int progressUpdateCount = frameStep > 0 ? frameStep : 1;
 		Int shiftedPercent = -FRAME_FUDGE_ADD + 1;
         Int lastActivatedFrame = -1;
 		while (m_videoStream->frameIndex() < m_videoStream->frameCount() - 1 )

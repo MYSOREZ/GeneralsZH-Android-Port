@@ -54,7 +54,7 @@ public:
 		}
 	}
 
-	void InvokeCallbackIfComplete();
+	void InvokeCallbackIfComplete(CURLcode result);
 
 #if defined(ARTIFICIAL_DELAY_HTTP_REQUESTS)
 	void SetWaitingDelay(CURLcode result);

@@ -713,21 +713,34 @@ void GroupPanelResetForGame()
 	setArmyShown(GXControlScheme::enabled(GXControlScheme::ARMY_BUTTONS));
 }
 
-// GeneralsX @bugfix Android port 25/10/2026 For what must stay clear of the bar -- the military
-// caption (InGameUI::militarySubtitle): the top of the control bar, or of the army column's "+"
-// above it when that is higher. The bar's last known place; 0 before the first game frame.
-Int GroupPanelBarAreaTop()
+// GeneralsX @bugfix Android port 13/12/2026 Use current HUD bounds when drawing a subtitle.
+Int GroupPanelPlaceSubtitle(Int x, Int y, Int width, Int height, Int gap)
 {
-	Int top = s_lastBarTop;
-	GameWindow *handle = panelWindow(s_buttonHandleID);
-	if (handle != nullptr && !handle->winIsHidden())
+	if (!TheDisplay || !TheNameKeyGenerator)
+		return y;
+
+	GameWindow *const obstacles[] = {
+		panelWindow(TheNameKeyGenerator->nameToKey("ControlBar.wnd:ControlBarParent")),
+		panelWindow(s_parentID)
+	};
+	// Clear the command bar first. Moving up can bring the caption into the column or its "+".
+	Int limit = y;
+	for (GameWindow *window : obstacles)
 	{
-		Int x, y;
-		handle->winGetScreenPosition(&x, &y);
-		if (top <= 0 || y < top)
-			top = y;
+		if (!window || window->winIsHidden())
+			continue;
+
+		Int hudX, hudY, hudWidth, hudHeight;
+		window->winGetScreenPosition(&hudX, &hudY);
+		window->winGetSize(&hudWidth, &hudHeight);
+		if (hudWidth > 0 && hudHeight > 0 && hudY < TheDisplay->getHeight()
+			&& x < hudX + hudWidth && x + width > hudX
+			&& limit < hudY + hudHeight && limit + height + gap > hudY)
+		{
+			limit = hudY - gap - height;
+		}
 	}
-	return top;
+	return max(0, limit);
 }
 
 void GroupPanelFollowControlBar(Int barScreenX, Int barScreenY, Bool visible)

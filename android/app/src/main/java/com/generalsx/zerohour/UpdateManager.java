@@ -108,6 +108,8 @@ final class UpdateManager {
     private static final String KEY_LAST_CHECK = "last_check";
     private static final String KEY_DEPS_OK_FOR = "deps_ok_for";
     private static final String KEY_DATAPACK_LATEST = "datapack_latest";
+    private static final int MANIFEST_MAX_BYTES = 256 * 1024;
+    private static final int MANIFEST_SIGNATURE_MAX_BYTES = 16 * 1024;
     private static final String KEY_SETTINGS_DATE = "settings_date";
 
     private UpdateManager() {
@@ -281,6 +283,33 @@ final class UpdateManager {
         return fallback;
     }
 
+    /** Reads an endpoint setting directly from the last accepted signed manifest. */
+    static String signedConfig(Context ctx, String key, String fallback) {
+        File dir = updateDir(ctx);
+        File manifest = new File(dir, "manifest.json");
+        File signature = new File(dir, "manifest.json.sig");
+        if (!manifest.isFile() || !signature.isFile()) {
+            return fallback;
+        }
+        try (InputStream manifestIn = new FileInputStream(manifest);
+             InputStream signatureIn = new FileInputStream(signature)) {
+            byte[] data = readBounded(manifestIn, MANIFEST_MAX_BYTES);
+            byte[] sig = readBounded(signatureIn, MANIFEST_SIGNATURE_MAX_BYTES);
+            if (!verify(data, sig)) {
+                return fallback;
+            }
+            JSONObject json = new JSONObject(new String(data, StandardCharsets.UTF_8));
+            int serial = json.optInt("serial", 0);
+            JSONObject config = json.optJSONObject("config");
+            return serial > 0 && serial == acceptedSerial(ctx) && config != null
+                ? config.optString(key, fallback)
+                : fallback;
+        } catch (IOException | org.json.JSONException e) {
+            Log.w(TAG, "cached signed settings could not be read", e);
+            return fallback;
+        }
+    }
+
     /**
      * GeneralsX @feature Android port 18/10/2026 A feature switch from the signed settings ("1" on,
      * "0" off, missing: the build's default), the launcher's side of GXRemoteConfig::enabled.
@@ -301,8 +330,8 @@ final class UpdateManager {
     static Result check(Context ctx, boolean withEngine) {
         Result r = new Result();
         try {
-            byte[] manifestBytes = download(baseUrl(ctx) + "manifest.json", 256 * 1024);
-            byte[] signatureText = download(baseUrl(ctx) + "manifest.json.sig", 16 * 1024);
+            byte[] manifestBytes = download(baseUrl(ctx) + "manifest.json", MANIFEST_MAX_BYTES);
+            byte[] signatureText = download(baseUrl(ctx) + "manifest.json.sig", MANIFEST_SIGNATURE_MAX_BYTES);
             if (!verify(manifestBytes, signatureText)) {
                 r.error = "signature";
                 return r;
@@ -649,19 +678,23 @@ final class UpdateManager {
     private static byte[] download(String url, int maxBytes) throws IOException {
         HttpURLConnection conn = open(url);
         try (InputStream in = conn.getInputStream()) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[16384];
-            int n;
-            while ((n = in.read(buf)) > 0) {
-                out.write(buf, 0, n);
-                if (out.size() > maxBytes) {
-                    throw new IOException("response too large: " + url);
-                }
-            }
-            return out.toByteArray();
+            return readBounded(in, maxBytes);
         } finally {
             conn.disconnect();
         }
+    }
+
+    private static byte[] readBounded(InputStream in, int maxBytes) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) {
+            if (n > maxBytes - out.size()) {
+                throw new IOException("settings response too large");
+            }
+            out.write(buf, 0, n);
+        }
+        return out.toByteArray();
     }
 
     /** Downloads a .gz, inflates it to a temp file, checks size and SHA-256, then moves it in. */

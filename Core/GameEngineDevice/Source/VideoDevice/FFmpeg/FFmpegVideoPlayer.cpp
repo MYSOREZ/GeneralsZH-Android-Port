@@ -336,6 +336,8 @@ FFmpegVideoStream::FFmpegVideoStream(FFmpegFile* file)
                 gxPrevState == AL_STOPPED ? "STOPPED" :
                 gxPrevState == AL_PAUSED  ? "PAUSED"  : "INITIAL");
         audioStream->reset();
+        // GeneralsX @bugfix Android port 13/12/2026 onFrame can start playback inside the first decodePacket (#75).
+        audioStream->setVolume(TheAudio->getVolume(AudioAffect_Speech) * 0.8f);
 
     }
 #endif
@@ -347,14 +349,6 @@ FFmpegVideoStream::FFmpegVideoStream(FFmpegFile* file)
 #ifdef SAGE_USE_OPENAL
     if (audioStream) {
 
-        // Start audio playback
-        // GeneralsX @bugfix fbraz3 23/04/2026 Ensure video stream starts with audible gain even after prior source reuse.
-        // Issue: https://github.com/fbraz3/GeneralsX/issues/38
-        // GeneralsX @bugfix Android port 26/11/2026 Issue #75: at the voice volume, as the original set
-        // its Bink movies (speech volume x 0.8, createStream above), not always at full: with the sound
-        // muted, briefings and in-mission movies (SpyCameraDrama, MisUSA01xBrf...) still played loud.
-        // The gain is still set explicitly here, so a reused source never keeps an old one (fbraz3 #38).
-        audioStream->setVolume(TheAudio ? TheAudio->getVolume(AudioAffect_Speech) * 0.8f : 1.0f);
         // GeneralsX @bugfix Android port 09/09/2026 Do NOT restart a source that is already playing.
         // alSourcePlay() on an AL_PLAYING source rewinds it to the FRONT of its queue (openal-soft
         // StartSources: "A source that's already playing is restarted from the beginning"), so this
@@ -600,8 +594,18 @@ void FFmpegVideoStream::update()
 }
 
 //============================================================================
-// FFmpegVideoStream::isFrameReady
+// FFmpegVideoStream::setFrameAccuratePlayback
 //============================================================================
+
+// GeneralsX @bugfix Android port 13/12/2026 Exclude Challenge setup time from overdue frame calculations (#97).
+void FFmpegVideoStream::setFrameAccuratePlayback(Bool enabled)
+{
+    if (enabled && !m_frameAccuratePlayback) {
+        m_startTime = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count();
+    }
+    m_frameAccuratePlayback = enabled;
+}
 
 Bool FFmpegVideoStream::isFrameReady()
 {

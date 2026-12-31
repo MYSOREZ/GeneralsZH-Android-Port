@@ -44,6 +44,7 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 #include "Common/GameAudio.h"
+#include "GXTrace.h"
 
 #include "Common/AudioAffect.h"
 #include "Common/AudioEventInfo.h"
@@ -406,6 +407,9 @@ AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
 	switch (soundType)
 	{
 		case AT_Music:
+			// GeneralsX @diag Android port 13/12/2026 Distinguish a disabled music channel from a muted script (#99).
+			GX_AUDIO_TRACE("music event=%s enabled=%d system=%.3f script=%.3f eventVolume=%.3f\n",
+				eventToAdd->getEventName().str(), (int)m_musicOn, m_systemMusicVolume, m_scriptMusicVolume, eventToAdd->getVolume());
 			if (!isOn(AudioAffect_Music))
 				return AHSV_NoSound;
 			break;

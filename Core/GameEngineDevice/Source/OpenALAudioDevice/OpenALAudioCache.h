@@ -45,6 +45,10 @@ struct PlayingAudio
 	Bool m_requestStop;
 	Bool m_cleanupAudioEventRTS;
 	Int m_framesFaded;
+	Int m_musicPassesCompleted = 0;
+	bool m_musicPassQueuedAudio = false;
+	bool m_musicPassLoggedPlaying = false;
+	bool m_musicSuspended = false;
 
 	PlayingAudio() :
 		m_type(PAT_INVALID),

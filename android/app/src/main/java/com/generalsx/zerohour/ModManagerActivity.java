@@ -273,6 +273,32 @@ public class ModManagerActivity extends Activity {
             UiKit.supporting(intro, getString(R.string.mods_online_note));
         }
 
+        // GeneralsX @feature Android port 31/12/2026 #113. Per game folder, just like the scripts.
+        if (!mods.isEmpty()) {
+            File marker = new File(ModManager.gameRoot(this), "gx_prefer_loose_scripts.txt");
+            android.widget.CompoundButton preferLoose = UiKit.switchRow(intro,
+                getString(R.string.mods_prefer_loose_scripts), getString(R.string.mods_loose_scripts_help));
+            preferLoose.setChecked(marker.isFile());
+            preferLoose.setEnabled(!busy);
+            preferLoose.setOnCheckedChangeListener((button, checked) -> {
+                try {
+                    if (checked) {
+                        marker.createNewFile();
+                    } else if (marker.isFile()) {
+                        marker.delete();
+                    }
+                } catch (java.io.IOException | SecurityException e) {
+                    android.util.Log.w("ModManager", "Cannot change script priority", e);
+                }
+                boolean saved = marker.isFile();
+                if (saved != checked) {
+                    button.setChecked(saved);
+                    Toast.makeText(this, getString(R.string.setup_toast_marker_save_failed,
+                        marker.getName()), Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
         if (mods.size() > 1) {
             UiKit.segmented(intro, new CharSequence[] {
                     getString(R.string.mods_filter_all), getString(R.string.mods_filter_on) },

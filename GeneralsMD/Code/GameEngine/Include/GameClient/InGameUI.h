@@ -730,6 +730,8 @@ protected:
 		UnicodeString subtitle;										///< The complete subtitle to be drawn, each line is separated by L"\n"
 		UnsignedInt index;												///< the current index that we are at through the subtitle
 		ICoord2D position;												///< Where on the screen the subtitle should be drawn
+		Int layoutHeight;				///< Space reserved for all subtitle lines
+		Int layoutGap;					///< Clearance above the HUD
 		DisplayString *displayStrings[MAX_SUBTITLE_LINES];	///< We'll only allow MAX_SUBTITLE_LINES worth of display strings
 		UnsignedInt currentDisplayString;					///< contains the current display string we're on. (also lets us know the last display string allocated
 		UnsignedInt lifetime;											///< the Lifetime of the Military Subtitle in frames

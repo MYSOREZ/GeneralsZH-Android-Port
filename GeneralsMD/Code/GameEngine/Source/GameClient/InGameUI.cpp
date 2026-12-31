@@ -4347,8 +4347,22 @@ void InGameUI::postDraw()
 	if( m_militarySubtitle )
 	{
 		ICoord2D pos;
-		pos.x = m_militarySubtitle->position.x;
+		// Use the same display-cutout inset as the FPS and clock HUD.
+		const Int subtitleOffsetX = GXSafeArea::leftPx();
+		pos.x = m_militarySubtitle->position.x + subtitleOffsetX;
 		pos.y = m_militarySubtitle->position.y;
+		const Int cursorHeight = m_militarySubtitle->displayStrings[m_militarySubtitle->currentDisplayString]->getFont()->height;
+		const Int cursorWidth = cursorHeight * 0.8f;
+		Int width = m_militarySubtitle->blockPos.x - m_militarySubtitle->position.x + cursorWidth;
+		for (UnsignedInt i = 0; i <= m_militarySubtitle->currentDisplayString; ++i)
+		{
+			Int lineWidth;
+			m_militarySubtitle->displayStrings[i]->getSize(&lineWidth, nullptr);
+			width = max(width, lineWidth);
+		}
+		pos.y = GroupPanelPlaceSubtitle(pos.x, pos.y, width,
+			m_militarySubtitle->layoutHeight, m_militarySubtitle->layoutGap);
+		const Int subtitleOffsetY = pos.y - m_militarySubtitle->position.y;
 		Color dropColor;
 		UnsignedByte r, g, b, a;
 		GameGetColorComponents( m_militarySubtitle->color, &r, &g, &b, &a );
@@ -4362,10 +4376,9 @@ void InGameUI::postDraw()
 		}
 		if( m_militarySubtitle->blockDrawn )
 		{
-			ICoord2D size;
-			size.y = m_militarySubtitle->displayStrings[m_militarySubtitle->currentDisplayString]->getFont()->height;
-			size.x = size.y * 0.8f;
-			TheDisplay->drawFillRect(m_militarySubtitle->blockPos.x, m_militarySubtitle->blockPos.y, size.x, size.y, m_militarySubtitle->color);
+			TheDisplay->drawFillRect(m_militarySubtitle->blockPos.x + subtitleOffsetX,
+				m_militarySubtitle->blockPos.y + subtitleOffsetY,
+				cursorWidth, cursorHeight, m_militarySubtitle->color);
 		}
 
 	}
@@ -5114,29 +5127,20 @@ void InGameUI::militarySubtitle( const AsciiString& label, Int duration )
 	m_militarySubtitle->lifetime = messageTimeout;
 	m_militarySubtitle->blockPos.x =  m_militarySubtitle->position.x = m_militaryCaptionPosition.x * multiplier.x;
 	m_militarySubtitle->blockPos.y =  m_militarySubtitle->position.y = m_militaryCaptionPosition.y * multiplier.y;
-	// GeneralsX @bugfix Android port 25/10/2026 Above the control bar and the army column's "+". The
-	// caption's place is a fixed point of an 800x600 screen (InGameUI.ini, y 380), right over the
-	// retail control bar; the interface scale (GXUiScale) makes the bar taller, and the text's lower
-	// lines went under it. The block of lines the text will take is moved up until it ends above.
+	// Reserve the full height so the caption stays in place as new lines appear.
+	Int lines = 1;
+	for (Int i = 0; i < title.getLength() && lines < MAX_SUBTITLE_LINES; ++i)
 	{
-		const Int barTop = GroupPanelBarAreaTop();
-		Int lines = 1;
-		for (Int i = 0; i < title.getLength(); ++i)
-			if (title.getCharAt(i) == L'\n')
-				++lines;
-		if (lines > MAX_SUBTITLE_LINES)
-			lines = MAX_SUBTITLE_LINES;
-		GameFont *titleFont = TheFontLibrary->getFont(m_militaryCaptionTitleFont,
-			TheGlobalLanguageData->adjustFontSize(m_militaryCaptionTitlePointSize), m_militaryCaptionTitleBold);
-		GameFont *lineFont = TheFontLibrary->getFont(m_militaryCaptionFont,
-			TheGlobalLanguageData->adjustFontSize(m_militaryCaptionPointSize), m_militaryCaptionBold);
-		const Int lineHeight = max(titleFont ? titleFont->height : 0, lineFont ? lineFont->height : 0);
-		const Int limit = barTop - lineHeight / 2;
-		if (barTop > 0 && lineHeight > 0 && m_militarySubtitle->position.y + lines * lineHeight > limit)
-		{
-			m_militarySubtitle->blockPos.y = m_militarySubtitle->position.y = max((Int)0, limit - lines * lineHeight);
-		}
+		if (title.getCharAt(i) == L'\n')
+			++lines;
 	}
+	GameFont *titleFont = TheFontLibrary->getFont(m_militaryCaptionTitleFont,
+		TheGlobalLanguageData->adjustFontSize(m_militaryCaptionTitlePointSize), m_militaryCaptionTitleBold);
+	GameFont *lineFont = TheFontLibrary->getFont(m_militaryCaptionFont,
+		TheGlobalLanguageData->adjustFontSize(m_militaryCaptionPointSize), m_militaryCaptionBold);
+	const Int lineHeight = max(titleFont ? titleFont->height : 0, lineFont ? lineFont->height : 0);
+	m_militarySubtitle->layoutHeight = lines * lineHeight;
+	m_militarySubtitle->layoutGap = max(2, lineHeight / 2);
 	m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * TheGlobalLanguageData->m_militaryCaptionDelayMS)/1000.0f);
 	m_militarySubtitle->index = 0;
 	for (int i = 1; i < MAX_SUBTITLE_LINES; i ++)

@@ -243,36 +243,12 @@ void OpenALAudioStream::update()
                 (int)gxUnqueueFailures, (int)num_queued);
     }
 
-    // GeneralsX @bugfix BenderAI 22/04/2026 Restart before the refill, so freshly queued briefing
-    // buffers are not left sitting on a stopped source until the next update.
-    // GeneralsX @bugfix 14/06/2026 ...but NOT once the stream is at true EOF: a finished one-shot
-    // speech (taunt) must be allowed to reach a stable AL_STOPPED so its disallowSpeech flag clears.
+    // Restart pending audio before refilling. The played buffers were removed above.
     if ((sourceState == AL_STOPPED || sourceState == AL_INITIAL || sourceState == AL_PAUSED)
-        && num_queued > 0 && !m_endOfData && !m_paused) {
+        && num_queued > 0 && !m_paused) {
         play();
-        alGetSourcei(m_source, AL_SOURCE_STATE, &sourceState);
     }
 
-    // GeneralsX @bugfix 14/06/2026 At true EOF the source has stopped with its final buffers
-    // still queued-but-processed; the state-gated unqueue above skips them. Reap them here so
-    // num_queued can reach 0, letting processPlayingList detect the finished one-shot as stopped
-    // (which clears disallowSpeech the frame the audio ends, so back-to-back taunts play).
-    // GeneralsX @bugfix Android port 09/09/2026 This one reaps the RAW processed count on
-    // purpose, not gxPlayedBuffers(): at true EOF nothing more will ever be played, so holding
-    // buffers back would leave num_queued permanently above zero and processPlayingList would
-    // never see the one-shot finish. Clear the "queued while stopped" tally with them.
-    if (m_endOfData) {
-        ALint processedAtEof = 0;
-        alGetSourcei(m_source, AL_BUFFERS_PROCESSED, &processedAtEof);
-        while (processedAtEof > 0) {
-            ALuint buffer;
-            alSourceUnqueueBuffers(m_source, 1, &buffer);
-            processedAtEof--;
-        }
-        m_unplayedWhileStopped = 0;
-    }
-
-    alGetSourcei(m_source, AL_BUFFERS_QUEUED, &num_queued);
     DEBUG_LOG(("Having %i buffers queued\n", num_queued));
 
     if (num_queued < AL_STREAM_BUFFER_COUNT / 2 && m_requireDataCallback && !m_endOfData) {
@@ -321,13 +297,20 @@ void OpenALAudioStream::update()
         }
     }
 
-    // GeneralsX @bugfix fbraz3 27/04/2026 Restart after refill when a generic speech stream
-    // began the frame with an empty queue; otherwise processPlayingList() can release it as
-    // stopped before the newly buffered narrator audio ever starts playing.
-    // GeneralsX @bugfix 14/06/2026 As above, do not restart a source that has reached true EOF.
+    // GeneralsX @bugfix Android port 13/12/2026 EOF ends decoding, but any queued
+    // audio still needs to play. Short Challenge cues can reach EOF on the first refill (#97).
     alGetSourcei(m_source, AL_SOURCE_STATE, &sourceState);
-    if ((sourceState == AL_STOPPED || sourceState == AL_INITIAL || sourceState == AL_PAUSED) && num_queued > 0 && !m_endOfData && !m_paused) {
-        play();
+    alGetSourcei(m_source, AL_BUFFERS_QUEUED, &num_queued);
+    const bool canStart = sourceState == AL_STOPPED || sourceState == AL_INITIAL || sourceState == AL_PAUSED;
+    if (canStart && !m_paused) {
+        ALint played = gxPlayedBuffers();
+        if (num_queued > played) {
+            for (; played > 0; --played) {
+                ALuint buffer;
+                alSourceUnqueueBuffers(m_source, 1, &buffer);
+            }
+            play();
+        }
     }
     if (gxStarved) {
         ALint finalQueued = 0, finalState = 0;

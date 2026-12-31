@@ -167,8 +167,9 @@ final class NetworkDiagnostics {
 
         header(ctx, r);
         deviceAndNetwork(ctx, r, progress);
-        dns(r, progress);
-        endpoints(ctx, r, progress);
+        LegacyOnlineEndpoints profile = LegacyOnlineEndpoints.load(ctx);
+        dns(r, progress, profile);
+        endpoints(ctx, r, progress, profile);
         session(ctx, r);
 
         r.append('\n');
@@ -282,15 +283,11 @@ final class NetworkDiagnostics {
 
     // -------------------------------------------------------------------- DNS
 
-    private static final String[] HOSTS = {
-        "api.playgenerals.online",
-        "api-ru.playgenerals.online",
-        "www.playgenerals.online",
-    };
-
-    private static void dns(StringBuilder r, Progress progress) {
+    private static void dns(StringBuilder r, Progress progress, LegacyOnlineEndpoints profile) {
         r.append("[2] DNS\n");
-        for (String host : HOSTS) {
+        for (String host : new String[] {
+                profile.primaryHost, profile.alternateHost, LegacyOnlineEndpoints.BROWSER_HOST
+        }) {
             step(progress, "DNS " + host);
             long t0 = System.currentTimeMillis();
             try {
@@ -323,7 +320,7 @@ final class NetworkDiagnostics {
 
     // -------------------------------------------------------------- endpoints
 
-    private static void endpoints(Context ctx, StringBuilder r, Progress progress) {
+    private static void endpoints(Context ctx, StringBuilder r, Progress progress, LegacyOnlineEndpoints profile) {
         r.append("[3] Server endpoints\n");
 
         // The login WEBSITE is a different host from the API, and one can work
@@ -331,15 +328,15 @@ final class NetworkDiagnostics {
         // alternate API endpoint exists upstream, so the report has to test
         // them separately rather than concluding anything from one of them.
         step(progress, "login site");
-        Probe site = probe(ctx, "GET", "https://www.playgenerals.online/", null, null);
+        Probe site = probe(ctx, "GET", LegacyOnlineEndpoints.BROWSER_BASE + "/", null, null);
         r.append("  login site        : ").append(site.describe()).append('\n');
 
         step(progress, "API (primary)");
-        Probe primary = probeApi(ctx, GeneralsOnlineSession.API_BASE);
+        Probe primary = probeApi(ctx, profile.primaryBase());
         r.append("  API primary       : ").append(primary.describe()).append('\n');
 
         step(progress, "API (alternate)");
-        Probe alt = probeApi(ctx, GeneralsOnlineSession.API_BASE_ALT);
+        Probe alt = probeApi(ctx, profile.alternateBase());
         r.append("  API alternate     : ").append(alt.describe()).append('\n');
 
         // Clock check, from whichever probe actually reached a server.
@@ -367,13 +364,18 @@ final class NetworkDiagnostics {
         // The first thing a real sign-in does. If this fails there is no
         // code to put in the browser and nothing downstream can work.
         step(progress, "LoginCode");
-        Probe issued = probe(ctx, "GET", GeneralsOnlineSession.API_BASE + "LoginCode", null, null);
+        String loginBase = profile.primaryBase();
+        Probe issued = probe(ctx, "GET", loginBase + "LoginCode", null, null);
         r.append("  LoginCode (issues the code the website claims)\n");
-        r.append("    status  : ").append(issued.status > 0
-            ? Integer.toString(issued.status) : "no response").append('\n');
-        r.append("    meaning : ").append(issued.status == 200
-            ? "the server issues login codes normally"
-            : "the server would not issue a login code -- sign-in cannot start")
+        r.append("    primary   : ").append(issued.describe()).append('\n');
+        if (!issuedLoginCode(issued)) {
+            loginBase = profile.alternateBase();
+            issued = probe(ctx, "GET", loginBase + "LoginCode", null, null);
+            r.append("    alternate : ").append(issued.describe()).append('\n');
+        }
+        r.append("    meaning   : ").append(issuedLoginCode(issued)
+            ? "the server issued a login code"
+            : "neither server issued a login code")
             .append('\n');
 
         step(progress, "CheckLogin");
@@ -399,7 +401,7 @@ final class NetworkDiagnostics {
         }
 
         Probe check = probe(ctx, "POST",
-            GeneralsOnlineSession.API_BASE + "CheckLogin", body.toString(), null);
+            loginBase + "CheckLogin", body.toString(), null);
         r.append("  CheckLogin (unclaimed code)\n");
         r.append("    status  : ").append(check.status > 0
             ? Integer.toString(check.status) : "no response").append('\n');
@@ -492,6 +494,18 @@ final class NetworkDiagnostics {
         }
     }
 
+    private static boolean issuedLoginCode(Probe probe) {
+        if (probe.status < 200 || probe.status >= 300) {
+            return false;
+        }
+        try {
+            JSONObject body = new JSONObject(probe.body);
+            return body.optBoolean("success", false) && !body.optString("login_code", "").isEmpty();
+        } catch (org.json.JSONException e) {
+            return false;
+        }
+    }
+
     private static Probe probeApi(Context ctx, String base) {
         // ServiceConfig is the API's own reachability check: the game fetches
         // it before anything else and treats any failure as "use defaults",
@@ -507,6 +521,7 @@ final class NetworkDiagnostics {
         try {
             URL url = new URL(urlText);
             conn = (HttpURLConnection) url.openConnection();
+            conn.setInstanceFollowRedirects(false);
             conn.setRequestMethod(method);
             conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
             conn.setReadTimeout(READ_TIMEOUT_MS);

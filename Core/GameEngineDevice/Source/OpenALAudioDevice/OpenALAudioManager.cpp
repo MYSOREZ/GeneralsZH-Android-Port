@@ -114,6 +114,25 @@ static inline bool sourceIsStopped(ALuint source)
 	return (state == AL_STOPPED);
 }
 
+// Use a fresh demuxer pass over the same archive entry. The stream and its callbacks
+// stay alive, and the archive input does not require FFmpeg seek support.
+static bool reopenMusicPass(PlayingAudio& music)
+{
+	const AsciiString filename = music.m_audioEventRTS->getFilename();
+	music.m_ffmpegFile->close();
+	File* file = TheFileSystem->openFile(filename.str());
+	if (!file || !music.m_ffmpegFile->open(file))
+	{
+		GX_AUDIO_TRACE("music loop reopen failed event=%s file=%s\n",
+			music.m_audioEventRTS->getEventName().str(), filename.str());
+		return false;
+	}
+	music.m_stream->reset();
+	music.m_musicPassQueuedAudio = false;
+	music.m_musicPassLoggedPlaying = false;
+	return true;
+}
+
 //-------------------------------------------------------------------------------------------------
 OpenALAudioManager::OpenALAudioManager() :
 	m_providerCount(1),
@@ -673,7 +692,16 @@ void OpenALAudioManager::stopAudio(AudioAffect which)
 				}
 				// GeneralsX @bugfix BenderAI 11/03/2026 - streams use m_stream->stop(), not alSourceStop(m_source) which is always 0
 				if (playing->m_stream) {
-					playing->m_stream->stop();
+					if (playing->m_audioEventRTS->getAudioEventInfo()->m_soundType == AT_Music) {
+						playing->m_musicSuspended = true;
+						playing->m_stream->reset();
+						playing->m_ffmpegFile->close();
+						GX_AUDIO_TRACE("music stopped event=%s reason=explicit-stop\n",
+							playing->m_audioEventRTS->getEventName().str());
+					}
+					else {
+						playing->m_stream->stop();
+					}
 				}
 			}
 		}
@@ -804,7 +832,20 @@ void OpenALAudioManager::resumeAudio(AudioAffect which)
 				// its source: play() clears the paused latch that pause() sets. Poking the raw
 				// source would restart the audio while leaving the stream still marked paused,
 				// and its own update() would then refuse to ever restart it again.
-				playing->m_stream->play();
+				if (playing->m_audioEventRTS->getAudioEventInfo()->m_soundType == AT_Music) {
+					if (playing->m_musicSuspended) {
+						playing->m_musicSuspended = false;
+						playing->m_requestStop = !reopenMusicPass(*playing);
+						if (!playing->m_requestStop)
+							adjustPlayingVolume(playing);
+					}
+					else {
+						playing->m_stream->resume();
+					}
+				}
+				else {
+					playing->m_stream->play();
+				}
 			}
 		}
 	}
@@ -847,14 +888,11 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 			stopAllSpeech();
 		}
 
-		Real curVolume = 1.0;
+		// GeneralsX @diag Android port 13/12/2026 Trace music requests before opening the archive (#99).
 		if (info->m_soundType == AT_Music) {
-			curVolume = m_musicVolume;
+			GX_AUDIO_TRACE("music request event=%s file=%s channel=%.3f gain=%.3f\n",
+				event->getEventName().str(), fileToPlay.str(), m_musicVolume, getEffectiveVolume(event));
 		}
-		else {
-			curVolume = m_speechVolume;
-		}
-		curVolume *= event->getVolume();
 
 		Bool foundSoundToReplace = false;
 		if (handleToKill) {
@@ -875,17 +913,22 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 			}
 		}
 
+		// Own the event and decoder on failure paths too.
+		audio->m_audioEventRTS = event;
 		File* file = TheFileSystem->openFile(fileToPlay.str());
 		if (!file) {
 			DEBUG_LOG(("Failed to open file: %s\n", fileToPlay.str()));
+			GX_AUDIO_TRACE("stream open failed stage=archive event=%s file=%s\n", event->getEventName().str(), fileToPlay.str());
 			releasePlayingAudio(audio);
 			return;
 		}
 
 		FFmpegFile* ffmpegFile = NEW FFmpegFile();
+		audio->m_ffmpegFile = ffmpegFile;
 		if (!ffmpegFile->open(file))
 		{
 			DEBUG_LOG(("Failed to open FFmpeg file: %s\n", fileToPlay.str()));
+			GX_AUDIO_TRACE("stream open failed stage=decoder event=%s file=%s\n", event->getEventName().str(), fileToPlay.str());
 			releasePlayingAudio(audio);
 			return;
 		}
@@ -894,17 +937,19 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 		if (!handleToKill || foundSoundToReplace) {
 			stream = new OpenALAudioStream;
 			// When we need more data ask FFmpeg for more data.
-			stream->setRequireDataCallback([ffmpegFile, stream]() -> bool {
-				ffmpegFile->decodePacket();
-				// GeneralsX @bugfix 14/06/2026 Report TRUE end-of-file so a finished one-shot
-				// speech (taunt) stops being restarted and can reach a stable AL_STOPPED. Keys
-				// on real EOF, not a bare decode-error, so long briefings/music and transient
-				// underruns are unaffected.
+			const bool isMusic = info->m_soundType == AT_Music;
+			stream->setRequireDataCallback([ffmpegFile, audio, isMusic]() -> bool {
+				const bool decoded = ffmpegFile->decodePacket();
+				if (isMusic && !decoded && !ffmpegFile->isAtEof()) {
+					GX_AUDIO_TRACE("music stopped event=%s reason=decode-error\n",
+						audio->m_audioEventRTS->getEventName().str());
+					return false;
+				}
 				return !ffmpegFile->isAtEof();
-				});
+			});
 			
 			// When we receive a frame from FFmpeg, send it to OpenAL.
-			ffmpegFile->setFrameCallback([stream](AVFrame* frame, int stream_idx, int stream_type, void* user_data) {
+			ffmpegFile->setFrameCallback([stream, audio, isMusic](AVFrame* frame, int stream_idx, int stream_type, void* user_data) {
 				if (stream_type != AVMEDIA_TYPE_AUDIO) {
 					return;
 				}
@@ -917,6 +962,7 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 				const int frameSize =
 					av_samples_get_buffer_size(NULL, frame->ch_layout.nb_channels, frame->nb_samples, sampleFmt, 1);
 				uint8_t* frameData = frame->data[0];
+				bool queued;
 
 				// We need to interleave the samples if the format is planar
 				if (av_sample_fmt_is_planar(static_cast<AVSampleFormat>(frame->format))) {
@@ -933,11 +979,17 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 							memcpy(dst, src, bytesPerSample);
 						}
 					}
-					stream->bufferData(audioBuffer, frameSize, format, frame->sample_rate);
+					queued = stream->bufferData(audioBuffer, frameSize, format, frame->sample_rate);
 					av_freep(&audioBuffer);
 				}
 				else
-					stream->bufferData(frameData, frameSize, format, frame->sample_rate);
+					queued = stream->bufferData(frameData, frameSize, format, frame->sample_rate);
+				if (isMusic && queued && !audio->m_musicPassQueuedAudio) {
+					audio->m_musicPassQueuedAudio = true;
+					GX_AUDIO_TRACE("music first buffer event=%s rate=%d channels=%d samples=%d\n",
+						audio->m_audioEventRTS->getEventName().str(), frame->sample_rate,
+						frame->ch_layout.nb_channels, frame->nb_samples);
+				}
 			});
 		}
 		else {
@@ -945,9 +997,7 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 		}
 
 		// Put this on here, so that the audio event RTS will be cleaned up regardless.
-		audio->m_audioEventRTS = event;
 		audio->m_stream = stream;
-		audio->m_ffmpegFile = ffmpegFile;
 		audio->m_type = PAT_Stream;
 
 		if (stream) {
@@ -955,7 +1005,6 @@ void OpenALAudioManager::playAudioEvent(AudioEventRTS* event)
 				setDisallowSpeech(TRUE);
 				s_disallowSpeechSetFrame = TheGameLogic ? TheGameLogic->getFrame() : 0;
 			}
-			// AIL_set_stream_volume_pan(stream, curVolume, 0.5f);
 			playStream(event, stream);
 			m_playingStreams.push_back(audio);
 			audio = NULL;
@@ -1618,7 +1667,7 @@ Bool OpenALAudioManager::isMusicPlaying(void) const
 		playing = *it;
 		// GeneralsX @bugfix BenderAI 11/03/2026 - guard against null audioEventRTS/info
 		const AudioEventInfo* info = (playing && playing->m_audioEventRTS) ? playing->m_audioEventRTS->getAudioEventInfo() : nullptr;
-		if (info && info->m_soundType == AT_Music) {
+		if (info && info->m_soundType == AT_Music && !playing->m_musicSuspended && !playing->m_requestStop) {
 			return TRUE;
 		}
 	}
@@ -1635,12 +1684,10 @@ Bool OpenALAudioManager::hasMusicTrackCompleted(const AsciiString& trackName, In
 		playing = *it;
 		// GeneralsX @bugfix BenderAI 11/03/2026 - guard against null audioEventRTS/info
 		const AudioEventInfo* info = (playing && playing->m_audioEventRTS) ? playing->m_audioEventRTS->getAudioEventInfo() : nullptr;
-		if (info && info->m_soundType == AT_Music) {
-			if (playing->m_audioEventRTS->getEventName() == trackName) {
-				//if (INFINITE_LOOP_COUNT - AIL_stream_loop_count(playing->m_stream) >= numberOfTimes) {
-				// return TRUE;
-				//}
-			}
+		if (info && info->m_soundType == AT_Music && !playing->m_musicSuspended
+			&& !playing->m_requestStop && playing->m_audioEventRTS->getEventName() == trackName
+			&& playing->m_musicPassesCompleted >= numberOfTimes) {
+			return TRUE;
 		}
 	}
 
@@ -2375,36 +2422,13 @@ Bool OpenALAudioManager::killLowestPrioritySoundImmediately(AudioEventRTS* event
 //-------------------------------------------------------------------------------------------------
 void OpenALAudioManager::adjustVolumeOfPlayingAudio(AsciiString eventName, Real newVolume)
 {
-	std::list<PlayingAudio*>::iterator it;
-
-	PlayingAudio* playing = NULL;
-	for (it = m_playingSounds.begin(); it != m_playingSounds.end(); ++it) {
-		playing = *it;
-		if (playing && playing->m_audioEventRTS && playing->m_audioEventRTS->getEventName() == eventName) {
-			// Adjust it
-			playing->m_audioEventRTS->setVolume(newVolume);
-			Real desiredVolume = playing->m_audioEventRTS->getVolume() * playing->m_audioEventRTS->getVolumeShift();
-			alSourcef(playing->m_source, AL_GAIN, desiredVolume);
-		}
-	}
-
-	for (it = m_playing3DSounds.begin(); it != m_playing3DSounds.end(); ++it) {
-		playing = *it;
-		if (playing && playing->m_audioEventRTS && playing->m_audioEventRTS->getEventName() == eventName) {
-			// Adjust it
-			playing->m_audioEventRTS->setVolume(newVolume);
-			Real desiredVolume = playing->m_audioEventRTS->getVolume() * playing->m_audioEventRTS->getVolumeShift();
-			alSourcef(playing->m_source, AL_GAIN, desiredVolume);
-		}
-	}
-
-	for (it = m_playingStreams.begin(); it != m_playingStreams.end(); ++it) {
-		playing = *it;
-		if (playing && playing->m_audioEventRTS && playing->m_audioEventRTS->getEventName() == eventName) {
-			// Adjust it
-			playing->m_audioEventRTS->setVolume(newVolume);
-			Real desiredVolume = playing->m_audioEventRTS->getVolume() * playing->m_audioEventRTS->getVolumeShift();
-			alSourcef(playing->m_source, AL_GAIN, desiredVolume);
+	// GeneralsX @bugfix Android port 13/12/2026 Keep the channel multiplier and use the stream's own source (#75).
+	for (auto* list : { &m_playingSounds, &m_playing3DSounds, &m_playingStreams }) {
+		for (PlayingAudio* playing : *list) {
+			if (playing && playing->m_audioEventRTS && playing->m_audioEventRTS->getEventName() == eventName) {
+				playing->m_audioEventRTS->setVolume(newVolume);
+				adjustPlayingVolume(playing);
+			}
 		}
 	}
 }
@@ -2696,6 +2720,18 @@ void OpenALAudioManager::processPlayingList(void)
 			continue;
 		}
 
+		const AudioEventInfo* streamInfo = playing->m_audioEventRTS ? playing->m_audioEventRTS->getAudioEventInfo() : nullptr;
+		const bool isMusic = streamInfo && streamInfo->m_soundType == AT_Music;
+		if (isMusic && playing->m_requestStop) {
+			releasePlayingAudio(playing);
+			it = m_playingStreams.erase(it);
+			continue;
+		}
+		if (isMusic && playing->m_musicSuspended) {
+			++it;
+			continue;
+		}
+
 		// GeneralsX @bugfix BenderAI 11/03/2026 - streams use m_stream->getSource(), not m_source (which is always 0).
 		// Call update() first so buffer-underrun recovery (play()) runs before we check stopped state.
 		if (m_volumeHasChanged)
@@ -2703,6 +2739,14 @@ void OpenALAudioManager::processPlayingList(void)
 			adjustPlayingVolume(playing);
 		}
 		playing->m_stream->update();
+		if (isMusic && playing->m_musicPassQueuedAudio && !playing->m_musicPassLoggedPlaying
+			&& playing->m_stream->isPlaying()) {
+			playing->m_musicPassLoggedPlaying = true;
+			GX_AUDIO_TRACE("music playing event=%s completed=%d gain=%.3f\n",
+				playing->m_audioEventRTS->getEventName().str(), playing->m_musicPassesCompleted,
+				getEffectiveVolume(playing->m_audioEventRTS));
+		}
+
 
 		// GeneralsX @bugfix Android port 08/09/2026 "Still stopped means no more data" was an
 		// assumption, and a wrong one. A stream also reads as stopped when it simply ran dry --
@@ -2728,8 +2772,31 @@ void OpenALAudioManager::processPlayingList(void)
 		if (playing->m_stream && sourceIsStopped(playing->m_stream->getSource())
 		    && playing->m_stream->isAtEnd())
 		{
+			// GeneralsX @bugfix Android port #99. Music loops until a script replaces it.
+			if (isMusic) {
+				if (playing->m_stream->isPaused()) {
+					++it;
+					continue;
+				}
+				if (playing->m_ffmpegFile->isAtEof() && playing->m_musicPassQueuedAudio) {
+					++playing->m_musicPassesCompleted;
+					GX_AUDIO_TRACE("music pass finished event=%s completed=%d\n",
+						playing->m_audioEventRTS->getEventName().str(), playing->m_musicPassesCompleted);
+					if (reopenMusicPass(*playing)) {
+						adjustPlayingVolume(playing);
+						playing->m_stream->update();
+						++it;
+						continue;
+					}
+				}
+				else {
+					GX_AUDIO_TRACE("music stopped event=%s reason=%s\n",
+						playing->m_audioEventRTS->getEventName().str(),
+						playing->m_ffmpegFile->isAtEof() ? "empty-pass" : "no-decoder-progress");
+				}
+			}
+
 			// If this was an uninterruptible speech stream, clear the disallow flag.
-			const AudioEventInfo* streamInfo = (playing->m_audioEventRTS ? playing->m_audioEventRTS->getAudioEventInfo() : nullptr);
 			if (streamInfo && streamInfo->m_soundType == AT_Streaming && getDisallowSpeech())
 			{
 				setDisallowSpeech(FALSE);
@@ -3142,15 +3209,11 @@ Bool OpenALAudioManager::startNextLoop(PlayingAudio* looping)
 //-------------------------------------------------------------------------------------------------
 void OpenALAudioManager::playStream(AudioEventRTS* event, OpenALAudioStream* stream)
 {
-	// Force it to the beginning
-	if (event->getAudioEventInfo()->m_soundType == AT_Music) {
-		//alSourcei(stream->getSource(), AL_LOOPING, AL_TRUE);
-	}
-
+	// GeneralsX @bugfix Android port 13/12/2026 Apply mute before the first buffer can reach the mixer (#75).
+	const Real gain = getEffectiveVolume(event);
+	stream->setVolume(gain);
+	GX_AUDIO_TRACE("stream start event=%s src=%u gain=%.3f\n", event->getEventName().str(), (unsigned)stream->getSource(), gain);
 	stream->play();
-	if (event->getAudioEventInfo()->m_soundType == AT_Music) {
-		// Need to stop/fade out the old music here.
-	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3161,6 +3224,7 @@ ALuint OpenALAudioManager::playSample(AudioEventRTS* event, PlayingAudio* audio)
 	if (bufferHandle) {
 		alSourcei(audio->m_source, AL_SOURCE_RELATIVE, AL_TRUE);
 		alSourcei(audio->m_source, AL_BUFFER, (ALuint)(uintptr_t)bufferHandle);
+		adjustPlayingVolume(audio);
 		alSourcePlay(audio->m_source);
 	}
 
@@ -3219,6 +3283,7 @@ ALuint OpenALAudioManager::playSample3D(AudioEventRTS* event, PlayingAudio* samp
 			DEBUG_LOG(("Playing 3D sample '%s' at %f, %f, %f\n", event->getEventName().str(), x, y, z));
 
 			// Start playback
+			adjustPlayingVolume(sample3D);
 			alSourcePlay(source);
 		}
 		return handle;

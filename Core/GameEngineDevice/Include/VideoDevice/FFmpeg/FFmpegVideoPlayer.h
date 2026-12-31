@@ -76,7 +76,7 @@ class FFmpegVideoStream : public VideoStream
 
 		static void onFrame(AVFrame *frame, int stream_idx, int stream_type, void *user_data);
 	public:
-        virtual void setFrameAccuratePlayback(Bool enabled) override { m_frameAccuratePlayback = enabled; }
+        virtual void setFrameAccuratePlayback(Bool enabled) override;
 
 		virtual void update();											///< Update bink stream
 

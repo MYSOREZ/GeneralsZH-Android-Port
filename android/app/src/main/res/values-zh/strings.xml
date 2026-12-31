@@ -523,4 +523,7 @@
     <string name="setup_langpack_update_done">翻译已更新：%1$s</string>
     <string name="setup_switch_subtitles">显示字幕</string>
     <string name="setup_switch_subtitles_desc">任务和将军挑战中的台词文字：无线电通话、将军们的嘲讽。游戏里有这些文字，但从未显示过。下次启动游戏时生效。 当游戏文字是你已安装的语言时，默认开启。</string>
+    <string name="mods_prefer_loose_scripts">优先使用自定义脚本</string>
+    <string name="mods_loose_scripts_help">先读取 Data/Scripts 中的文件，缺少的脚本从模组中加载。</string>
+    <string name="setup_new_year_2027">各位将军，新年快乐！感谢大家游玩并帮助改进移植版。祝大家在 2027 年平安健康，常打胜仗！</string>
 </resources>

@@ -640,6 +640,10 @@ Bool ArchiveFileSystem::managedModProvidesScript(const Char *filename) const
 	const AsciiString name(filename);
 	if (!name.startsWithNoCase("data\\scripts\\") && !name.startsWithNoCase("data/scripts/"))
 		return FALSE;
+	// GeneralsX @feature Android port 31/12/2026 #113. Allow custom loose scripts to
+	// override the active mod. Normal lookup still falls back to archives for missing files.
+	if (TheLocalFileSystem && TheLocalFileSystem->doesFileExist("gx_prefer_loose_scripts.txt"))
+		return FALSE;
 	for (size_t m = 0; m < m_managedModArchives.size(); ++m)
 	{
 		ArchiveFileMap::const_iterator managed = m_archiveFileMap.find(m_managedModArchives[m]);

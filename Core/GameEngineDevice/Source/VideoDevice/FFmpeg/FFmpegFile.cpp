@@ -29,6 +29,7 @@
 #include "VideoDevice/FFmpeg/FFmpegFile.h"
 #include "GXTrace.h"
 #include "Common/file.h"
+#include <cerrno>
 #include <cstdio>
 
 extern "C" {
@@ -165,8 +166,10 @@ int FFmpegFile::readPacket(void *opaque, uint8_t *buf, int buf_size)
 	File *file = static_cast<File *>(opaque);
 	const int read = file->read(buf, buf_size);
 
-	// Streaming protocol requires us to return real errors - when we read less equal 0 we're at EOF
-	if (read <= 0)
+	// A failed read must not look like a completed music pass.
+	if (read < 0)
+		return AVERROR(EIO);
+	if (read == 0)
 		return AVERROR_EOF;
 
 	return read;
@@ -217,6 +220,8 @@ Bool FFmpegFile::decodePacket()
 		m_atEof = true;
 		return false;
 	}
+	if (result < 0)
+		return false;
 
 	const int stream_idx = m_packet->stream_index;
 	DEBUG_ASSERTCRASH(m_streams.size() > stream_idx, ("stream index out of bounds"));

@@ -2869,25 +2869,16 @@ void GameLogic::processCommandList( CommandList *list )
 			}
 #endif // DEBUG_LOGGING
 
-			// GeneralsX @feature Android port 13/09/2026 The block above is
-			// the only account anyone gets of a desync, and DEBUG_LOGGING is
-			// compiled out of the builds players actually run -- so in a
-			// release build the simulations diverge, the game quietly carries
-			// on wrong, and the single surviving trace of it is a flag on the
-			// score screen. That is not enough to answer the question this
-			// port has to answer before it can play against anyone: does its
-			// simulation agree with another machine's, frame for frame.
-			//
-			// So the same facts go out through GX_NET_TRACE, which survives
-			// into release. The frame number matters as much as the CRCs: a
-			// divergence at frame 1 is a different bug from one that appears
-			// ten minutes in.
-			GX_NET_TRACE("DESYNC at frame %u -- %d CRCs from %d players\n",
-				(unsigned)m_frame, (int)m_cachedCRCs.size(), numPlayers);
-			for (CachedCRCMap::const_iterator crcIt = m_cachedCRCs.begin(); crcIt != m_cachedCRCs.end(); ++crcIt)
+			// GeneralsX @diag Android port 13/12/2026 Capture the first mismatch even with network tracing off (#100).
+			fprintf(stderr, "[GX-NET] DESYNC at frame %u -- %d CRCs from %d players (%s)\n",
+				(unsigned)m_frame, (int)m_cachedCRCs.size(), numPlayers,
+				m_cachedCRCs.size() < numPlayers ? "missing CRC" : "different CRCs");
+			for (const auto& entry : m_cachedCRCs)
 			{
-				GX_NET_TRACE("  player %d crc=%08X\n", crcIt->first, crcIt->second);
+				fprintf(stderr, "[GX-NET]   player %d crc=%08X slot=%d\n",
+					entry.first, entry.second, ThePlayerList->getSlotIndex(entry.first));
 			}
+			fflush(stderr);
 
 			TheNetwork->setSawCRCMismatch();
 		}

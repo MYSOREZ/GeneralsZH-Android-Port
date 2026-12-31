@@ -728,6 +728,14 @@ public class SetupActivity extends Activity {
         UiKit.chip(about, R.drawable.ic_gzh_check, versionLabel(),
             R.color.gzh_primary, R.color.gzh_surface_container_high);
 
+        // GeneralsX @feature Android port 31/12/2026 Seasonal release greeting in Help.
+        java.util.Calendar today = java.util.Calendar.getInstance(java.util.Locale.US);
+        int year = today.get(java.util.Calendar.YEAR);
+        int day = today.get(java.util.Calendar.DAY_OF_YEAR);
+        if ((year == 2026 && day == 365) || (year == 2027 && day <= 7)) {
+            UiKit.supporting(about, getString(R.string.setup_new_year_2027));
+        }
+
         buildSupportSection(page);
 
         LinearLayout help = UiKit.card(page);

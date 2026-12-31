@@ -63,6 +63,15 @@ public:
     void pause() { m_paused = true; alSourcePause(m_source); }
     void stop() { m_paused = false; m_unplayedWhileStopped = 0; alSourceStop(m_source); }
     bool isPaused() const { return m_paused; }
+    // Resume an actual paused source. A source that already drained must go through update().
+    void resume()
+    {
+        m_paused = false;
+        ALint state = AL_INITIAL;
+        alGetSourcei(m_source, AL_SOURCE_STATE, &state);
+        if (state == AL_PAUSED)
+            alSourcePlay(m_source);
+    }
 
     void setVolume(float vol) { alSourcef(m_source, AL_GAIN, vol); }
 

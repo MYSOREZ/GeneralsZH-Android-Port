@@ -52,20 +52,6 @@ final class GeneralsOnlineSession {
 
     private static final String TAG = "GeneralsOnlineSession";
 
-    static final String API_BASE = "https://api.playgenerals.online/env/prod/contract/1/";
-
-    // GeneralsX @bugfix Android port 08/30/2026 Mirrors Network_
-    // UseAlternativeEndpoint() in the native client (GeneralsOnline_Settings.h/
-    // OnlineServices_Init.cpp), which exists specifically because some
-    // players can't reach api.playgenerals.online directly (ISP/DNS-level
-    // filtering is the documented reason for that setting existing at all)
-    // even though the login WEBSITE (www.playgenerals.online, a different
-    // host) works fine for them. The native client only exposes this as a
-    // manual settings toggle; this launcher has no settings screen for it
-    // yet, so postJson() below falls back to it automatically whenever the
-    // primary host doesn't answer.
-    static final String API_BASE_ALT = "https://api-ru.playgenerals.online/env/prod/contract/1/";
-
     static final String PREFS_NAME = "generalsonline_session";
     static final String PREF_SESSION_TOKEN = "session_token";
     static final String PREF_REFRESH_TOKEN = "refresh_token";
@@ -146,6 +132,14 @@ final class GeneralsOnlineSession {
         // cannot tell those apart, so it is recorded here.
         int httpStatus = -1;
         String banReason = "";
+
+        boolean isBanned() {
+            return httpStatus == 423;
+        }
+
+        boolean isAuthenticated() {
+            return state == 1;
+        }
     }
 
     // GeneralsX @bugfix Android port 08/30/2026 A user reported the network-
@@ -181,9 +175,10 @@ final class GeneralsOnlineSession {
     // always worked this way -- its CheckLogin handler parses the body and
     // only ever looks at the status to catch 423 (banned). A response is a
     // transport failure now only when there is no parseable body at all.
-    static AuthResult postJson(Context ctx, String endpoint, JSONObject body, String bearerToken) {
+    static AuthResult postJson(Context ctx, LegacyOnlineEndpoints endpoints, String endpoint,
+                               JSONObject body, String bearerToken) {
         StringBuilder errors = new StringBuilder();
-        AuthResult result = postJsonOnce(ctx, API_BASE, endpoint, body, bearerToken, errors);
+        AuthResult result = postJsonOnce(ctx, endpoints.primaryBase(), endpoint, body, bearerToken, errors);
         if (result != null) {
             lastNetworkErrorDetail = "";
             return result;
@@ -191,9 +186,9 @@ final class GeneralsOnlineSession {
         // Only a genuine transport failure gets here, so the alternate host
         // is now a real second chance rather than a second helping of the
         // same answer.
-        Log.w(TAG, "primary API endpoint (" + API_BASE + ") unreachable; retrying via alternate endpoint");
-        NetworkTrace.write(ctx, "primary endpoint failed, trying " + API_BASE_ALT);
-        result = postJsonOnce(ctx, API_BASE_ALT, endpoint, body, bearerToken, errors);
+        Log.w(TAG, "primary API endpoint (" + endpoints.primaryBase() + ") unreachable; retrying via alternate endpoint");
+        NetworkTrace.write(ctx, "primary endpoint failed, trying " + endpoints.alternateBase());
+        result = postJsonOnce(ctx, endpoints.alternateBase(), endpoint, body, bearerToken, errors);
         lastNetworkErrorDetail = errors.toString().trim();
         if (result != null) {
             lastNetworkErrorDetail = "";
@@ -211,6 +206,7 @@ final class GeneralsOnlineSession {
         try {
             URL url = new URL(base + endpoint);
             conn = (HttpURLConnection) url.openConnection();
+            conn.setInstanceFollowRedirects(false);
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Content-Type", "application/json");
             if (bearerToken != null) {
@@ -325,11 +321,13 @@ final class GeneralsOnlineSession {
      * issues uppercase letters and digits, the old local generator produced
      * mixed-case letters.
      */
-    static String fetchLoginCode(Context ctx) {
+    static String fetchLoginCode(Context ctx, String base, StringBuilder errors) {
+        String host = hostOf(base);
         HttpURLConnection conn = null;
         try {
-            URL url = new URL(API_BASE + "LoginCode");
+            URL url = new URL(base + "LoginCode");
             conn = (HttpURLConnection) url.openConnection();
+            conn.setInstanceFollowRedirects(false);
             conn.setRequestMethod("GET");
             conn.setConnectTimeout(10000);
             conn.setReadTimeout(10000);
@@ -338,32 +336,32 @@ final class GeneralsOnlineSession {
             java.io.InputStream in = (status >= 200 && status < 300)
                 ? conn.getInputStream() : conn.getErrorStream();
             String raw = in != null ? readAll(in) : "";
-            NetworkTrace.write(ctx, "GET " + hostOf(API_BASE) + "/LoginCode -> HTTP " + status
-                + "  " + NetworkTrace.snippet(raw, 200));
+            NetworkTrace.write(ctx, "GET " + hostOf(base) + "/LoginCode -> HTTP " + status);
 
             if (status < 200 || status >= 300 || raw.isEmpty()) {
-                lastNetworkErrorDetail = hostOf(API_BASE) + ": HTTP " + status
-                    + " requesting a login code";
+                errors.append(host).append(": HTTP ").append(status)
+                    .append(" requesting a login code");
                 return null;
             }
 
             JSONObject json = new JSONObject(raw);
             if (!json.optBoolean("success", false)) {
-                lastNetworkErrorDetail = "the server declined to issue a login code";
+                errors.append(host).append(": declined to issue a login code");
                 return null;
             }
             String code = json.optString("login_code", "");
             if (code.isEmpty()) {
-                lastNetworkErrorDetail = "the server issued an empty login code";
+                errors.append(host).append(": issued an empty login code");
                 return null;
             }
-            lastNetworkErrorDetail = "";
             return code;
         } catch (Exception e) {
             NetworkTrace.write(ctx, "GET LoginCode failed: " + e.getClass().getSimpleName()
                 + (e.getMessage() != null ? ": " + e.getMessage() : ""));
-            lastNetworkErrorDetail = hostOf(API_BASE) + ": " + e.getClass().getSimpleName()
-                + (e.getMessage() != null ? ": " + e.getMessage() : "");
+            errors.append(host).append(": ").append(e.getClass().getSimpleName());
+            if (e.getMessage() != null) {
+                errors.append(": ").append(e.getMessage());
+            }
             return null;
         } finally {
             if (conn != null) {
@@ -393,7 +391,7 @@ final class GeneralsOnlineSession {
         } catch (Exception e) {
             return null;
         }
-        return postJson(ctx, "LoginWithToken", body, refreshToken);
+        return postJson(ctx, LegacyOnlineEndpoints.load(ctx), "LoginWithToken", body, refreshToken);
     }
 
     static void saveSession(Context ctx, AuthResult result) {

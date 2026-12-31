@@ -49,26 +49,13 @@ import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
 
-import org.json.JSONObject;
-
 import java.io.File;
 
 
 public class GeneralsOnlineActivity extends Activity {
 
-    // GeneralsX @bugfix Android port 12/07/2026 session store + HTTP auth
-    // calls moved to GeneralsOnlineSession so GeneralsZHActivity can refresh
-    // the session token at game launch (they expire server-side within
-    // hours; a stale marker file made the game's Online button fail with
-    // "HTTP response code said error"/401 despite a "valid" local session).
-    // GeneralsX @bugfix Android port 13/09/2026 &client= dropped. A note
-    // here used to claim the reference client always appended it and that
-    // the site needed it; upstream's BeginLogin no longer sends it, and the
-    // site demonstrably ignores it -- the page is byte-identical with and
-    // without, and the parameter appears nowhere in it. What actually
-    // broke that July sign-in was the client id itself; see
-    // GeneralsOnlineSession.CLIENT_ID.
-    private static final String LOGIN_URL_FMT = "https://www.playgenerals.online/login/?gamecode=%s";
+    // GeneralsX @refactor Codex 20/12/2026 Keep browser sign-in behind a provider.
+    private final OnlineSignInProvider signIn = new LegacyOnlineSignIn();
 
     private static final String PREFS_NAME = GeneralsOnlineSession.PREFS_NAME;
     private static final String PREF_SESSION_TOKEN = GeneralsOnlineSession.PREF_SESSION_TOKEN;
@@ -711,35 +698,27 @@ public class GeneralsOnlineActivity extends Activity {
         final int generation = ++signInGeneration;
         signInButton.setEnabled(false);
 
-        // GeneralsX @bugfix Android port 13/09/2026 The code now comes from
-        // the server instead of being invented here -- see
-        // GeneralsOnlineSession.fetchLoginCode. That means a network round
-        // trip before the browser can open, so the tap no longer opens it
-        // directly.
         NetworkTrace.section(this, "sign-in attempt");
         statusText.setText(R.string.online_status_requesting_code);
         new Thread(() -> {
-            String code = GeneralsOnlineSession.fetchLoginCode(this);
-            handler.post(() -> onLoginCodeReady(code, generation));
+            OnlineSignInProvider.Attempt attempt = signIn.begin(this);
+            handler.post(() -> onSignInReady(attempt, generation));
         }, "GeneralsOnlineLoginCode").start();
     }
 
-    private void onLoginCodeReady(String code, int generation) {
+    private void onSignInReady(OnlineSignInProvider.Attempt attempt, int generation) {
         if (generation != signInGeneration) {
             return;
         }
-        if (code == null) {
+        if (attempt == null) {
             busy = false;
             signInButton.setEnabled(true);
             statusText.setText(withNetworkErrorDetail(getString(R.string.online_status_no_login_code)));
             return;
         }
 
-        String url = String.format(LOGIN_URL_FMT, code);
-        NetworkTrace.write(this, "server issued a login code (" + code.length()
-            + " chars); opening browser");
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            startActivity(new Intent(Intent.ACTION_VIEW, attempt.browserUri()));
         } catch (Exception e) {
             busy = false;
             signInButton.setEnabled(true);
@@ -748,16 +727,16 @@ public class GeneralsOnlineActivity extends Activity {
         }
 
         statusText.setText(R.string.online_status_continue_browser);
-        handler.postDelayed(() -> pollOnce(code, generation), POLL_INTERVAL_MS);
+        handler.postDelayed(() -> pollOnce(attempt, generation), POLL_INTERVAL_MS);
     }
 
-    private void pollOnce(String code, int generation) {
+    private void pollOnce(OnlineSignInProvider.Attempt attempt, int generation) {
         if (generation != signInGeneration) {
             return;
         }
         new Thread(() -> {
-            GeneralsOnlineSession.AuthResult result = callCheckLogin(code);
-            handler.post(() -> handlePollResult(code, generation, result));
+            GeneralsOnlineSession.AuthResult result = attempt.poll(this);
+            handler.post(() -> handlePollResult(attempt, generation, result));
         }).start();
     }
 
@@ -775,7 +754,7 @@ public class GeneralsOnlineActivity extends Activity {
     // instead of "sign-in failed" immediately, and the log records every
     // answer in between. What IS terminal: an explicit ban (423), and a
     // transport failure with no parseable body at all.
-    private void handlePollResult(String code, int generation,
+    private void handlePollResult(OnlineSignInProvider.Attempt attempt, int generation,
                                   GeneralsOnlineSession.AuthResult result) {
         if (generation != signInGeneration) {
             // A newer attempt has taken over; this answer is about a code
@@ -790,7 +769,7 @@ public class GeneralsOnlineActivity extends Activity {
             return;
         }
 
-        if (result.httpStatus == 423) {
+        if (result.isBanned()) {
             busy = false;
             signInButton.setEnabled(true);
             String reason = result.banReason == null || result.banReason.isEmpty()
@@ -801,7 +780,7 @@ public class GeneralsOnlineActivity extends Activity {
             return;
         }
 
-        if (result.state == 1) { // SUCCEEDED
+        if (result.isAuthenticated()) {
             busy = false;
             signInButton.setEnabled(true);
             saveSession(result);
@@ -835,7 +814,7 @@ public class GeneralsOnlineActivity extends Activity {
             NetworkTrace.write(this, "poll " + pollAttempt + ": HTTP " + result.httpStatus
                 + ", result " + result.state + " (still waiting)");
         }
-        handler.postDelayed(() -> pollOnce(code, generation), POLL_INTERVAL_MS);
+        handler.postDelayed(() -> pollOnce(attempt, generation), POLL_INTERVAL_MS);
     }
 
     // GeneralsX @bugfix Android port 08/30/2026 A user reported the network-
@@ -851,30 +830,6 @@ public class GeneralsOnlineActivity extends Activity {
             return baseMessage;
         }
         return baseMessage + "\n\n" + detail;
-    }
-
-    // Runs on a background thread.
-    //
-    // GeneralsX @bugfix Android port 13/09/2026 reserved_0/1/2 retired in
-    // favour of machine_guid/mac_addr/vol_serial, matching the current
-    // upstream client (OnlineServices_Auth.cpp). exe_crc/ini_crc are the
-    // engine's own checksums, which the launcher process cannot compute --
-    // it never loads the game -- so they go as 0 and the game sends the
-    // real ones on its own calls.
-    private GeneralsOnlineSession.AuthResult callCheckLogin(String code) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("code", code);
-            body.put("client_id", GeneralsOnlineSession.clientId(this));
-            body.put("machine_guid", NetworkDiagnostics.installId(this));
-            body.put("mac_addr", NetworkDiagnostics.syntheticMac(this));
-            body.put("vol_serial", NetworkDiagnostics.syntheticVolumeSerial(this));
-            body.put("exe_crc", 0);
-            body.put("ini_crc", 0);
-        } catch (Exception e) {
-            return null;
-        }
-        return GeneralsOnlineSession.postJson(this, "CheckLogin", body, null);
     }
 
     // Runs on a background thread.

@@ -525,4 +525,7 @@
     <string name="setup_langpack_update_done">Перевод обновлён: %1$s</string>
     <string name="setup_switch_subtitles">Показывать субтитры</string>
     <string name="setup_switch_subtitles_desc">Текст того, что говорят в миссиях и в «Испытании генералов»: переговоры по радио, подколки генералов. Эти тексты в игре есть, но она их никогда не показывала. Вступает в силу при следующем запуске игры. По умолчанию включено, если текст игры на установленном у вас языке.</string>
+    <string name="mods_prefer_loose_scripts">Приоритет своих скриптов</string>
+    <string name="mods_loose_scripts_help">Сначала загружать файлы из Data/Scripts. Недостающие скрипты брать из модов.</string>
+    <string name="setup_new_year_2027">С Новым годом, генералы! Спасибо, что играете и помогаете улучшать порт. Мира, здоровья и новых побед в 2027 году!</string>
 </resources>

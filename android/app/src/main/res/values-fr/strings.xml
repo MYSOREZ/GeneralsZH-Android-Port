@@ -523,4 +523,7 @@
     <string name="setup_langpack_update_done">Traduction mise à jour : %1$s</string>
     <string name="setup_switch_subtitles">Afficher les sous-titres</string>
     <string name="setup_switch_subtitles_desc">Le texte de ce qui est dit dans les missions et le Défi des généraux : les échanges radio, les piques des généraux. Le jeu a ces textes mais ne les a jamais affichés. Prend effet au prochain lancement du jeu. Activé par défaut si le texte du jeu est dans une langue installée chez vous.</string>
+    <string name="mods_prefer_loose_scripts">Priorité aux scripts personnels</string>
+    <string name="mods_loose_scripts_help">Charger d’abord les fichiers de Data/Scripts, puis les scripts manquants depuis les mods.</string>
+    <string name="setup_new_year_2027">Bonne année, généraux ! Merci de jouer et de nous aider à améliorer le portage. Paix, santé et victoires en 2027 !</string>
 </resources>

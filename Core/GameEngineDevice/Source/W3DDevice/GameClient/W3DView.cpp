@@ -87,6 +87,8 @@
 #include "W3DDevice/GameClient/W3DDisplay.h"
 #include "W3DDevice/GameClient/W3DScene.h"
 #include "W3DDevice/GameClient/W3DView.h"
+#include "GXTrace.h"
+#include <chrono>
 #include "d3dx8math.h"
 #include "W3DDevice/GameClient/W3DShaderManager.h"
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
@@ -1376,6 +1378,10 @@ void W3DView::stepView()
 void W3DView::update()
 {
 	//USE_PERF_TIMER(W3DView_updateView)
+	// GeneralsX @diag Android port 13/12/2026 Break down the views cost in GX-PERF-PRERTT (#76).
+	using Clock = std::chrono::steady_clock;
+	const bool traceView = GXTrace::isPerfEnabled();
+	const auto start = traceView ? Clock::now() : Clock::time_point{};
 	Bool didScriptedMovement = false;
 
 #ifdef LOG_FRAME_TIMES
@@ -1397,6 +1403,7 @@ void W3DView::update()
 		updateTerrain();
 	}
 
+	const auto terrainEnd = traceView ? Clock::now() : start;
 	static Real followFactor = -1;
 	ObjectID cameraLock = getCameraLock();
 	if (cameraLock == INVALID_ID)
@@ -1703,7 +1710,27 @@ void W3DView::update()
 
 	// render all of the visible Drawables
 	/// @todo this needs to use a real region partition or something
+	const auto cameraEnd = traceView ? Clock::now() : start;
 	TheGameClient->iterateDrawablesInRegion( &axisAlignedRegion, drawDrawable, nullptr );
+	if (traceView)
+	{
+		static auto windowStart = start;
+		static unsigned frames = 0;
+		static std::chrono::duration<double, std::milli> terrain{}, camera{}, drawables{};
+		const auto end = Clock::now();
+		terrain += terrainEnd - start;
+		camera += cameraEnd - terrainEnd;
+		drawables += end - cameraEnd;
+		++frames;
+		if (end - windowStart >= std::chrono::seconds(1))
+		{
+			GX_PERF_TRACE("[GX-PERF-VIEW] frames=%u terrain=%.2fms camera=%.2fms drawables=%.2fms\n",
+				frames, terrain.count() / frames, camera.count() / frames, drawables.count() / frames);
+			windowStart = end;
+			frames = 0;
+			terrain = camera = drawables = {};
+		}
+	}
 }
 
 //-------------------------------------------------------------------------------------------------

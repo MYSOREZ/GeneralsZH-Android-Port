@@ -179,7 +179,7 @@ void HTTPRequest::OnResponsePartialWrite(std::uint8_t* pBuffer, size_t numBytes)
 	InvokeProgressUpdateCallback();
 }
 
-void HTTPRequest::InvokeCallbackIfComplete()
+void HTTPRequest::InvokeCallbackIfComplete(CURLcode result)
 {
 	if (m_bIsComplete)
 	{
@@ -187,7 +187,9 @@ void HTTPRequest::InvokeCallbackIfComplete()
 		{
 			// Convert m_vecBuffer to std::string for m_strResponse
 			std::string strResponse;
-			if (!m_vecBuffer.empty() && m_currentBufSize_Used > 0)
+			// GeneralsX @bugfix Android port 13/12/2026 A failed transfer can leave a partial body and HTTP 200 (#108).
+			// Keep HTTP status separate so callers can still handle server errors.
+			if (result == CURLE_OK && !m_vecBuffer.empty() && m_currentBufSize_Used > 0)
 			{
 				strResponse = std::string(reinterpret_cast<const char*>(m_vecBuffer.data()), m_currentBufSize_Used);
 			}
@@ -195,7 +197,7 @@ void HTTPRequest::InvokeCallbackIfComplete()
 			{
 				strResponse.clear();
 			}
-			m_completionCallback(true, m_responseCode, strResponse, this);
+			m_completionCallback(result == CURLE_OK, m_responseCode, strResponse, this);
 		}
 	}
 }
@@ -277,7 +279,13 @@ void HTTPRequest::Threaded_SetComplete(CURLcode result)
 			reinterpret_cast<const char*>(m_vecBuffer.data()), m_currentBufSize_Used)), 400).c_str());
 
 	// trigger callback
-	InvokeCallbackIfComplete();
+	if (result != CURLE_OK)
+	{
+		// Record transport failures without the URL, headers or account data.
+		fprintf(stderr, "[GX-NET] HTTP transfer failed curl=%d (%s) status=%ld bytes=%zu\n",
+			(int)result, curl_easy_strerror(result), m_responseCode, m_currentBufSize_Used);
+	}
+	InvokeCallbackIfComplete(result);
 }
 
 void HTTPRequest::PlatformStartRequest()

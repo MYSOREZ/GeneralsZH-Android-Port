@@ -75,13 +75,12 @@ final class NetworkTrace {
     private static final SimpleDateFormat STAMP =
         new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US);
 
-    // A bearer token in a header we built, and the two token fields the auth
-    // API returns. Both shapes appear in this log (request headers, response
-    // bodies), and both are credentials.
+    // The trace includes headers and JSON bodies. Redact tokens and login codes.
     private static final Pattern BEARER =
-        Pattern.compile("(Bearer\\s+)([A-Za-z0-9._\\-+/=]{8,})");
-    private static final Pattern TOKEN_FIELD =
-        Pattern.compile("(\"(?:session_token|refresh_token|access_token)\"\\s*:\\s*\")([^\"]{8,})(\")");
+        Pattern.compile("(Bearer\\s+)([A-Za-z0-9._\\-+/=]+)");
+    private static final Pattern CREDENTIAL_FIELD =
+        Pattern.compile("(\"(?:session_token|refresh_token|access_token|id_token|login_code|code)\"\\s*:\\s*\")"
+            + "((?:\\\\.|[^\"\\\\])++)(\")");
 
     private NetworkTrace() {
     }
@@ -115,7 +114,7 @@ final class NetworkTrace {
 
         String once = out.toString();
         out = new StringBuffer(once.length());
-        m = TOKEN_FIELD.matcher(once);
+        m = CREDENTIAL_FIELD.matcher(once);
         while (m.find()) {
             m.appendReplacement(out,
                 Matcher.quoteReplacement(m.group(1) + "<token, " + m.group(2).length() + " chars>" + m.group(3)));

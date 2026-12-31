@@ -523,4 +523,7 @@
     <string name="setup_langpack_update_done">ترجمه به‌روز شد: %1$s</string>
     <string name="setup_switch_subtitles">نمایش زیرنویس</string>
     <string name="setup_switch_subtitles_desc">متن آنچه در مأموریت‌ها و چالش ژنرال‌ها گفته می‌شود: مکالمه‌های بی‌سیم، طعنه‌های ژنرال‌ها. این متن‌ها در بازی هست ولی هیچ‌وقت نشان داده نمی‌شد. از اجرای بعدی بازی اعمال می‌شود. اگر متن بازی به زبانی باشد که نصب دارید، به‌طور پیش‌فرض روشن است.</string>
+    <string name="mods_prefer_loose_scripts">اولویت با اسکریپت‌های شخصی</string>
+    <string name="mods_loose_scripts_help">ابتدا فایل‌های Data/Scripts و سپس اسکریپت‌های باقی‌مانده از مادها بارگذاری می‌شوند.</string>
+    <string name="setup_new_year_2027">سال نو میلادی مبارک، ژنرال‌ها! ممنون که بازی می‌کنید و به بهبود این نسخه کمک می‌کنید. در سال ۲۰۲۷ برایتان صلح، سلامتی و پیروزی‌های فراوان آرزو می‌کنیم!</string>
 </resources>
