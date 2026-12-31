@@ -142,3 +142,9 @@ rate for newly recorded RUB donations. Add same-currency receipts for a supporte
 converting, round the displayed USD amount to cents, and sum the displayed rows for the monthly
 total. Keep the amounts already recorded unless a correction is requested. Record the rate and
 its effective date in the commit message.
+
+## Launcher news
+
+Open **Actions → Launcher news → Run workflow** on main. Choose **updates-test** for testers or **updates** for stable builds. Choose **message** and enter the text, an optional title and an optional HTTPS link. Choose **file** for the translations in `update/announcement.json` or **remove** to withdraw the current notice. Publishing the same notice again leaves its ID intact. A changed notice gets a new ID.
+
+From 1.4.1 the launcher displays the notice once per ID after an update check. Automatic checks run once per process when enabled. Players can also check manually. A cached notice can appear before the next successful check. Withdraw time-sensitive messages when they expire. A regular support card publication replaces the popup with whatever is in `update/support.json` at that time.

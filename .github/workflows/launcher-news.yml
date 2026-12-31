@@ -1,0 +1,68 @@
+name: Launcher news
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Audience
+        type: choice
+        options: [updates-test, updates]
+      mode:
+        description: Publish a message, use update/announcement.json, or remove the current popup
+        type: choice
+        options: [message, file, remove]
+      title:
+        description: Title for message mode (optional)
+        type: string
+      message:
+        description: Text for message mode
+        type: string
+      url:
+        description: Optional HTTPS button for message mode
+        type: string
+
+permissions:
+  contents: write
+concurrency: launcher-news-${{ inputs.channel }}
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            scripts/update
+            update
+            android/app/src/main/java/com/generalsx/zerohour
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.channel }}
+          path: channel
+      - name: Verify the current manifest and prepare the popup
+        env:
+          NEWS_MODE: ${{ inputs.mode }}
+          NEWS_TITLE: ${{ inputs.title }}
+          NEWS_MESSAGE: ${{ inputs.message }}
+          NEWS_URL: ${{ inputs.url }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          awk '/static final String PUBLIC_KEY_B64 =/{getline; print $2}' FS='"' android/app/src/main/java/com/generalsx/zerohour/UpdateManager.java | base64 -d | openssl pkey -pubin -inform DER -out "$RUNNER_TEMP/public.pem"
+          base64 -d channel/manifest.json.sig > "$RUNNER_TEMP/current.sig"
+          openssl dgst -sha256 -verify "$RUNNER_TEMP/public.pem" -signature "$RUNNER_TEMP/current.sig" channel/manifest.json
+          python3 scripts/update/announcement.py channel "$CHANNEL"
+      - name: Sign and publish the announcement
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        working-directory: channel
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- manifest.json; then exit 0; fi
+          openssl dgst -sha256 -sign <(printf '%s\n' "$UPDATE_SIGNING_KEY") -out "$RUNNER_TEMP/news.sig" manifest.json
+          openssl dgst -sha256 -verify "$RUNNER_TEMP/public.pem" -signature "$RUNNER_TEMP/news.sig" manifest.json
+          base64 -w0 "$RUNNER_TEMP/news.sig" > manifest.json.sig
+          git add manifest.json manifest.json.sig support
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'update: launcher announcement'
+          git push origin HEAD
