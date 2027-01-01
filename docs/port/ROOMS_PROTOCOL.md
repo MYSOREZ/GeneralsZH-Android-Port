@@ -101,7 +101,7 @@ does not remove an independent favorite. Both lists stay on the device and are e
 from Android backup. Each tab checks its own entries at /health, lists responding
 protocol v1 servers by round-trip time and keeps unreachable entries visible.
 Search filters by server name or address. Selecting a server checks it and loads its
-compatible rooms. Use the Servers button to return to the catalog.
+compatible rooms. Use Android Back to return to the catalog.
 
 Manual entry accepts a hostname
 with optional port or a `wss://host[:port]/ws` URL. This requires a Rooms relay. GameSpy,
@@ -109,11 +109,11 @@ GeneralsOnline and other WebSocket services have different protocols.
 
 ## Android test
 
-Choose the same game, build, data and simulation rate on both phones. Select Rooms on Home,
-check the same relay, then create a private room and share the code. Join on the second phone.
+Choose the same game, build, data and simulation rate on both phones. Open Multiplayer on Home,
+check the same Rooms relay, then create a private room and share the code. Join on the second phone.
 Both players mark themselves ready. The host starts the game. Open Network in each game,
 create a LAN match and play on different networks. Check that regular LAN works after leaving.
-Test both games and both rates. The launcher remembers the platform separately per game.
+Test both games and both rates. The catalog remembers the last filter tab.
 Signed settings `platform_rooms=0` and `platform_go=0` hide the corresponding launcher choices.
 LAN stays available. GO appears only for Zero Hour. These controls do not disable in-game services.
 
@@ -128,3 +128,12 @@ Zero Hour also offers a separate MOBSIK Play web directory. The launcher can
 display public rooms and open an invitation in the browser. The service uses
 a different protocol and checks its own build. This client does not submit
 tickets or join MOBSIK games. Set platform_mobsik=0 to hide the directory.
+
+## Unified catalog in r5
+
+Home → Multiplayer opens the public, private and favorites lists. Public includes
+the built-in services available for the selected game even when servers.json is
+empty. Generals Online opens account management, MOBSIK Play opens the web
+directory and LAN launches the game. Rooms entries use their individual URLs.
+A service ID in favorites never serves as a network address. Adding a different
+protocol requires a client implementation in NetworkService and MultiplayerActivity.

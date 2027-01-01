@@ -143,7 +143,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">Añade detalles adicionales al iniciar sobre cómo el juego se comunica con el controlador de tu GPU (formato de pantalla exacto y ajustes negociados). Actívalo cuando te pidan investigar un glitch gráfico específico de tu dispositivo. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">Multijugador en línea</string>
+    <string name="setup_card_online">Multijugador</string>
     <string name="setup_button_online_account">Cuenta de GeneralsOnline</string>
     <string name="setup_online_signed_in">Sesión iniciada como %1$s.</string>
     <string name="setup_online_signed_out">Sesión no iniciada — necesaria para partidas en línea.</string>

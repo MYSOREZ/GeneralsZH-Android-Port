@@ -143,7 +143,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">게임이 GPU 드라이버와 통신하는 방식(정확한 화면 형식과 협상된 설정)에 대한 추가 시작 정보를 로그에 추가합니다. 기기별 그래픽 결함을 추적해달라는 요청이 있을 때 켜세요. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">온라인 멀티플레이어</string>
+    <string name="setup_card_online">멀티플레이어</string>
     <string name="setup_button_online_account">GeneralsOnline 계정</string>
     <string name="setup_online_signed_in">%1$s(으)로 로그인됨.</string>
     <string name="setup_online_signed_out">로그인되지 않음 — 온라인 대전에는 로그인이 필요합니다.</string>

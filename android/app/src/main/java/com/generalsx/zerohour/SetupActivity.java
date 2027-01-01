@@ -293,7 +293,6 @@ public class SetupActivity extends Activity {
         // re-applies the landscape lock itself the next time it's needed.
         setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         refreshStatus();
-        refreshGeneralsOnlineStatus();
         loadDxvkConfigIntoEditor();
         refreshDiagnosticsSwitches();
         refreshUpdatesStatus();
@@ -469,7 +468,6 @@ public class SetupActivity extends Activity {
         }
 
         refreshStatus();
-        refreshGeneralsOnlineStatus();
         loadDxvkConfigIntoEditor();
         refreshDiagnosticsSwitches();
         refreshUpdatesStatus();
@@ -478,7 +476,6 @@ public class SetupActivity extends Activity {
     /** Forgets every page-scoped view so a stale one is never written to. */
     private void clearPageReferences() {
         statusText = null;
-        onlineStatusView = null;
         updatesStatusView = null;
         gameLanguageStatusView = null;
         renderBackendStatusView = null;
@@ -569,11 +566,9 @@ public class SetupActivity extends Activity {
                 getString(R.string.setup_button_clear_base_generals), this::onClearBaseGeneralsFolder);
         }
 
-        // GeneralsX @bugfix Android port 01/08/2026 kept above the advanced
-        // settings -- signing into GeneralsOnline is a primary action most
-        // people want right after picking their game folder, not something to
-        // bury under settings most players never touch.
-        buildNetworkSection(page);
+        UiKit.button(page, UiKit.BTN_TONAL, R.drawable.ic_gzh_globe,
+            getString(R.string.setup_card_online), () -> startActivityForResult(
+                new Intent(this, MultiplayerActivity.class), REQUEST_ROOM));
         buildUpdatesSection(page);
     }
 
@@ -2793,90 +2788,6 @@ public class SetupActivity extends Activity {
         }
     }
 
-    // GeneralsX @feature Android port 10/07/2026 GeneralsOnline (playgenerals.online)
-    // account status -- the actual sign-in flow lives in GeneralsOnlineActivity,
-    // this is just a status line + entry point.
-    private TextView onlineStatusView;
-
-    private void buildNetworkSection(LinearLayout root) {
-        LinearLayout content = UiKit.card(root);
-        UiKit.sectionHeader(content, R.drawable.ic_gzh_account,
-            getString(R.string.setup_card_online), false);
-
-        // Keep separate defaults for Generals (no NGMP) and Zero Hour.
-        boolean base = isGeneralsSelected(this);
-        String key = "network_platform_" + getSelectedGame(this);
-        android.content.SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        java.util.List<String> platforms = new java.util.ArrayList<>();
-        java.util.List<String> labels = new java.util.ArrayList<>();
-        String rooms = getString(R.string.rooms_title);
-        if (!base && UpdateManager.featureEnabled(this, "platform_go", true)) {
-            platforms.add("go");
-            labels.add("GO");
-        }
-        if (UpdateManager.featureEnabled(this, "platform_rooms", true)) {
-            platforms.add("rooms");
-            labels.add(rooms);
-        }
-        if (!base && UpdateManager.featureEnabled(this, "platform_mobsik", true)) {
-            platforms.add("mobsik");
-            labels.add("MOBSIK");
-        }
-        platforms.add("lan");
-        labels.add("LAN");
-        int index = Math.max(0, platforms.indexOf(prefs.getString(key, platforms.get(0))));
-        if (platforms.size() > 1) {
-            UiKit.segmented(content, labels.toArray(new String[0]), index, i -> {
-                if (i == index) return;
-                prefs.edit().putString(key, platforms.get(i)).apply();
-                showTab(currentTab);
-            });
-        }
-        onlineStatusView = null;
-        if ("mobsik".equals(platforms.get(index))) {
-            UiKit.listRow(content, R.drawable.ic_gzh_globe, "MOBSIK Play", getString(R.string.mob_web),
-                () -> startActivity(new Intent(this, RoomActivity.class).putExtra(RoomActivity.WEB, true)));
-            return;
-        }
-        if ("rooms".equals(platforms.get(index))) {
-            UiKit.listRow(content, R.drawable.ic_gzh_globe, rooms, getString(R.string.rooms_row_note),
-                () -> startActivityForResult(new Intent(this, RoomActivity.class), REQUEST_ROOM));
-            return;
-        }
-        if ("lan".equals(platforms.get(index))) {
-            UiKit.supporting(content, getString(R.string.rooms_launch_hint));
-            UiKit.button(content, UiKit.BTN_TONAL, R.drawable.ic_gzh_play,
-                getString(R.string.setup_button_launch_game), this::onLaunchGame);
-            return;
-        }
-        onlineStatusView = UiKit.supporting(content, null);
-
-        // GeneralsX @feature Android port 27/09/2026 The service refuses a join between lobbies
-        // whose anti-cheat differs (anticheat_id, JoinLobbyResult_AnticheatMismatch), and this
-        // client has none. A PC player running GeneralsOnline AntiCheat or Easy Anti-Cheat is
-        // therefore unreachable from a phone until they turn it off -- say so up front instead
-        // of leaving players to discover it as a failed join.
-        // GeneralsX @tweak Android port 18/10/2026 Only about playing with PC players, so only while
-        // cross-play is on (pc_crossplay in the signed settings; off since 18/10/2026).
-        if (UpdateManager.featureEnabled(this, "pc_crossplay", false)) {
-            UiKit.supporting(content, getString(R.string.setup_online_anticheat_note));
-        }
-
-        UiKit.button(content, UiKit.BTN_TONAL, R.drawable.ic_gzh_account,
-            getString(R.string.setup_button_online_account), () ->
-                startActivity(new Intent(this, GeneralsOnlineActivity.class)));
-    }
-
-    private void refreshGeneralsOnlineStatus() {
-        if (onlineStatusView == null) {
-            return;
-        }
-        String displayName = GeneralsOnlineActivity.getSignedInDisplayName(this);
-        onlineStatusView.setText(displayName != null
-            ? getString(R.string.setup_online_signed_in, displayName)
-            : getString(R.string.setup_online_signed_out));
-    }
-
     // GeneralsX @bugfix Android port 27/09/2026 The Options.ini the game reads lives in the shared
     // user-data dir (SDL3Main.cpp, GENERALSX_USERDATA_DIR) since issue #9 moved it there on
     // 18/07/2026. This still pointed at the old internal <filesDir>/.local/share/... copy, so the
@@ -4322,6 +4233,11 @@ public class SetupActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_ROOM && resultCode == MultiplayerActivity.LOCAL_GAME) {
+            Toast.makeText(this, R.string.rooms_launch_hint, Toast.LENGTH_LONG).show();
+            onLaunchGame();
+            return;
+        }
         if (requestCode == REQUEST_ROOM && resultCode == Activity.RESULT_OK) {
             Toast.makeText(this, R.string.rooms_launch_hint, Toast.LENGTH_LONG).show();
             launchGameNow();

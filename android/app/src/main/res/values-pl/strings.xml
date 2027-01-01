@@ -143,7 +143,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">Dodaje dodatkowe informacje przy starcie o tym, jak gra komunikuje się ze sterownikiem GPU (dokładny format ekranu i uzgodnione ustawienia). Włącz, gdy poproszono cię o namierzenie glitcha graficznego specyficznego dla twojego urządzenia. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">Tryb wieloosobowy online</string>
+    <string name="setup_card_online">Tryb wieloosobowy</string>
     <string name="setup_button_online_account">Konto GeneralsOnline</string>
     <string name="setup_online_signed_in">Zalogowano jako %1$s.</string>
     <string name="setup_online_signed_out">Nie zalogowano — wymagane do gier online.</string>

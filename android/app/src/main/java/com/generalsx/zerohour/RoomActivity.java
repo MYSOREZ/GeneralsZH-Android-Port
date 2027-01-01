@@ -48,6 +48,7 @@ public class RoomActivity extends Activity {
     private static final String PREF_DEVICE = "device";
     private static final int[] CAPACITIES = { 2, 3, 4, 5, 6, 7, 8 };
 
+    static final String SERVER = "room_server";
     static final String WEB = "mobsik_directory";
     private boolean web;
     private LinearLayout directory;
@@ -113,7 +114,6 @@ public class RoomActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        closeBrowser();
         super.onDestroy();
         if (!web && isFinishing() && !launching) room.leave();
         if (filesThread != null) {
@@ -239,29 +239,6 @@ public class RoomActivity extends Activity {
         page.removeAllViews();
         android.content.SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
-        closeBrowser();
-        LinearLayout catalog = new LinearLayout(this);
-        catalog.setOrientation(LinearLayout.VERTICAL);
-        page.addView(catalog);
-        catalogBack = UiKit.button(page, UiKit.BTN_TONAL, R.drawable.ic_gzh_globe,
-            getString(R.string.rooms_card_list), () -> {
-                catalogBack.setVisibility(android.view.View.GONE);
-                catalog.setVisibility(android.view.View.VISIBLE);
-                catalog.post(() -> catalog.requestRectangleOnScreen(new android.graphics.Rect(0, 0, 1, 1)));
-            });
-        catalogBack.setVisibility(android.view.View.GONE);
-        browser = new RoomBrowser(this, catalog, prefs, url -> {
-            catalog.setVisibility(android.view.View.GONE);
-            catalogBack.setVisibility(android.view.View.VISIBLE);
-            if (url == null) {
-                serverInput.requestFocus();
-                serverInput.selectAll();
-            } else {
-                serverInput.setText(url);
-                checkServer();
-            }
-            catalogBack.post(() -> catalogBack.requestRectangleOnScreen(new android.graphics.Rect(0, 0, 1, 1)));
-        });
         LinearLayout server = UiKit.card(page);
         UiKit.sectionHeader(server, R.drawable.ic_gzh_globe, getString(R.string.rooms_card_server), false);
         UiKit.supporting(server, getString(R.string.rooms_server_desc));
@@ -276,7 +253,7 @@ public class RoomActivity extends Activity {
                 directoryRequest++;
                 if (directory != null) directory.removeAllViews();
                 serverStatus.setText("");
-                if (saveServer != null && browser != null) updateSaveLabel();
+                if (saveServer != null) updateSaveLabel();
                 if (joinPassword != null) joinPassword.setText("");
                 if (createPassword != null) createPassword.setText("");
                 if (codeInput != null) codeInput.setText("");
@@ -292,7 +269,7 @@ public class RoomActivity extends Activity {
                 serverStatus.setText(R.string.rooms_error_address);
                 return;
             }
-            browser.togglePrivate(url);
+            RoomBrowser.togglePrivate(prefs, url);
             updateSaveLabel();
         });
         updateSaveLabel();
@@ -323,19 +300,18 @@ public class RoomActivity extends Activity {
             () -> start(false));
 
         UiKit.helpText(page, getString(R.string.rooms_how));
+        String selected = getIntent().getStringExtra(SERVER);
+        if (selected != null) {
+            getIntent().removeExtra(SERVER);
+            serverInput.setText(selected);
+            checkServer();
+        }
     }
 
-    private RoomBrowser browser;
     private TextView saveServer;
-    private TextView catalogBack;
 
     private void updateSaveLabel() {
-        saveServer.setText(browser.saved(serverUrl()) ? R.string.srv_remove : R.string.srv_add);
-    }
-
-    private void closeBrowser() {
-        if (browser != null) browser.close();
-        browser = null;
+        saveServer.setText(RoomBrowser.saved(getSharedPreferences(PREFS, MODE_PRIVATE), serverUrl()) ? R.string.srv_remove : R.string.srv_add);
     }
 
     private static String title(RoomServers.Server s) {
@@ -355,7 +331,6 @@ public class RoomActivity extends Activity {
     private void buildRoom() {
         page.removeAllViews();
         errorView = null;
-        closeBrowser();
         directory = null;
         directoryRequest++;
         LinearLayout card = UiKit.card(page);
@@ -469,7 +444,7 @@ public class RoomActivity extends Activity {
             RoomServers.Server server = new RoomServers.Server(url);
             RoomServers.health(server);
             handler.post(() -> {
-                if (isFinishing() || isDestroyed() || browser == null || !url.equals(serverUrl())) return;
+                if (isFinishing() || isDestroyed() || directory == null || !url.equals(serverUrl())) return;
                 if (server.alive) {
                     loadDirectory(url);
                     getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_SERVER, url).apply();

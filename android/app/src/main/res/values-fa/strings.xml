@@ -143,7 +143,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">جزئیات اضافی هنگام راه‌اندازی درباره نحوه ارتباط بازی با درایور GPU شما اضافه می‌کند (قالب دقیق نمایش و تنظیمات مذاکره‌شده). زمانی فعال کنید که از شما خواسته شده یک مشکل گرافیکی مخصوص دستگاهتان را پیگیری کنید. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">بازی چندنفره آنلاین</string>
+    <string name="setup_card_online">چندنفره</string>
     <string name="setup_button_online_account">حساب GeneralsOnline</string>
     <string name="setup_online_signed_in">واردشده به‌عنوان %1$s.</string>
     <string name="setup_online_signed_out">وارد نشده‌اید — برای بازی‌های آنلاین لازم است.</string>

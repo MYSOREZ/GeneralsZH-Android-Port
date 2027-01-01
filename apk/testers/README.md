@@ -35,3 +35,4 @@ owner says so. The current build for the owner lives one level up, in `apk/`.
 | `GeneralsXZH-android-rooms-r2.apk` | Owner | Platform selection, manual WSS or registry, both games at 30 and 60 Hz. Build 3567, test channel. A public Rooms v1 server is needed for testing over the internet. |
 | `GeneralsXZH-android-rooms-r3.apk` | Owner | Rooms v1 lobby browser and manual address. MOBSIK public directory and browser invitations only. Same four engines as r2. |
 | `GeneralsXZH-android-rooms-r4.apk` | Owner | Searchable server browser, private addresses and favorites. Both games, engine 3567, test channel. |
+| `GeneralsXZH-android-rooms-r5.apk` | Owner | One Multiplayer entry and a unified service and relay browser. MOBSIK is web discovery only. Engine 3567. |

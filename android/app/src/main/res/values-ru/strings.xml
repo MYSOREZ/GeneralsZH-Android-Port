@@ -153,7 +153,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">Добавляет в лог дополнительные детали о том, как игра общается с драйвером вашего GPU (точный формат экрана и согласованные настройки). Включайте, когда попросили разобраться в графическом глюке именно на вашем устройстве. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">Онлайн-мультиплеер</string>
+    <string name="setup_card_online">Мультиплеер</string>
     <string name="setup_button_online_account">Аккаунт GeneralsOnline</string>
     <string name="setup_online_signed_in">Вы вошли как %1$s.</string>
     <string name="setup_online_signed_out">Вход не выполнен — требуется для онлайн-матчей.</string>

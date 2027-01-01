@@ -143,7 +143,7 @@
     <string name="setup_switch_dxvk_verbose_log_desc">Fügt beim Start zusätzliche Details darüber hinzu, wie das Spiel mit deinem GPU-Treiber kommuniziert (genaues Anzeigeformat und ausgehandelte Einstellungen). Aktiviere dies, wenn du gebeten wirst, einen gerätespezifischen Grafikfehler aufzuspüren. (dxvk_verbose_log.txt)</string>
 
     <!-- SetupActivity: Online Multiplayer card -->
-    <string name="setup_card_online">Online-Mehrspieler</string>
+    <string name="setup_card_online">Mehrspieler</string>
     <string name="setup_button_online_account">GeneralsOnline-Konto</string>
     <string name="setup_online_signed_in">Angemeldet als %1$s.</string>
     <string name="setup_online_signed_out">Nicht angemeldet — für Online-Matches erforderlich.</string>
