@@ -83,6 +83,8 @@
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/extraction_rules"
         android:isGame="true"
         android:appCategory="game"
         android:hardwareAccelerated="true"

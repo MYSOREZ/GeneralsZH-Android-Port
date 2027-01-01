@@ -592,4 +592,14 @@
     <string name="mob_invite">Link ili kod iz 16 znakov</string>
     <string name="mob_open">Otvoriti v pregledniku ↗</string>
     <string name="directory_empty">Nema odgovarjajučih komnat.</string>
+    <string name="srv_public">Javne</string>
+    <string name="srv_private">Privatne</string>
+    <string name="srv_stars">Izbrane</string>
+    <string name="srv_search">Iskati po nazvě ili adresě</string>
+    <string name="srv_add">Dodati do privatnyh</string>
+    <string name="srv_remove">Udaliti iz privatnyh</string>
+    <string name="srv_offline">Katalog nedostupny. Pokazany jest zapisany spisok.</string>
+    <string name="srv_empty">Nema serverov. Vpišite adresu niže.</string>
+    <string name="srv_no_matches">Ničto ne najdeno</string>
+    <string name="srv_manual">Vpisati adresu ručno</string>
 </resources>

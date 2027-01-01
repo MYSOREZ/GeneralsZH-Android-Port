@@ -94,9 +94,16 @@ differ, so a mismatch is fixed before the match instead of ending it in a desync
 ## Server list
 
 The launcher reads [servers.json](https://github.com/MYSOREZ/Generals-Servers/blob/main/servers.json).
-The signed setting `rooms_registry` can override its URL. Only listed servers and the last
-selected address are checked. The client sorts responding protocol v1 servers by round-trip time
-to `/health`. It keeps the saved one visible even if unreachable. Manual entry accepts a hostname
+The signed setting `rooms_registry` can override its URL. The Public tab caches the most recent
+successful response. The Private tab contains addresses the player saves manually.
+The star on any server adds or removes a separate favorite. Removing a private entry
+does not remove an independent favorite. Both lists stay on the device and are excluded
+from Android backup. Each tab checks its own entries at /health, lists responding
+protocol v1 servers by round-trip time and keeps unreachable entries visible.
+Search filters by server name or address. Selecting a server checks it and loads its
+compatible rooms. Use the Servers button to return to the catalog.
+
+Manual entry accepts a hostname
 with optional port or a `wss://host[:port]/ws` URL. This requires a Rooms relay. GameSpy,
 GeneralsOnline and other WebSocket services have different protocols.
 

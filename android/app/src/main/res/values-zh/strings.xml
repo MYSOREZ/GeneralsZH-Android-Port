@@ -592,4 +592,14 @@
     <string name="mob_invite">邀请链接或 16 位房间码</string>
     <string name="mob_open">在浏览器中打开 ↗</string>
     <string name="directory_empty">没有匹配的房间。</string>
+    <string name="srv_public">公共</string>
+    <string name="srv_private">私人</string>
+    <string name="srv_stars">收藏</string>
+    <string name="srv_search">按名称或地址搜索</string>
+    <string name="srv_add">保存至私人服务器</string>
+    <string name="srv_remove">从私人服务器中移除</string>
+    <string name="srv_offline">无法访问目录，已显示缓存列表。</string>
+    <string name="srv_empty">暂无服务器。请在下方输入地址。</string>
+    <string name="srv_no_matches">没有匹配项</string>
+    <string name="srv_manual">手动输入地址</string>
 </resources>

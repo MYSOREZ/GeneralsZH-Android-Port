@@ -592,4 +592,14 @@
     <string name="mob_invite">Link oder 16-stelliger Raumcode</string>
     <string name="mob_open">Im Browser öffnen ↗</string>
     <string name="directory_empty">Keine passenden Räume.</string>
+    <string name="srv_public">Öffentlich</string>
+    <string name="srv_private">Privat</string>
+    <string name="srv_stars">Favoriten</string>
+    <string name="srv_search">Name oder Adresse suchen</string>
+    <string name="srv_add">Privat speichern</string>
+    <string name="srv_remove">Aus privater Liste entfernen</string>
+    <string name="srv_offline">Verzeichnis offline. Gespeicherte Liste wird angezeigt.</string>
+    <string name="srv_empty">Keine Server. Adresse unten eingeben.</string>
+    <string name="srv_no_matches">Keine Treffer</string>
+    <string name="srv_manual">Adresse manuell eingeben</string>
 </resources>

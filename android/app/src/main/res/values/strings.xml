@@ -599,4 +599,14 @@
     <string name="mob_invite">Invitation link or 16-digit room code</string>
     <string name="mob_open">Open in browser ↗</string>
     <string name="directory_empty">No matching rooms.</string>
+    <string name="srv_public">Public</string>
+    <string name="srv_private">Private</string>
+    <string name="srv_stars">Favorites</string>
+    <string name="srv_search">Search by name or address</string>
+    <string name="srv_add">Save to private servers</string>
+    <string name="srv_remove">Remove from private servers</string>
+    <string name="srv_offline">Registry unavailable. Showing cached servers.</string>
+    <string name="srv_empty">No servers yet. Enter an address below.</string>
+    <string name="srv_no_matches">No matches</string>
+    <string name="srv_manual">Enter address manually</string>
 </resources>

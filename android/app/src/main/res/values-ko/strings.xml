@@ -592,4 +592,14 @@
     <string name="mob_invite">초대 링크 또는 16자리 코드</string>
     <string name="mob_open">브라우저에서 열기 ↗</string>
     <string name="directory_empty">조건에 맞는 방이 없습니다.</string>
+    <string name="srv_public">공개</string>
+    <string name="srv_private">비공개</string>
+    <string name="srv_stars">즐겨찾기</string>
+    <string name="srv_search">이름 또는 주소 검색</string>
+    <string name="srv_add">비공개 목록에 저장</string>
+    <string name="srv_remove">비공개 목록에서 삭제</string>
+    <string name="srv_offline">목록에 연결할 수 없어 저장된 목록을 표시합니다.</string>
+    <string name="srv_empty">서버가 없습니다. 아래에 주소를 입력하세요.</string>
+    <string name="srv_no_matches">검색 결과 없음</string>
+    <string name="srv_manual">주소 직접 입력</string>
 </resources>

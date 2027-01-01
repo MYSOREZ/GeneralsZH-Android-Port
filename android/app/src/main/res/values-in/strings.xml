@@ -560,4 +560,14 @@
     <string name="mob_invite">Tautan atau kode 16 karakter</string>
     <string name="mob_open">Buka di peramban ↗</string>
     <string name="directory_empty">Tidak ada ruang yang sesuai.</string>
+    <string name="srv_public">Publik</string>
+    <string name="srv_private">Pribadi</string>
+    <string name="srv_stars">Favorit</string>
+    <string name="srv_search">Cari nama atau alamat</string>
+    <string name="srv_add">Simpan ke pribadi</string>
+    <string name="srv_remove">Hapus dari pribadi</string>
+    <string name="srv_offline">Direktori tidak tersedia. Daftar tersimpan ditampilkan.</string>
+    <string name="srv_empty">Belum ada server. Masukkan alamat di bawah.</string>
+    <string name="srv_no_matches">Tidak ditemukan</string>
+    <string name="srv_manual">Masukkan alamat</string>
 </resources>

@@ -18,12 +18,10 @@
 
 // GeneralsX @feature Android port 04/10/2026 Rooms: which servers exist and how close they are.
 //
-// Probe only the configured registry and the last server selected by the player.
-// A relay cannot add arbitrary hosts to this phone's discovery queue.
+// The public registry receives no private addresses. Each list probes its own entries.
 
 package com.generalsx.zerohour;
 
-import android.content.Context;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -40,21 +38,15 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
 
 final class RoomServers {
     static final String DEFAULT_REGISTRY =
         "https://raw.githubusercontent.com/MYSOREZ/Generals-Servers/main/servers.json";
-    private static final String PREFS = "rooms";
-
-    private static final int MAX_CANDIDATES = 80;
+    static final int MAX_CANDIDATES = 80;
 
     static final class Server {
         final String url;
-        final boolean mine;
+        boolean checked;
         String name = "";
         boolean alive;
         boolean incompatible;
@@ -62,9 +54,9 @@ final class RoomServers {
         int rooms;
         int players;
 
-        Server(String url, boolean mine) {
+        Server(String url) {
             this.url = url;
-            this.mine = mine;
+
         }
     }
 
@@ -103,51 +95,32 @@ final class RoomServers {
         return wsUrl.replaceFirst("^ws", "http").replaceAll("/ws$", "");
     }
 
-    /** Blocking: reads the list, asks the servers, and returns them, reachable ones first by ping. */
-    static List<Server> load(Context ctx) {
-        String last = normalize(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("server", ""));
-        Set<String> candidates = new LinkedHashSet<>();
-        if (last != null) candidates.add(last);
-        String registry = UpdateManager.remoteConfig(ctx, "rooms_registry", DEFAULT_REGISTRY);
-        try {
-            JSONArray list = new JSONObject(get(registry, 10000)).optJSONArray("servers");
-            for (int i = 0; list != null && i < list.length() && candidates.size() < MAX_CANDIDATES; i++) {
-                String n = normalize(list.getJSONObject(i).optString("url"));
-                if (n != null) {
-                    candidates.add(n);
-                }
-            }
-        } catch (Exception e) {
-            // Offline or GitHub unreachable: the player's own servers are still worth showing.
+    static Set<String> registry(String json) throws org.json.JSONException {
+        JSONArray list = new JSONObject(json).getJSONArray("servers");
+        Set<String> urls = new LinkedHashSet<>();
+        for (int i = 0; i < list.length() && urls.size() < MAX_CANDIDATES; i++) {
+            JSONObject item = list.optJSONObject(i);
+            String url = normalize(item == null ? list.optString(i) : item.optString("url"));
+            if (url != null) urls.add(url);
         }
+        return urls;
+    }
 
-        ExecutorService pool = Executors.newFixedThreadPool(8);
-        try {
-            List<Server> servers = new ArrayList<>();
-            List<Future<?>> checks = new ArrayList<>();
-            for (String c : candidates) {
-                final Server s = new Server(c, c.equals(last));
-                servers.add(s);
-                checks.add(pool.submit(() -> health(s)));
+    static List<Server> filter(Iterable<Server> servers, String query) {
+        String q = query.trim().toLowerCase(Locale.ROOT);
+        List<Server> result = new ArrayList<>();
+        for (Server server : servers) {
+            if (server.url.contains(q) || server.name.toLowerCase(Locale.ROOT).contains(q)) {
+                result.add(server);
             }
-            for (Future<?> f : checks) {
-                try {
-                    f.get(12, TimeUnit.SECONDS);
-                } catch (Exception e) {
-                    // Counted as not answering.
-                }
-            }
-            List<Server> shown = new ArrayList<>();
-            for (Server s : servers) {
-                if (s.alive || s.mine) {
-                    shown.add(s);
-                }
-            }
-            Collections.sort(shown, (a, b) -> a.alive != b.alive ? (a.alive ? -1 : 1) : Long.compare(a.pingMs, b.pingMs));
-            return shown;
-        } finally {
-            pool.shutdownNow();
         }
+        Collections.sort(result, (a, b) -> {
+            if (a.alive != b.alive) return a.alive ? -1 : 1;
+            if (a.checked != b.checked) return a.checked ? 1 : -1;
+            int byPing = Long.compare(a.pingMs, b.pingMs);
+            return byPing != 0 ? byPing : a.url.compareTo(b.url);
+        });
+        return result;
     }
 
     static void health(Server s) {
@@ -165,6 +138,8 @@ final class RoomServers {
             s.alive = true;
         } catch (Exception e) {
             s.alive = false;
+        } finally {
+            s.checked = true;
         }
     }
 

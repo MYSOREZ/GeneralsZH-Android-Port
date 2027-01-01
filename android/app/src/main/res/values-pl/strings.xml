@@ -592,4 +592,14 @@
     <string name="mob_invite">Link lub 16-znakowy kod</string>
     <string name="mob_open">Otwórz w przeglądarce ↗</string>
     <string name="directory_empty">Brak pasujących pokoi.</string>
+    <string name="srv_public">Publiczne</string>
+    <string name="srv_private">Prywatne</string>
+    <string name="srv_stars">Ulubione</string>
+    <string name="srv_search">Szukaj nazwy lub adresu</string>
+    <string name="srv_add">Zapisz w prywatnych</string>
+    <string name="srv_remove">Usuń z prywatnych</string>
+    <string name="srv_offline">Katalog niedostępny. Wyświetlono zapisaną listę.</string>
+    <string name="srv_empty">Brak serwerów. Wpisz adres poniżej.</string>
+    <string name="srv_no_matches">Brak wyników</string>
+    <string name="srv_manual">Wpisz adres ręcznie</string>
 </resources>

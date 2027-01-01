@@ -592,4 +592,14 @@
     <string name="mob_invite">رابط الدعوة أو رمز الغرفة من 16 خانة</string>
     <string name="mob_open">فتح في المتصفح ↗</string>
     <string name="directory_empty">لا توجد غرف مطابقة.</string>
+    <string name="srv_public">عامة</string>
+    <string name="srv_private">خاصة</string>
+    <string name="srv_stars">المفضلة</string>
+    <string name="srv_search">بحث بالاسم أو العنوان</string>
+    <string name="srv_add">حفظ في الخوادم الخاصة</string>
+    <string name="srv_remove">إزالة من الخوادم الخاصة</string>
+    <string name="srv_offline">الدليل غير متاح. تظهر القائمة المحفوظة.</string>
+    <string name="srv_empty">لا توجد خوادم. أدخل العنوان أدناه.</string>
+    <string name="srv_no_matches">لا نتائج</string>
+    <string name="srv_manual">إدخال العنوان يدويًا</string>
 </resources>

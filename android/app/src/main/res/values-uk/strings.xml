@@ -592,4 +592,14 @@
     <string name="mob_invite">Посилання або код із 16 символів</string>
     <string name="mob_open">Відкрити у браузері ↗</string>
     <string name="directory_empty">Немає відповідних кімнат.</string>
+    <string name="srv_public">Спільні</string>
+    <string name="srv_private">Приватні</string>
+    <string name="srv_stars">Обрані</string>
+    <string name="srv_search">Пошук за назвою чи адресою</string>
+    <string name="srv_add">Зберегти у приватні</string>
+    <string name="srv_remove">Прибрати з приватних</string>
+    <string name="srv_offline">Каталог недоступний. Показано збережений список.</string>
+    <string name="srv_empty">Серверів немає. Введіть адресу нижче.</string>
+    <string name="srv_no_matches">Нічого не знайдено</string>
+    <string name="srv_manual">Ввести адресу вручну</string>
 </resources>

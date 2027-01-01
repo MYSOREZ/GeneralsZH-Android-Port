@@ -592,4 +592,14 @@
     <string name="mob_invite">Link ou código de 16 caracteres</string>
     <string name="mob_open">Abrir no navegador ↗</string>
     <string name="directory_empty">Nenhuma sala compatível.</string>
+    <string name="srv_public">Públicos</string>
+    <string name="srv_private">Privados</string>
+    <string name="srv_stars">Favoritos</string>
+    <string name="srv_search">Buscar nome ou endereço</string>
+    <string name="srv_add">Salvar em privados</string>
+    <string name="srv_remove">Remover de privados</string>
+    <string name="srv_offline">Catálogo indisponível. Lista em cache.</string>
+    <string name="srv_empty">Sem servidores. Digite um endereço abaixo.</string>
+    <string name="srv_no_matches">Sem resultados</string>
+    <string name="srv_manual">Digitar endereço</string>
 </resources>

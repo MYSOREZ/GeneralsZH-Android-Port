@@ -594,4 +594,14 @@
     <string name="mob_invite">Ссылка или код комнаты из 16 символов</string>
     <string name="mob_open">Открыть в браузере ↗</string>
     <string name="directory_empty">Подходящих комнат нет.</string>
+    <string name="srv_public">Общие</string>
+    <string name="srv_private">Частные</string>
+    <string name="srv_stars">Избранное</string>
+    <string name="srv_search">Поиск по названию или адресу</string>
+    <string name="srv_add">Сохранить в частные</string>
+    <string name="srv_remove">Убрать из частных</string>
+    <string name="srv_offline">Каталог недоступен. Показан сохранённый список.</string>
+    <string name="srv_empty">Серверов пока нет. Введите адрес ниже.</string>
+    <string name="srv_no_matches">Ничего не найдено</string>
+    <string name="srv_manual">Ввести адрес вручную</string>
 </resources>

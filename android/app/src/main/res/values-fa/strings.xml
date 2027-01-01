@@ -592,4 +592,14 @@
     <string name="mob_invite">پیوند یا کد ۱۶ نویسه‌ای اتاق</string>
     <string name="mob_open">باز کردن در مرورگر ↗</string>
     <string name="directory_empty">اتاق سازگاری پیدا نشد.</string>
+    <string name="srv_public">عمومی</string>
+    <string name="srv_private">خصوصی</string>
+    <string name="srv_stars">محبوب</string>
+    <string name="srv_search">جستجوی نام یا نشانی</string>
+    <string name="srv_add">ذخیره در فهرست خصوصی</string>
+    <string name="srv_remove">حذف از فهرست خصوصی</string>
+    <string name="srv_offline">فهرست در دسترس نیست. نسخه ذخیره شده نمایش داده می‌شود.</string>
+    <string name="srv_empty">سروری نیست. نشانی را در پایین وارد کنید.</string>
+    <string name="srv_no_matches">چیزی پیدا نشد</string>
+    <string name="srv_manual">ورود دستی نشانی</string>
 </resources>
