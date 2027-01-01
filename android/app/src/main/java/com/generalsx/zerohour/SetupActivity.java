@@ -2818,6 +2818,10 @@ public class SetupActivity extends Activity {
             platforms.add("rooms");
             labels.add(rooms);
         }
+        if (!base && UpdateManager.featureEnabled(this, "platform_mobsik", true)) {
+            platforms.add("mobsik");
+            labels.add("MOBSIK");
+        }
         platforms.add("lan");
         labels.add("LAN");
         int index = Math.max(0, platforms.indexOf(prefs.getString(key, platforms.get(0))));
@@ -2829,6 +2833,11 @@ public class SetupActivity extends Activity {
             });
         }
         onlineStatusView = null;
+        if ("mobsik".equals(platforms.get(index))) {
+            UiKit.listRow(content, R.drawable.ic_gzh_globe, "MOBSIK Play", getString(R.string.mob_web),
+                () -> startActivity(new Intent(this, RoomActivity.class).putExtra(RoomActivity.WEB, true)));
+            return;
+        }
         if ("rooms".equals(platforms.get(index))) {
             UiKit.listRow(content, R.drawable.ic_gzh_globe, rooms, getString(R.string.rooms_row_note),
                 () -> startActivityForResult(new Intent(this, RoomActivity.class), REQUEST_ROOM));

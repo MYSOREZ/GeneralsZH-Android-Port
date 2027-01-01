@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (مال شما)</string>
     <string name="rooms_list_detail">%1$d میلی‌ثانیه · اتاق‌ها: %2$d · بازیکنان: %3$d</string>
     <string name="rooms_list_down">پاسخ نمی‌دهد</string>
+    <string name="mob_web">اتاق‌ها را ببینید و دعوت‌نامه را در مرورگر باز کنید. بازی به نسخه MOBSIK نیاز دارد.</string>
+    <string name="mob_invite">پیوند یا کد ۱۶ نویسه‌ای اتاق</string>
+    <string name="mob_open">باز کردن در مرورگر ↗</string>
+    <string name="directory_empty">اتاق سازگاری پیدا نشد.</string>
 </resources>

@@ -48,6 +48,10 @@ public class RoomActivity extends Activity {
     private static final String PREF_DEVICE = "device";
     private static final int[] CAPACITIES = { 2, 3, 4, 5, 6, 7, 8 };
 
+    static final String WEB = "mobsik_directory";
+    private boolean web;
+    private LinearLayout directory;
+    private int directoryRequest;
     private boolean launching;
     private final RoomSession room = RoomSession.INSTANCE;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -74,11 +78,12 @@ public class RoomActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setTitle(R.string.rooms_title);
+        web = getIntent().getBooleanExtra(WEB, false);
+        setTitle(web ? "MOBSIK Play" : getString(R.string.rooms_title));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(UiKit.color(this, R.color.gzh_background));
-        UiKit.appBar(root, getString(R.string.setup_window_title), getString(R.string.rooms_title), 0, null, null);
+        UiKit.appBar(root, getString(R.string.setup_window_title), getTitle().toString(), 0, null, null);
         LinearLayout host = new LinearLayout(this);
         root.addView(host, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         page = UiKit.scrollingPage(host);
@@ -89,6 +94,11 @@ public class RoomActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (web) {
+            if (directory == null) buildWeb();
+            loadDirectory(null);
+            return;
+        }
         room.listener = this::render;
         render();
     }
@@ -96,7 +106,7 @@ public class RoomActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (room.listener != null) {
+        if (!web && room.listener != null) {
             room.listener = null;
         }
     }
@@ -104,7 +114,7 @@ public class RoomActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (isFinishing() && !launching) room.leave();
+        if (!web && isFinishing() && !launching) room.leave();
         if (filesThread != null) {
             filesThread.interrupt();
         }
@@ -153,6 +163,77 @@ public class RoomActivity extends Activity {
         errorView.setVisibility(e.isEmpty() ? TextView.GONE : TextView.VISIBLE);
     }
 
+    private String compatibility() {
+        return SetupActivity.getSelectedGame(this) + "-" + UpdateManager.activeEngineSeq(this)
+            + "-" + SetupActivity.getSimHz(this) + "hz";
+    }
+
+    private void openWeb(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (android.content.ActivityNotFoundException e) {
+            android.widget.Toast.makeText(this, url, android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void buildWeb() {
+        LinearLayout form = UiKit.card(page);
+        UiKit.supporting(form, getString(R.string.mob_web));
+        UiKit.button(form, UiKit.BTN_TONAL, R.drawable.ic_gzh_globe, "MOBSIK Play ↗",
+            () -> openWeb(RoomDirectory.SITE));
+        EditText invite = field(form, getString(R.string.mob_invite), "",
+            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        UiKit.button(form, UiKit.BTN_TONAL, R.drawable.ic_gzh_globe, getString(R.string.mob_open), () -> {
+            String link = RoomDirectory.invitation(invite.getText().toString());
+            if (link == null) invite.setError(getString(R.string.mob_invite));
+            else openWeb(link);
+        });
+        UiKit.button(form, UiKit.BTN_OUTLINE, R.drawable.ic_gzh_refresh,
+            getString(R.string.rooms_list_refresh), () -> loadDirectory(null));
+        directory = UiKit.card(page);
+    }
+
+    private void loadDirectory(String server) {
+        int request = ++directoryRequest;
+        String compat = web ? null : compatibility();
+        String url = web ? RoomDirectory.DIRECTORY : RoomServers.httpBase(server) + "/rooms";
+        directory.removeAllViews();
+        UiKit.supporting(directory, getString(R.string.rooms_list_loading));
+        new Thread(() -> {
+            try {
+                java.util.List<RoomDirectory> rows = RoomDirectory.parse(RoomServers.get(url, 8000), compat);
+                handler.post(() -> {
+                    if (request != directoryRequest || isFinishing() || isDestroyed()) return;
+                    directory.removeAllViews();
+                    if (rows.isEmpty()) UiKit.supporting(directory, getString(R.string.directory_empty));
+                    for (RoomDirectory row : rows) {
+                        UiKit.listRow(directory, R.drawable.ic_gzh_globe, row.title, row.detail, () -> {
+                            if (web) {
+                                openWeb(RoomDirectory.invitation(row.code));
+                            } else if (server.equals(serverUrl())) {
+                                codeInput.setText(row.code);
+                                if (row.password) {
+                                    joinPassword.requestFocus();
+                                    joinPassword.post(() -> joinPassword.requestRectangleOnScreen(
+                                        new android.graphics.Rect(0, 0, joinPassword.getWidth(), joinPassword.getHeight())));
+                                } else {
+                                    joinPassword.setText("");
+                                    start(false);
+                                }
+                            }
+                        });
+                    }
+                });
+            } catch (IOException | JSONException e) {
+                handler.post(() -> {
+                    if (request != directoryRequest || isFinishing() || isDestroyed()) return;
+                    directory.removeAllViews();
+                    UiKit.supporting(directory, getString(R.string.rooms_server_down));
+                });
+            }
+        }, "GXRooms-directory").start();
+    }
+
     private void buildLobby() {
         page.removeAllViews();
         android.content.SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
@@ -168,6 +249,8 @@ public class RoomActivity extends Activity {
         serverInput.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                directoryRequest++;
+                if (directory != null) directory.removeAllViews();
                 serverStatus.setText("");
             }
             public void afterTextChanged(android.text.Editable s) {}
@@ -183,6 +266,7 @@ public class RoomActivity extends Activity {
         UiKit.button(list, UiKit.BTN_TONAL, R.drawable.ic_gzh_refresh, getString(R.string.rooms_list_refresh),
             this::loadServers);
         loadServers();
+        directory = UiKit.card(page);
 
         errorView = UiKit.body(page, "");
         errorView.setTextColor(UiKit.color(this, R.color.gzh_tertiary));
@@ -242,6 +326,7 @@ public class RoomActivity extends Activity {
                         : getString(R.string.rooms_list_down);
                     UiKit.listRow(serverList, R.drawable.ic_gzh_globe, title, detail + "\n" + srv.url, () -> {
                         serverInput.setText(srv.url);
+                        if (srv.alive) loadDirectory(srv.url);
                         getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_SERVER, srv.url).apply();
                         serverStatus.setText(srv.alive ? getString(R.string.rooms_server_ok, title(srv), srv.pingMs, srv.rooms)
                             : getString(R.string.rooms_server_down));
@@ -269,6 +354,8 @@ public class RoomActivity extends Activity {
         page.removeAllViews();
         errorView = null;
         serverList = null;
+        directory = null;
+        directoryRequest++;
         LinearLayout card = UiKit.card(page);
         synchronized (room) {
             if (checkingFiles) {
@@ -382,6 +469,7 @@ public class RoomActivity extends Activity {
             handler.post(() -> {
                 if (isFinishing() || isDestroyed() || serverList == null || !url.equals(serverUrl())) return;
                 if (server.alive) {
+                    loadDirectory(url);
                     getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_SERVER, url).apply();
                     serverStatus.setText(getString(R.string.rooms_server_ok, title(server), server.pingMs, server.rooms));
                 } else {
@@ -416,7 +504,7 @@ public class RoomActivity extends Activity {
         final JSONObject hello = new JSONObject();
         try {
             hello.put("type", "hello").put("protocol", RoomSession.PROTOCOL).put("game", game)
-                .put("compat", game + "-" + UpdateManager.activeEngineSeq(this) + "-" + SetupActivity.getSimHz(this) + "hz")
+                .put("compat", compatibility())
                 .put("name", name.isEmpty() ? android.os.Build.MODEL : name)
                 .put("device", device);
         } catch (JSONException e) {

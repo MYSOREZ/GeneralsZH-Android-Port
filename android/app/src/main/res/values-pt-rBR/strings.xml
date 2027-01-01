@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (seu)</string>
     <string name="rooms_list_detail">%1$d ms · salas: %2$d · jogadores: %3$d</string>
     <string name="rooms_list_down">não responde</string>
+    <string name="mob_web">Veja salas e abra convites no navegador. Para jogar, é necessária a versão MOBSIK.</string>
+    <string name="mob_invite">Link ou código de 16 caracteres</string>
+    <string name="mob_open">Abrir no navegador ↗</string>
+    <string name="directory_empty">Nenhuma sala compatível.</string>
 </resources>

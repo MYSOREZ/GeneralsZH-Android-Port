@@ -168,7 +168,7 @@ final class RoomServers {
         }
     }
 
-    static String get(String url, int timeoutMs) throws Exception {
+    static String get(String url, int timeoutMs) throws java.io.IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(timeoutMs);
         c.setReadTimeout(timeoutMs);

@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (twój)</string>
     <string name="rooms_list_detail">%1$d ms · pokoje: %2$d · gracze: %3$d</string>
     <string name="rooms_list_down">nie odpowiada</string>
+    <string name="mob_web">Przeglądaj pokoje i otwieraj zaproszenia w przeglądarce. Gra wymaga wersji MOBSIK.</string>
+    <string name="mob_invite">Link lub 16-znakowy kod</string>
+    <string name="mob_open">Otwórz w przeglądarce ↗</string>
+    <string name="directory_empty">Brak pasujących pokoi.</string>
 </resources>

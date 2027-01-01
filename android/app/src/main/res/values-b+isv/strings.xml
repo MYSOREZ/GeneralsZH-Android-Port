@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (vaš)</string>
     <string name="rooms_list_detail">%1$d ms · komnaty: %2$d · igrači: %3$d</string>
     <string name="rooms_list_down">ne odpovědaje</string>
+    <string name="mob_web">Pregledajte komnaty i otvarjajte pozvanja v pregledniku. Za igru je potrěbna versija MOBSIK.</string>
+    <string name="mob_invite">Link ili kod iz 16 znakov</string>
+    <string name="mob_open">Otvoriti v pregledniku ↗</string>
+    <string name="directory_empty">Nema odgovarjajučih komnat.</string>
 </resources>

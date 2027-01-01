@@ -595,4 +595,8 @@
     <string name="rooms_list_mine">%1$s (saved)</string>
     <string name="rooms_list_detail">%1$d ms · rooms: %2$d · players: %3$d</string>
     <string name="rooms_list_down">not answering</string>
+    <string name="mob_web">Browse rooms and open invitations in your browser. Playing requires the MOBSIK build. This app cannot start a MOBSIK match.</string>
+    <string name="mob_invite">Invitation link or 16-digit room code</string>
+    <string name="mob_open">Open in browser ↗</string>
+    <string name="directory_empty">No matching rooms.</string>
 </resources>

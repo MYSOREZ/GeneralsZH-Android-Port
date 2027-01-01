@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (내 서버)</string>
     <string name="rooms_list_detail">%1$d ms · 방: %2$d · 플레이어: %3$d</string>
     <string name="rooms_list_down">응답 없음</string>
+    <string name="mob_web">방을 둘러보고 브라우저에서 초대를 엽니다. 플레이하려면 MOBSIK 버전이 필요합니다.</string>
+    <string name="mob_invite">초대 링크 또는 16자리 코드</string>
+    <string name="mob_open">브라우저에서 열기 ↗</string>
+    <string name="directory_empty">조건에 맞는 방이 없습니다.</string>
 </resources>

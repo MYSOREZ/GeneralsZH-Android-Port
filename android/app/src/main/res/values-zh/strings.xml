@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s（你的）</string>
     <string name="rooms_list_detail">%1$d 毫秒 · 房间：%2$d · 玩家：%3$d</string>
     <string name="rooms_list_down">无响应</string>
+    <string name="mob_web">查看房间并在浏览器中打开邀请。游戏需要 MOBSIK 版本。</string>
+    <string name="mob_invite">邀请链接或 16 位房间码</string>
+    <string name="mob_open">在浏览器中打开 ↗</string>
+    <string name="directory_empty">没有匹配的房间。</string>
 </resources>

@@ -109,3 +109,15 @@ create a LAN match and play on different networks. Check that regular LAN works 
 Test both games and both rates. The launcher remembers the platform separately per game.
 Signed settings `platform_rooms=0` and `platform_go=0` hide the corresponding launcher choices.
 LAN stays available. GO appears only for Zero Hour. These controls do not disable in-game services.
+
+## Room discovery in r3
+
+Selecting a live relay or checking a typed address reads its public room list.
+The launcher filters by game, engine build and simulation rate. Selecting a
+password-protected room fills the room code and focuses the password field.
+Other compatible rooms start the normal file check and join flow.
+
+Zero Hour also offers a separate MOBSIK Play web directory. The launcher can
+display public rooms and open an invitation in the browser. The service uses
+a different protocol and checks its own build. This client does not submit
+tickets or join MOBSIK games. Set platform_mobsik=0 to hide the directory.

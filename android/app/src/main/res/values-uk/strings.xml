@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (ваш)</string>
     <string name="rooms_list_detail">%1$d мс · кімнат: %2$d · гравців: %3$d</string>
     <string name="rooms_list_down">не відповідає</string>
+    <string name="mob_web">Переглядайте кімнати та відкривайте запрошення у браузері. Для гри потрібна збірка MOBSIK.</string>
+    <string name="mob_invite">Посилання або код із 16 символів</string>
+    <string name="mob_open">Відкрити у браузері ↗</string>
+    <string name="directory_empty">Немає відповідних кімнат.</string>
 </resources>

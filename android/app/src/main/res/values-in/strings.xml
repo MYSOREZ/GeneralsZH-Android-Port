@@ -556,4 +556,8 @@
     <string name="rooms_list_mine">%1$s (tersimpan)</string>
     <string name="rooms_list_detail">%1$d md · ruang: %2$d · pemain: %3$d</string>
     <string name="rooms_list_down">tidak merespons</string>
+    <string name="mob_web">Lihat ruang dan buka undangan di peramban. Untuk bermain perlu versi MOBSIK.</string>
+    <string name="mob_invite">Tautan atau kode 16 karakter</string>
+    <string name="mob_open">Buka di peramban ↗</string>
+    <string name="directory_empty">Tidak ada ruang yang sesuai.</string>
 </resources>

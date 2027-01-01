@@ -588,4 +588,8 @@
     <string name="rooms_list_mine">%1$s (خادمك)</string>
     <string name="rooms_list_detail">%1$d مللي ثانية · غرف: %2$d · لاعبون: %3$d</string>
     <string name="rooms_list_down">لا يستجيب</string>
+    <string name="mob_web">تصفح الغرف وافتح الدعوات في المتصفح. يتطلب اللعب إصدار MOBSIK.</string>
+    <string name="mob_invite">رابط الدعوة أو رمز الغرفة من 16 خانة</string>
+    <string name="mob_open">فتح في المتصفح ↗</string>
+    <string name="directory_empty">لا توجد غرف مطابقة.</string>
 </resources>

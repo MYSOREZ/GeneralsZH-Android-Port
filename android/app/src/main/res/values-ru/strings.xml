@@ -590,4 +590,8 @@
     <string name="rooms_list_mine">%1$s (сохранён)</string>
     <string name="rooms_list_detail">%1$d мс · комнат: %2$d · игроков: %3$d</string>
     <string name="rooms_list_down">не отвечает</string>
+    <string name="mob_web">Просматривайте комнаты и открывайте приглашения в браузере. Матч запускается только в сборке MOBSIK. В этом приложении сыграть через MOBSIK пока нельзя.</string>
+    <string name="mob_invite">Ссылка или код комнаты из 16 символов</string>
+    <string name="mob_open">Открыть в браузере ↗</string>
+    <string name="directory_empty">Подходящих комнат нет.</string>
 </resources>
